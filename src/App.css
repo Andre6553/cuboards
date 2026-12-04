@@ -1533,6 +1533,7 @@
   gap: 0.5rem;
   margin-bottom: 1rem;
   flex-wrap: wrap;
+  min-width: 0;
 }
 
 .unit-card {
@@ -1835,11 +1836,58 @@ fieldset.sub-card:disabled {
   display: flex;
   gap: 0.25rem;
   align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .preset-picker select {
   width: auto;
-  min-width: 160px;
+  min-width: 0;
+  flex: 1 1 160px;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .units-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .units-toolbar {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .preset-picker {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .preset-picker select {
+    flex: 1 1 auto;
+    width: auto;
+  }
+
+  .units-toolbar > .btn {
+    width: 100%;
+  }
+
+  .units-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .units-footer-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .units-footer .btn {
+    width: 100%;
+  }
 }
 
 .unit-header-actions {
