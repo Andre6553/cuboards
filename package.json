@@ -10,6 +10,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "preview": "vite preview",
+    "map": "node scripts/generate-context.mjs",
+    "hooks:install": "node scripts/install-hooks.mjs",
     "refresh-gelmar-runners": "node scripts/export-gelmar-catalog.mjs"
   },
   "dependencies": {

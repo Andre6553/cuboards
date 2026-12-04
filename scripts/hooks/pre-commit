@@ -1,0 +1,8 @@
+#!/bin/sh
+# Regenerate the AI context map on every commit so it never goes stale.
+# Install with:  node scripts/install-hooks.mjs
+set -e
+
+TOP="$(git rev-parse --show-toplevel)"
+node "$TOP/scripts/generate-context.mjs"
+git add "$TOP/AI_CONTEXT.json"

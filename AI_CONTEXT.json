@@ -1,0 +1,4635 @@
+{
+  "schema_version": 1,
+  "repo": "cuboards",
+  "generated_at": "2026-12-04T11:58:50.517Z",
+  "digest": "1572c94b7e53471c14faae283180ca4056b2bc1b07e1a8a22b5ee7a5191c415f",
+  "source_roots": [
+    "src",
+    "api"
+  ],
+  "entry_points": {
+    "web": "src/main.tsx",
+    "api": [
+      "api/_gelmar.js",
+      "api/_payfast.js",
+      "api/_supabaseAdmin.js",
+      "api/gelmar-connecting-fittings.js",
+      "api/gelmar-handles.js",
+      "api/gelmar-hinges.js",
+      "api/gelmar-kickplate.js",
+      "api/gelmar-plinth-corner.js",
+      "api/gelmar-runners.js",
+      "api/gelmar-screws.js",
+      "api/payfast-initiate.js",
+      "api/payfast-notify.js"
+    ]
+  },
+  "module_count": 172,
+  "modules": [
+    {
+      "path": "api/_gelmar.js",
+      "kind": "js",
+      "summary": "Shared Vercel handler for Gelmar live-price scrapes (not a public route).",
+      "lines": 24,
+      "sha256": "1142ef6f7f906653539ce2dc97532ca3662785de8a5233d5a1d6833440e1b3b3",
+      "exports": [
+        "handleGelmarScrape"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "api/_payfast.js",
+      "kind": "js",
+      "summary": "",
+      "lines": 100,
+      "sha256": "aa065742b8ecb3457c81589cec1d9f0a8f507eac623cc7b133a972743881d840",
+      "exports": [
+        "PAYFAST_PROCESS",
+        "PAYFAST_SANDBOX_MERCHANT",
+        "buildPayfastProcessRedirect",
+        "payfastAmount",
+        "pfEncode",
+        "resolvePayfastCredsFromEnv",
+        "signFields",
+        "verifyItnSignature"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "api/_supabaseAdmin.js",
+      "kind": "js",
+      "summary": "",
+      "lines": 46,
+      "sha256": "07e79a9e8d3cf3205f5ef1fbec00fde74480ececc0ce40dc779b719d09afc714",
+      "exports": [
+        "createAdminClient",
+        "getAppBaseUrl",
+        "getUserFromAuthHeader"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "api/gelmar-connecting-fittings.js",
+      "kind": "js",
+      "summary": "",
+      "lines": 7,
+      "sha256": "bbe23948fc4b2d8fe97fe58c6e02a03e50c6b50b28cb86b4dce095ca8270e7a3",
+      "exports": [],
+      "default_export": true,
+      "imports": [
+        "../scripts/gelmar-connecting-fittings-lib.mjs",
+        "./_gelmar.js"
+      ],
+      "depends_on": [],
+      "imports_unresolved": [
+        "../scripts/gelmar-connecting-fittings-lib.mjs",
+        "./_gelmar.js"
+      ]
+    },
+    {
+      "path": "api/gelmar-handles.js",
+      "kind": "js",
+      "summary": "",
+      "lines": 7,
+      "sha256": "c2f77e072205f68c65d7f732914137ae7f5a75b0f12f6dd79419b747121a56b1",
+      "exports": [],
+      "default_export": true,
+      "imports": [
+        "../scripts/gelmar-handles-lib.mjs",
+        "./_gelmar.js"
+      ],
+      "depends_on": [],
+      "imports_unresolved": [
+        "../scripts/gelmar-handles-lib.mjs",
+        "./_gelmar.js"
+      ]
+    },
+    {
+      "path": "api/gelmar-hinges.js",
+      "kind": "js",
+      "summary": "",
+      "lines": 7,
+      "sha256": "9062f529fe7fc5623edc79afdc4fdcf1969ac27e3fe231a7d58a28fd90d0b633",
+      "exports": [],
+      "default_export": true,
+      "imports": [
+        "../scripts/gelmar-hinges-lib.mjs",
+        "./_gelmar.js"
+      ],
+      "depends_on": [],
+      "imports_unresolved": [
+        "../scripts/gelmar-hinges-lib.mjs",
+        "./_gelmar.js"
+      ]
+    },
+    {
+      "path": "api/gelmar-kickplate.js",
+      "kind": "js",
+      "summary": "",
+      "lines": 7,
+      "sha256": "2f25d641b7e9d3b20561bdf351982dff4d0f4b2faed466681f2c9dfaba992eff",
+      "exports": [],
+      "default_export": true,
+      "imports": [
+        "../scripts/gelmar-kickplate-lib.mjs",
+        "./_gelmar.js"
+      ],
+      "depends_on": [],
+      "imports_unresolved": [
+        "../scripts/gelmar-kickplate-lib.mjs",
+        "./_gelmar.js"
+      ]
+    },
+    {
+      "path": "api/gelmar-plinth-corner.js",
+      "kind": "js",
+      "summary": "",
+      "lines": 7,
+      "sha256": "28f57f2869679dd3959b01d521d31ab41ba2a877d29c5e6b0fbc1fc52aab821d",
+      "exports": [],
+      "default_export": true,
+      "imports": [
+        "../scripts/gelmar-plinth-corner-lib.mjs",
+        "./_gelmar.js"
+      ],
+      "depends_on": [],
+      "imports_unresolved": [
+        "../scripts/gelmar-plinth-corner-lib.mjs",
+        "./_gelmar.js"
+      ]
+    },
+    {
+      "path": "api/gelmar-runners.js",
+      "kind": "js",
+      "summary": "",
+      "lines": 7,
+      "sha256": "723f2af101f2a68f7f959bc451b11134a60fe844e41df433942b9533405cafc7",
+      "exports": [],
+      "default_export": true,
+      "imports": [
+        "../scripts/gelmar-runners-lib.mjs",
+        "./_gelmar.js"
+      ],
+      "depends_on": [],
+      "imports_unresolved": [
+        "../scripts/gelmar-runners-lib.mjs",
+        "./_gelmar.js"
+      ]
+    },
+    {
+      "path": "api/gelmar-screws.js",
+      "kind": "js",
+      "summary": "",
+      "lines": 7,
+      "sha256": "003f91b288d514d9a83f439cfc10276693d2dc584a38704e49d6aa7c3d4429b9",
+      "exports": [],
+      "default_export": true,
+      "imports": [
+        "../scripts/gelmar-screws-lib.mjs",
+        "./_gelmar.js"
+      ],
+      "depends_on": [],
+      "imports_unresolved": [
+        "../scripts/gelmar-screws-lib.mjs",
+        "./_gelmar.js"
+      ]
+    },
+    {
+      "path": "api/payfast-initiate.js",
+      "kind": "js",
+      "summary": "",
+      "lines": 106,
+      "sha256": "d3ecf64a7a9b9343e414f617b48564e6c1fb5e32e5c07681023c72a16582ae23",
+      "exports": [],
+      "default_export": true,
+      "imports": [
+        "./_payfast.js",
+        "./_supabaseAdmin.js"
+      ],
+      "depends_on": [],
+      "imports_unresolved": [
+        "./_payfast.js",
+        "./_supabaseAdmin.js"
+      ]
+    },
+    {
+      "path": "api/payfast-notify.js",
+      "kind": "js",
+      "summary": "",
+      "lines": 116,
+      "sha256": "5aec3f7982764c7c89c9b42f6373b1a615b24b1730b76bc83276788f3c1d316e",
+      "exports": [
+        "config"
+      ],
+      "default_export": true,
+      "imports": [
+        "./_payfast.js",
+        "./_supabaseAdmin.js"
+      ],
+      "depends_on": [],
+      "imports_unresolved": [
+        "./_payfast.js",
+        "./_supabaseAdmin.js"
+      ]
+    },
+    {
+      "path": "src/App.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 439,
+      "sha256": "f4933a5c240920519389644bbbfe9f28ff649461c3c9bb7ef28e4da0e13d04ce",
+      "exports": [],
+      "default_export": true,
+      "imports": [
+        "./App.css",
+        "./components/AccessBlockedScreen",
+        "./components/AppBrandBar",
+        "./components/AuthScreen",
+        "./components/CommunityMaterialPrompt",
+        "./components/Dashboard",
+        "./components/JobEditor",
+        "./context/AuthContext",
+        "./lib/accessTypes",
+        "./lib/backupReminder",
+        "./lib/cloudJobQueue",
+        "./lib/communityMaterials",
+        "./lib/constants",
+        "./lib/jobCloudSync",
+        "./lib/materialCatalog",
+        "./lib/priceList",
+        "./lib/storage",
+        "./lib/supabaseClient",
+        "./lib/userDataScope",
+        "./types"
+      ],
+      "depends_on": [
+        "src/components/AccessBlockedScreen.tsx",
+        "src/components/AppBrandBar.tsx",
+        "src/components/AuthScreen.tsx",
+        "src/components/CommunityMaterialPrompt.tsx",
+        "src/components/Dashboard.tsx",
+        "src/components/JobEditor.tsx",
+        "src/context/AuthContext.tsx",
+        "src/lib/accessTypes.ts",
+        "src/lib/backupReminder.ts",
+        "src/lib/cloudJobQueue.ts",
+        "src/lib/communityMaterials.ts",
+        "src/lib/constants.ts",
+        "src/lib/jobCloudSync.ts",
+        "src/lib/materialCatalog.ts",
+        "src/lib/priceList.ts",
+        "src/lib/storage.ts",
+        "src/lib/supabaseClient.ts",
+        "src/lib/userDataScope.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": [
+        "./App.css"
+      ]
+    },
+    {
+      "path": "src/components/AccessBlockedScreen.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 46,
+      "sha256": "c60069b5633ed02632a1083d2bb9dbff71655d9e73d4df239bbc6230726c30e9",
+      "exports": [
+        "AccessBlockedScreen"
+      ],
+      "default_export": false,
+      "imports": [
+        "../context/AuthContext",
+        "./CouponPanel",
+        "./CuboardsLogo",
+        "./SubscribePanel"
+      ],
+      "depends_on": [
+        "src/components/CouponPanel.tsx",
+        "src/components/CuboardsLogo.tsx",
+        "src/components/SubscribePanel.tsx",
+        "src/context/AuthContext.tsx"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/AppBrandBar.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 68,
+      "sha256": "36758e080e2e9ec0244923643b9784a57cfd593f2ae1cc8b47488d31003c799b",
+      "exports": [
+        "AppBrandBar"
+      ],
+      "default_export": false,
+      "imports": [
+        "./CuboardsLogo"
+      ],
+      "depends_on": [
+        "src/components/CuboardsLogo.tsx"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/AuthScreen.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 218,
+      "sha256": "e575752a6862c650a7e67ed9b7dc52e5d58f29d36915f7624bd7b7028f2d2d55",
+      "exports": [
+        "AuthScreen"
+      ],
+      "default_export": false,
+      "imports": [
+        "../context/AuthContext",
+        "./CuboardsLogo"
+      ],
+      "depends_on": [
+        "src/components/CuboardsLogo.tsx",
+        "src/context/AuthContext.tsx"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/ClientForm.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 84,
+      "sha256": "68461d7a0cb2d246bbdf38240d3c4a31ceff06d3ef65e250daf93095070fb52d",
+      "exports": [
+        "ClientForm"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/installerDetails",
+        "../types",
+        "./CollapsibleSection"
+      ],
+      "depends_on": [
+        "src/components/CollapsibleSection.tsx",
+        "src/lib/installerDetails.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/CollapsibleSection.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 44,
+      "sha256": "d178388dbcc71145ae7fd87445442646222a2a6fce74b764d6d2fb0778a6f8c1",
+      "exports": [
+        "CollapsibleSection"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/CommunityMaterialPrompt.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 194,
+      "sha256": "7045b1aae670ef4051deb1d596b7781430d0c6cd428044d532ab3cdc41e7a6e4",
+      "exports": [
+        "CommunityMaterialPrompt"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/communityMaterials",
+        "../lib/currency",
+        "../lib/materialCatalog",
+        "../types",
+        "./NumberInput"
+      ],
+      "depends_on": [
+        "src/components/NumberInput.tsx",
+        "src/lib/communityMaterials.ts",
+        "src/lib/currency.ts",
+        "src/lib/materialCatalog.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/CouponPanel.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 68,
+      "sha256": "0b28b648875fdb02e3f5264231bd506e3f6c261ea7e07715ce029b931e87ec9a",
+      "exports": [
+        "CouponPanel"
+      ],
+      "default_export": false,
+      "imports": [
+        "../context/AuthContext",
+        "../lib/supabaseClient"
+      ],
+      "depends_on": [
+        "src/context/AuthContext.tsx",
+        "src/lib/supabaseClient.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/CuboardsLogo.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 22,
+      "sha256": "915be6855a2fed2daeb2bdcce86ae6f27525e40e43b629396ff12aaa31e3109d",
+      "exports": [
+        "CuboardsLogo"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/CupboardViewer.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 135,
+      "sha256": "9e4083e40c5d1f517b95a0af82d9b7d702d7bc6c1b96770eebf2874afd311376",
+      "exports": [
+        "CupboardViewer"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/constants",
+        "../types",
+        "./graphics/ReferenceGraphicView",
+        "./graphics/types"
+      ],
+      "depends_on": [
+        "src/components/graphics/ReferenceGraphicView.tsx",
+        "src/components/graphics/types.ts",
+        "src/lib/constants.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/CustomHardwareEditor.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 156,
+      "sha256": "00bed5845207d6b7155e317e883868a24b94686bf5cb15b37124433f8b06e841",
+      "exports": [
+        "CustomHardwareEditor"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/hardwarePricing",
+        "../types",
+        "./NumberInput"
+      ],
+      "depends_on": [
+        "src/components/NumberInput.tsx",
+        "src/lib/hardwarePricing.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/CutListView.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 925,
+      "sha256": "a20fa074c31c7ea3d81c71815eefe6d96c3e89facfad583d41dfc4dae13ac8cd",
+      "exports": [
+        "CutListView"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/calculator",
+        "../lib/connectingFittingCatalog",
+        "../lib/connectingFittingRules",
+        "../lib/constants",
+        "../lib/currency",
+        "../lib/cutListWarnings",
+        "../lib/edgingCutSize",
+        "../lib/edgingWarnings",
+        "../lib/factoryCutList",
+        "../lib/hardwareNest",
+        "../lib/hardwareShopping",
+        "../lib/hardwareShoppingPdf",
+        "../lib/orderSupplier",
+        "../lib/pdf",
+        "../lib/perUnitBreakdown",
+        "../lib/screwRules",
+        "../lib/sheetLayout",
+        "../lib/timbercityPdf",
+        "../types",
+        "./HardwareShoppingView",
+        "./QuoteCostSummary",
+        "./SheetMapView",
+        "./TimbercityFormView"
+      ],
+      "depends_on": [
+        "src/components/HardwareShoppingView.tsx",
+        "src/components/QuoteCostSummary.tsx",
+        "src/components/SheetMapView.tsx",
+        "src/components/TimbercityFormView.tsx",
+        "src/lib/calculator.ts",
+        "src/lib/connectingFittingCatalog.ts",
+        "src/lib/connectingFittingRules.ts",
+        "src/lib/constants.ts",
+        "src/lib/currency.ts",
+        "src/lib/cutListWarnings.ts",
+        "src/lib/edgingCutSize.ts",
+        "src/lib/edgingWarnings.ts",
+        "src/lib/factoryCutList.ts",
+        "src/lib/hardwareNest.ts",
+        "src/lib/hardwareShopping.ts",
+        "src/lib/hardwareShoppingPdf.ts",
+        "src/lib/orderSupplier.ts",
+        "src/lib/pdf.ts",
+        "src/lib/perUnitBreakdown.ts",
+        "src/lib/screwRules.ts",
+        "src/lib/sheetLayout.ts",
+        "src/lib/timbercityPdf.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/Dashboard.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 336,
+      "sha256": "0380ca762eeb11d0dcaf345a0c0a3aa2b7d797a3fd313586ff6f2d34e6e3a7c0",
+      "exports": [
+        "Dashboard"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/backupReminder",
+        "../lib/calculator",
+        "../lib/currency",
+        "../lib/jobCloudSync",
+        "../lib/storage",
+        "../types",
+        "./CouponPanel",
+        "./QuoteTotals"
+      ],
+      "depends_on": [
+        "src/components/CouponPanel.tsx",
+        "src/components/QuoteTotals.tsx",
+        "src/lib/backupReminder.ts",
+        "src/lib/calculator.ts",
+        "src/lib/currency.ts",
+        "src/lib/jobCloudSync.ts",
+        "src/lib/storage.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/ExtraCustomPartsForm.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 216,
+      "sha256": "75c3a45fc839a0f4d2605ad99b9748dbedc78f7cd2012bc253e29df04e119b71",
+      "exports": [
+        "ExtraCustomPartsForm"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/constants",
+        "../lib/customExtrasRules",
+        "../lib/edgingPatternSync",
+        "../types",
+        "./NumberInput"
+      ],
+      "depends_on": [
+        "src/components/NumberInput.tsx",
+        "src/lib/constants.ts",
+        "src/lib/customExtrasRules.ts",
+        "src/lib/edgingPatternSync.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/ExtraInnerForm.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 941,
+      "sha256": "19dd209904ec6bad211475e10d762e1f8f8e8abf96582e638e7406965a08f683",
+      "exports": [
+        "ExtraInnerForm"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/constants",
+        "../lib/drawerBoxRules",
+        "../lib/drawerRules",
+        "../lib/edgingPatternSync",
+        "../lib/extraDrawerCarcass",
+        "../lib/extrasRules",
+        "../lib/frontLayout",
+        "../lib/hardwarePricing",
+        "../types",
+        "./FillerEdgingCheckboxes",
+        "./NumberInput"
+      ],
+      "depends_on": [
+        "src/components/FillerEdgingCheckboxes.tsx",
+        "src/components/NumberInput.tsx",
+        "src/lib/constants.ts",
+        "src/lib/drawerBoxRules.ts",
+        "src/lib/drawerRules.ts",
+        "src/lib/edgingPatternSync.ts",
+        "src/lib/extraDrawerCarcass.ts",
+        "src/lib/extrasRules.ts",
+        "src/lib/frontLayout.ts",
+        "src/lib/hardwarePricing.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/FillerEdgingCheckboxes.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 41,
+      "sha256": "8a50c23741aa0adabc86d042fded217095fa70bad026caedb46b97ba0b29e5be",
+      "exports": [
+        "FillerEdgingCheckboxes"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/constants",
+        "../lib/kickplateEdging"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/kickplateEdging.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/GelmarPriceRefreshPanel.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 78,
+      "sha256": "ef6d2d7116e69ee8a5f43d4a80d887f0e61f9cadfa39265df06cf9cde4776a01",
+      "exports": [
+        "GelmarPriceRefreshPanel"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/gelmarPriceRefresh"
+      ],
+      "depends_on": [
+        "src/lib/gelmarPriceRefresh.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/HandleAssignmentControls.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 102,
+      "sha256": "7c09a5db80b656edae2b85dca5fbdb1c4d17cea11118c8a16d0a2d2c739b8429",
+      "exports": [
+        "HandleAssignmentControls"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/currency",
+        "../lib/handleRules",
+        "../types",
+        "./HandlePickerDashboard"
+      ],
+      "depends_on": [
+        "src/components/HandlePickerDashboard.tsx",
+        "src/lib/currency.ts",
+        "src/lib/handleRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/HandlePickerDashboard.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 162,
+      "sha256": "d6cbf5eb727a328bffebf899cd65134849d76a55b9a725e8d897e1c53309ab05",
+      "exports": [
+        "HandlePickerDashboard"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/currency",
+        "../lib/handleCatalog",
+        "../lib/hardwarePricing",
+        "../types"
+      ],
+      "depends_on": [
+        "src/lib/currency.ts",
+        "src/lib/handleCatalog.ts",
+        "src/lib/hardwarePricing.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/HardwareProductThumb.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 71,
+      "sha256": "81a6561a37f22e98442cf465a153cd4a303a886446fcacb4f8287260d86d448a",
+      "exports": [
+        "HardwareProductThumb"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/gelmarProductImage"
+      ],
+      "depends_on": [
+        "src/lib/gelmarProductImage.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/HardwareShoppingView.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 175,
+      "sha256": "dd092b27f1834d5102afeff28865b05bdff1dacedaabe97e69a46f67f51e49ed",
+      "exports": [
+        "HardwareShoppingView"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/currency",
+        "../lib/hardwareShopping",
+        "../types",
+        "./HardwareProductThumb"
+      ],
+      "depends_on": [
+        "src/components/HardwareProductThumb.tsx",
+        "src/lib/currency.ts",
+        "src/lib/hardwareShopping.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/JobDefaultHandlePicker.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 156,
+      "sha256": "c27cf3b4b7cbe00d1961e9c0d97ad2c9eec7e42f3b9709b6af0a5e64d2a378aa",
+      "exports": [
+        "JobDefaultHandlePicker"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/constants",
+        "../lib/hardwarePricing",
+        "../types",
+        "./HandlePickerDashboard"
+      ],
+      "depends_on": [
+        "src/components/HandlePickerDashboard.tsx",
+        "src/lib/constants.ts",
+        "src/lib/hardwarePricing.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/JobEditor.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 194,
+      "sha256": "1fdaaccda5fb327cf7540a02db15d3558154700712729166011436da61f40bbb",
+      "exports": [
+        "JobEditor"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/calculator",
+        "../lib/constants",
+        "../lib/hardwarePricing",
+        "../lib/presets",
+        "../types",
+        "./ClientForm",
+        "./CutListView",
+        "./MaterialsForm",
+        "./PriceListBar",
+        "./UnitForm"
+      ],
+      "depends_on": [
+        "src/components/ClientForm.tsx",
+        "src/components/CutListView.tsx",
+        "src/components/MaterialsForm.tsx",
+        "src/components/PriceListBar.tsx",
+        "src/components/UnitForm.tsx",
+        "src/lib/calculator.ts",
+        "src/lib/constants.ts",
+        "src/lib/hardwarePricing.ts",
+        "src/lib/presets.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/MaterialsForm.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 2526,
+      "sha256": "a21dbdf400b1bb8f3555ce618c58bd2c328b426e98a0f23ba4b266881f896cfe",
+      "exports": [
+        "MaterialsForm"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/cloudPrefsPush",
+        "../lib/communityMaterials",
+        "../lib/constants",
+        "../lib/currency",
+        "../lib/gelmarKickplateCatalog",
+        "../lib/gelmarPriceRefresh",
+        "../lib/gelmarPriceSnapshot",
+        "../lib/kickplateRules",
+        "../lib/materialCatalog",
+        "../lib/materialSupplierPrices",
+        "../types",
+        "./CollapsibleSection",
+        "./CustomHardwareEditor",
+        "./GelmarPriceRefreshPanel",
+        "./JobDefaultHandlePicker",
+        "./NumberInput",
+        "./SupplierNamePick"
+      ],
+      "depends_on": [
+        "src/components/CollapsibleSection.tsx",
+        "src/components/CustomHardwareEditor.tsx",
+        "src/components/GelmarPriceRefreshPanel.tsx",
+        "src/components/JobDefaultHandlePicker.tsx",
+        "src/components/NumberInput.tsx",
+        "src/components/SupplierNamePick.tsx",
+        "src/lib/cloudPrefsPush.ts",
+        "src/lib/communityMaterials.ts",
+        "src/lib/constants.ts",
+        "src/lib/currency.ts",
+        "src/lib/gelmarKickplateCatalog.ts",
+        "src/lib/gelmarPriceRefresh.ts",
+        "src/lib/gelmarPriceSnapshot.ts",
+        "src/lib/kickplateRules.ts",
+        "src/lib/materialCatalog.ts",
+        "src/lib/materialSupplierPrices.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/NumberInput.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 104,
+      "sha256": "9651cc60bf52bf885f19a7ec3fc28cf4a4dc5f18a9d437b5889a3d5a999b8ad8",
+      "exports": [
+        "NumberInput"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/PriceListBar.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 134,
+      "sha256": "425670a159342ad7c79c4d28b0182fa15a57a08395df29f9b07ec74252d9ebef",
+      "exports": [
+        "PriceListBar"
+      ],
+      "default_export": false,
+      "imports": [
+        "../context/AuthContext",
+        "../lib/jobCloudSync",
+        "../lib/priceList",
+        "../types"
+      ],
+      "depends_on": [
+        "src/context/AuthContext.tsx",
+        "src/lib/jobCloudSync.ts",
+        "src/lib/priceList.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/QuoteCostSummary.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 103,
+      "sha256": "3087669c5a097e85cf17fb288babe4247c80e9149a9a7ac2518475853055eb9e",
+      "exports": [
+        "QuoteCostSummary",
+        "QuoteCostSummaryCompact"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/costSummaryGroups",
+        "../lib/currency",
+        "../types",
+        "./QuoteTotals"
+      ],
+      "depends_on": [
+        "src/components/QuoteTotals.tsx",
+        "src/lib/costSummaryGroups.ts",
+        "src/lib/currency.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/QuoteTotals.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 60,
+      "sha256": "c32f3f830dc980be129dad1a9e0827fdd65213f78709070c2573eb4ade0ae284",
+      "exports": [
+        "QuoteTotalsRows",
+        "displayGrandTotal",
+        "formatGrandTotalLabel"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/currency",
+        "../lib/vat",
+        "../types"
+      ],
+      "depends_on": [
+        "src/lib/currency.ts",
+        "src/lib/vat.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/SheetMapView.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 494,
+      "sha256": "7a320a4ee5dce326316d50581e7e949aafac5483f661bc0ec105bb8ac61868a3",
+      "exports": [
+        "SheetMapView"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/sheetMapDiagram",
+        "../types"
+      ],
+      "depends_on": [
+        "src/lib/sheetMapDiagram.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/SubscribePanel.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 70,
+      "sha256": "eef011bf4470cff050069496255497d35285727d95e531c595890875336418bc",
+      "exports": [
+        "SubscribePanel"
+      ],
+      "default_export": false,
+      "imports": [
+        "../context/AuthContext",
+        "../lib/payfastCheckout",
+        "../lib/supabaseClient"
+      ],
+      "depends_on": [
+        "src/context/AuthContext.tsx",
+        "src/lib/payfastCheckout.ts",
+        "src/lib/supabaseClient.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/SupplierNamePick.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 98,
+      "sha256": "e2f40e5853a1d62fc0fafa13f8353c1949b5eb6136f2af3c47f260c307277202",
+      "exports": [
+        "SupplierNamePick"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/materialSupplierPrices"
+      ],
+      "depends_on": [
+        "src/lib/materialSupplierPrices.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/TimbercityFormView.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 157,
+      "sha256": "dd75b7d6d311aedda75c3440a8bafaca4ea63e4bf4782244238255ad8b9d231d",
+      "exports": [
+        "TimbercityFormView"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/timbercityCutList",
+        "../types"
+      ],
+      "depends_on": [
+        "src/lib/timbercityCutList.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/UnitForm.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 2533,
+      "sha256": "f1309ba56f141aeb74ae06a8f919d06a79d2ec5781679bcddadb1f5baa067c65",
+      "exports": [
+        "PresetPicker",
+        "UnitForm"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/carcassRules",
+        "../lib/constants",
+        "../lib/cornerBlockRules",
+        "../lib/customExtrasRules",
+        "../lib/doorRules",
+        "../lib/drawerBoxRules",
+        "../lib/drawerRules",
+        "../lib/extrasRules",
+        "../lib/floorCornerRules",
+        "../lib/frontLayout",
+        "../lib/hardwarePricing",
+        "../lib/jobMaterialDefaults",
+        "../lib/kickplateEdging",
+        "../lib/kickplateRules",
+        "../lib/presets",
+        "../lib/spiceCupboardRules",
+        "../lib/unitAccentColor",
+        "../lib/useWarningChime",
+        "../lib/visibleBackPanel",
+        "../lib/wallCornerRules",
+        "../types",
+        "./CollapsibleSection",
+        "./CupboardViewer",
+        "./ExtraCustomPartsForm",
+        "./ExtraInnerForm",
+        "./FillerEdgingCheckboxes",
+        "./HandleAssignmentControls",
+        "./NumberInput"
+      ],
+      "depends_on": [
+        "src/components/CollapsibleSection.tsx",
+        "src/components/CupboardViewer.tsx",
+        "src/components/ExtraCustomPartsForm.tsx",
+        "src/components/ExtraInnerForm.tsx",
+        "src/components/FillerEdgingCheckboxes.tsx",
+        "src/components/HandleAssignmentControls.tsx",
+        "src/components/NumberInput.tsx",
+        "src/lib/carcassRules.ts",
+        "src/lib/constants.ts",
+        "src/lib/cornerBlockRules.ts",
+        "src/lib/customExtrasRules.ts",
+        "src/lib/doorRules.ts",
+        "src/lib/drawerBoxRules.ts",
+        "src/lib/drawerRules.ts",
+        "src/lib/extrasRules.ts",
+        "src/lib/floorCornerRules.ts",
+        "src/lib/frontLayout.ts",
+        "src/lib/hardwarePricing.ts",
+        "src/lib/jobMaterialDefaults.ts",
+        "src/lib/kickplateEdging.ts",
+        "src/lib/kickplateRules.ts",
+        "src/lib/presets.ts",
+        "src/lib/spiceCupboardRules.ts",
+        "src/lib/unitAccentColor.ts",
+        "src/lib/useWarningChime.ts",
+        "src/lib/visibleBackPanel.ts",
+        "src/lib/wallCornerRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/graphics/ReferenceGraphicView.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 81,
+      "sha256": "a2bb481586f158d5cf14424c671a4d70de7ee856f0f3f3702cac05802e21e921",
+      "exports": [
+        "ReferenceGraphicView"
+      ],
+      "default_export": false,
+      "imports": [
+        "../../lib/constants",
+        "./types"
+      ],
+      "depends_on": [
+        "src/components/graphics/types.ts",
+        "src/lib/constants.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/graphics/types.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 71,
+      "sha256": "cdb9a2f163ba3efa81c784d6d63e76758d87642bdc943c6c33a29b858d4a7792",
+      "exports": [
+        "BEDROOM_3D",
+        "BEDROOM_VIEW_HINT",
+        "CARCASS_NO_SHELF_3D",
+        "CARCASS_WITH_SHELF_3D",
+        "FLOOR_CORNER_3D",
+        "FLOOR_CORNER_VIEW_HINT",
+        "GRAPHIC_VIEWS",
+        "GraphicProps",
+        "GraphicView",
+        "SHELF_VARIANTS",
+        "SPICE_CUPBOARD_3D",
+        "SPICE_VIEW_HINT",
+        "ShelfVariant",
+        "TALL_FLOOR_3D",
+        "TALL_VIEW_HINT",
+        "VIEW_HINTS",
+        "WALL_CORNER_3D",
+        "WALL_CORNER_VIEW_HINT",
+        "WALL_MOUNT_3D",
+        "WALL_VIEW_HINT",
+        "getReferenceImage"
+      ],
+      "default_export": false,
+      "imports": [
+        "../../types"
+      ],
+      "depends_on": [
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/context/AuthContext.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 255,
+      "sha256": "a680a3abda8f1b352f34215befb0e7201ad425a604957862b3d1e00b52885e6b",
+      "exports": [
+        "AuthProvider",
+        "useAuth"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/accessTypes",
+        "../lib/deviceInstallId",
+        "../lib/supabaseClient"
+      ],
+      "depends_on": [
+        "src/lib/accessTypes.ts",
+        "src/lib/deviceInstallId.ts",
+        "src/lib/supabaseClient.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/accessTypes.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 67,
+      "sha256": "d4bacbfbb8be76828cbe3e9d3c830ade175051b49495ef52e9af85eaacb73776",
+      "exports": [
+        "AccessStatus",
+        "MyAccess",
+        "formatAccessExpiryLabels",
+        "formatTrialEnds",
+        "parseMyAccess"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/backupReminder.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 49,
+      "sha256": "58e857d5e6c552b2ca5d85ae5babd4a39c1cfb4f3e91cc7f7b4140fec0b501e0",
+      "exports": [
+        "formatLastBackup",
+        "getLastBackupIso",
+        "getLastCloudSyncIso",
+        "recordCloudSync",
+        "recordJobsBackup",
+        "shouldShowBackupReminder"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/boardQuotePricing.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 19,
+      "sha256": "1f4fdda0904c75aca713d9efc651f1322ae1fb297fa9b4186e5071d8a629db1e",
+      "exports": [
+        "boardQuoteStoredUnitPrice"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./cutHouseCharges",
+        "./vat"
+      ],
+      "depends_on": [
+        "src/lib/cutHouseCharges.ts",
+        "src/lib/vat.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/calculator.bedroomWallFillers.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 89,
+      "sha256": "fb86988a55b2fb2594ea37ba5289e6701c8548846355ddbcdb9e20cd5d643821",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./calculator",
+        "./constants",
+        "./hardwarePricing",
+        "./installRules"
+      ],
+      "depends_on": [
+        "src/lib/calculator.ts",
+        "src/lib/constants.ts",
+        "src/lib/hardwarePricing.ts",
+        "src/lib/installRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/calculator.drawers.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 95,
+      "sha256": "b93550ba30045663b0dacea9d378368716a286b3bef3433ac4d785abde294714",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./calculator",
+        "./constants",
+        "./drawerBoxRules",
+        "./edgingCutSize",
+        "./extrasRules",
+        "./hardwarePricing",
+        "./installRules"
+      ],
+      "depends_on": [
+        "src/lib/calculator.ts",
+        "src/lib/constants.ts",
+        "src/lib/drawerBoxRules.ts",
+        "src/lib/edgingCutSize.ts",
+        "src/lib/extrasRules.ts",
+        "src/lib/hardwarePricing.ts",
+        "src/lib/installRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/calculator.handles.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 129,
+      "sha256": "91cd60a14b56122508659579f90ed121803c8a8bed9a4684cc1b79e642970a7b",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./calculator",
+        "./constants",
+        "./handleCatalog",
+        "./hardwarePricing",
+        "./hardwareShopping",
+        "./installRules"
+      ],
+      "depends_on": [
+        "src/lib/calculator.ts",
+        "src/lib/constants.ts",
+        "src/lib/handleCatalog.ts",
+        "src/lib/hardwarePricing.ts",
+        "src/lib/hardwareShopping.ts",
+        "src/lib/installRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/calculator.plinthCorner.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 121,
+      "sha256": "9c109b072750a5bd0f116d1c98b4b3c4bd2fd8bf971933c563b19d3c6d739994",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./calculator",
+        "./constants",
+        "./hardwarePricing",
+        "./hardwareShopping",
+        "./installRules"
+      ],
+      "depends_on": [
+        "src/lib/calculator.ts",
+        "src/lib/constants.ts",
+        "src/lib/hardwarePricing.ts",
+        "src/lib/hardwareShopping.ts",
+        "src/lib/installRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/calculator.shelf.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 187,
+      "sha256": "43116d06646333996db7c24482518383cab98da0d1aef8a9112d6005094ca017",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./calculator",
+        "./constants",
+        "./edgingCutSize",
+        "./hardwarePricing",
+        "./installRules"
+      ],
+      "depends_on": [
+        "src/lib/calculator.ts",
+        "src/lib/constants.ts",
+        "src/lib/edgingCutSize.ts",
+        "src/lib/hardwarePricing.ts",
+        "src/lib/installRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/calculator.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 2190,
+      "sha256": "3e022ed5998547453a1c6fec82212c8ab5db47ef0a734b45e8148870f7c8549b",
+      "exports": [
+        "createDefaultDoor",
+        "createDefaultDrawer",
+        "createDefaultUnit",
+        "generateCutList"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./boardQuotePricing",
+        "./carcassRules",
+        "./connectingFittingRules",
+        "./constants",
+        "./costSummaryGroups",
+        "./customExtrasRules",
+        "./cutHouseCharges",
+        "./doorRules",
+        "./drawerBoxRules",
+        "./drawerRules",
+        "./edgingCutSize",
+        "./extrasRules",
+        "./floorCornerRules",
+        "./footCatalog",
+        "./frontLayout",
+        "./gelmarKickplateCatalog",
+        "./handleRules",
+        "./hardwarePricing",
+        "./hingeCatalog",
+        "./installRules",
+        "./jobMaterialDefaults",
+        "./kickplateEdging",
+        "./kickplateRules",
+        "./masoniteSheetRules",
+        "./screwRules",
+        "./sheetCost",
+        "./sheetLayout",
+        "./sheetLayoutPieces",
+        "./sheetMaps",
+        "./sheetOffcuts",
+        "./spiceCupboardRules",
+        "./vat",
+        "./visibleBackPanel",
+        "./wallCornerRules"
+      ],
+      "depends_on": [
+        "src/lib/boardQuotePricing.ts",
+        "src/lib/carcassRules.ts",
+        "src/lib/connectingFittingRules.ts",
+        "src/lib/constants.ts",
+        "src/lib/costSummaryGroups.ts",
+        "src/lib/customExtrasRules.ts",
+        "src/lib/cutHouseCharges.ts",
+        "src/lib/doorRules.ts",
+        "src/lib/drawerBoxRules.ts",
+        "src/lib/drawerRules.ts",
+        "src/lib/edgingCutSize.ts",
+        "src/lib/extrasRules.ts",
+        "src/lib/floorCornerRules.ts",
+        "src/lib/footCatalog.ts",
+        "src/lib/frontLayout.ts",
+        "src/lib/gelmarKickplateCatalog.ts",
+        "src/lib/handleRules.ts",
+        "src/lib/hardwarePricing.ts",
+        "src/lib/hingeCatalog.ts",
+        "src/lib/installRules.ts",
+        "src/lib/jobMaterialDefaults.ts",
+        "src/lib/kickplateEdging.ts",
+        "src/lib/kickplateRules.ts",
+        "src/lib/masoniteSheetRules.ts",
+        "src/lib/screwRules.ts",
+        "src/lib/sheetCost.ts",
+        "src/lib/sheetLayout.ts",
+        "src/lib/sheetLayoutPieces.ts",
+        "src/lib/sheetMaps.ts",
+        "src/lib/sheetOffcuts.ts",
+        "src/lib/spiceCupboardRules.ts",
+        "src/lib/vat.ts",
+        "src/lib/visibleBackPanel.ts",
+        "src/lib/wallCornerRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/carcassRules.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 147,
+      "sha256": "ef14c8e8bc83b34542ab2571c6a690f4335b77fec66e049ce372c35af0a9ed5e",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./carcassRules"
+      ],
+      "depends_on": [
+        "src/lib/carcassRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/carcassRules.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 182,
+      "sha256": "65ed936c0240a7d6478a14059c6597bb2ab1100476a8112e8998766e5aa82282",
+      "exports": [
+        "NO_FILLER_MATERIAL_ID",
+        "allowsWallStyleNoFiller",
+        "bedroomWallFillerPieces",
+        "carcassShelfSize",
+        "fillersFollowSideMaterial",
+        "isBedroomWallUnit",
+        "isNoFillerMaterialId",
+        "isWhiteMelamine",
+        "masoniteBackingSize",
+        "masonitePanelSize",
+        "melamineBackingSize",
+        "resolveBedroomWallSideFiller",
+        "resolveBedroomWallSideFillerEdging",
+        "resolveBedroomWallTopFiller",
+        "resolveBedroomWallTopFillerEdging",
+        "resolveFillerEdgeCounts",
+        "resolveFillerMaterial",
+        "shouldAutoSelectNoFiller",
+        "topFillerCount",
+        "usesFullHeightMelamineBack"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./constants",
+        "./kickplateEdging"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/kickplateEdging.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/cloudJobIntegrity.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 34,
+      "sha256": "9f5b07dd68224ed939df4aa373ffbb6a23e9464418651e3fe43cd452427ee53c",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./cloudJobOperations",
+        "./jobSyncFingerprint"
+      ],
+      "depends_on": [
+        "src/lib/cloudJobOperations.ts",
+        "src/lib/jobSyncFingerprint.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/cloudJobOperations.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 70,
+      "sha256": "fead00bad8b93e2356c0efcc6e383732cba7967dfdce339035acd68a01c4c76d",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./cloudJobOperations"
+      ],
+      "depends_on": [
+        "src/lib/cloudJobOperations.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/cloudJobOperations.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 215,
+      "sha256": "d315d07cc34cf509a4607d51b05fcdd5423d0c04274eaa5722cd98aa4d193ea4",
+      "exports": [
+        "CloudDeleteResult",
+        "CloudSyncTestHooks",
+        "CloudUpsertResult",
+        "deleteCloudJob",
+        "deleteCloudJobIfNotStale",
+        "fetchCloudJobById",
+        "fetchCloudJobs",
+        "resolveUpsertAfterConditionalWrite",
+        "setCloudSyncTestHooks",
+        "shouldAcceptJobUpsert",
+        "shouldAcceptLocalWrite",
+        "upsertCloudJobIfNotStale",
+        "upsertCloudJobs"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./jobSyncFingerprint",
+        "./storage",
+        "./supabaseClient"
+      ],
+      "depends_on": [
+        "src/lib/jobSyncFingerprint.ts",
+        "src/lib/storage.ts",
+        "src/lib/supabaseClient.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/cloudJobQueue.integration.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 173,
+      "sha256": "1769d9d1d5eac7971910af49f51be9a266996afe2ba04440caf1122d0dabb7c2",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./cloudJobOperations",
+        "./cloudJobQueue",
+        "./cloudJobQueueDb"
+      ],
+      "depends_on": [
+        "src/lib/cloudJobOperations.ts",
+        "src/lib/cloudJobQueue.ts",
+        "src/lib/cloudJobQueueDb.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/cloudJobQueue.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 84,
+      "sha256": "d6bb8e03d2a7dc0eec797f6ff2ad8c29b7384884e22865d6b2a39e50fedf3031",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "./cloudJobQueue",
+        "./cloudJobQueueDb"
+      ],
+      "depends_on": [
+        "src/lib/cloudJobQueue.ts",
+        "src/lib/cloudJobQueueDb.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/cloudJobQueue.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 328,
+      "sha256": "ce1ceff49c630af852478979b8712944e3edac0e8d3e9ed8a6c76be2737b58fc",
+      "exports": [
+        "CloudSaveStatus",
+        "MAX_CLOUD_SYNC_ATTEMPTS",
+        "computeRetryDelayMs",
+        "enqueueCloudJobDelete",
+        "enqueueCloudJobUpsert",
+        "flushCloudJobQueue",
+        "getCloudJobQueueSnapshot",
+        "mergeQueueStatus",
+        "pickNextRetryAtMs",
+        "processCloudJobQueue",
+        "setCloudJobQueueStoreForTests",
+        "setCloudQueueDrainedListener",
+        "setCloudRemoteNewerListener",
+        "setCloudSaveStatusListener",
+        "startCloudJobQueue",
+        "stopCloudJobQueue"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./cloudJobOperations",
+        "./cloudJobQueueDb"
+      ],
+      "depends_on": [
+        "src/lib/cloudJobOperations.ts",
+        "src/lib/cloudJobQueueDb.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/cloudJobQueueDb.idb.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 78,
+      "sha256": "60ae741f63ff4ed0680a6302a98e1d13f3204683f54591e77b7bca095897354c",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "./cloudJobQueueDb"
+      ],
+      "depends_on": [
+        "src/lib/cloudJobQueueDb.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/cloudJobQueueDb.ts",
+      "kind": "ts",
+      "summary": "IndexedDB persistence for durable cloud job sync operations.",
+      "lines": 245,
+      "sha256": "b6b386a7eef5781c85e27096767ec56c5a0126905d6315db04f1719e50876590",
+      "exports": [
+        "CloudJobQueueKind",
+        "CloudJobQueueRecord",
+        "MemoryCloudJobQueueStore",
+        "QueueRevisionCommitResult",
+        "QueueRevisionMutateResult",
+        "clearQueueRecordsForUser",
+        "deleteQueueRecord",
+        "deleteQueueRecordIfRevisionMatches",
+        "getQueueRecord",
+        "listQueueRecordsForUser",
+        "mutateQueueRecordIfRevisionMatches",
+        "putQueueRecord",
+        "queueRecordKey"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/cloudJobRpcSemantics.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 56,
+      "sha256": "ed443ed9cdfbfd01f09abf3d6485819c4bd0b96282ba067b2dd1fd4a51dc1465",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./cloudJobOperations"
+      ],
+      "depends_on": [
+        "src/lib/cloudJobOperations.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/cloudPrefsPush.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 31,
+      "sha256": "3e7667ce37b68ef91518a8d55e138b0a40affe02d59bc1a9b0000911cd1f0591",
+      "exports": [
+        "registerCloudPrefsPushImpl",
+        "scheduleCloudPrefsPush",
+        "schedulePushUserPrefs",
+        "setCloudPrefsPushContext"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/communityMaterials.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 238,
+      "sha256": "a9d69155a952667c0d7c8f1b6cd0c71b366506fa40f5127cd1c535a79c106204",
+      "exports": [
+        "COMMUNITY_EDGING_SELECT",
+        "CommunityAcceptEdging",
+        "CommunityMaterialOffer",
+        "CommunityMaterialsPrefs",
+        "NEW_EDGING_SELECT",
+        "acceptCommunityMaterialIntoCatalog",
+        "applyCommunityMaterialsPrefsFromCloud",
+        "communityEdgingLabel",
+        "communityKeyFromMaterial",
+        "communityOfferToDraft",
+        "dismissCommunityMaterial",
+        "fetchPendingCommunityMaterials",
+        "loadCommunityMaterialsPrefs",
+        "markCommunityMaterialsSeen",
+        "publishCommunityMaterialsFromCatalog",
+        "saveCommunityMaterialsPrefs"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./constants",
+        "./materialCatalog",
+        "./supabaseClient",
+        "./userDataScope"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/materialCatalog.ts",
+        "src/lib/supabaseClient.ts",
+        "src/lib/userDataScope.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/connectingFittingCatalog.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 44,
+      "sha256": "96d84b1aa434ce2ac547de4b9c249bcdd07e6acb2d6e6920291d2ca26c79ff5c",
+      "exports": [
+        "CONNECTING_FITTING_CATALOG",
+        "CONNECTING_FITTING_ID_CORNER_BLOCK",
+        "ConnectingFittingCatalogEntry",
+        "GELMAR_CONNECTING_FITTINGS_SCRAPED_AT",
+        "getConnectingFittingById",
+        "getDefaultConnectingFittingPrices"
+      ],
+      "default_export": false,
+      "imports": [
+        "../data/gelmarConnectingFittings.json"
+      ],
+      "depends_on": [],
+      "imports_unresolved": [
+        "../data/gelmarConnectingFittings.json"
+      ]
+    },
+    {
+      "path": "src/lib/connectingFittingRules.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 65,
+      "sha256": "d7d00487be9fc9250e3baa2203bf0c24f1dc3a6f704a6cd719de01f7e913e7f0",
+      "exports": [
+        "SCREWS_PER_CORNER_BLOCK",
+        "calcJobConnectingFittings",
+        "connectingFittingLineDetail"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./connectingFittingCatalog",
+        "./cornerBlockRules",
+        "./hardwarePricing"
+      ],
+      "depends_on": [
+        "src/lib/connectingFittingCatalog.ts",
+        "src/lib/cornerBlockRules.ts",
+        "src/lib/hardwarePricing.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/constants.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 311,
+      "sha256": "75a24944ff92e90f673b25c18c556b7830de3065fe3879853117ccd4781e32b2",
+      "exports": [
+        "BACKING_LABELS",
+        "CONNECTING_FITTING_CATALOG",
+        "COUNTERTOP_LABELS",
+        "CUT_SIZE_MODE_LABELS",
+        "DEFAULT_CONNECTING_FITTING_PRICES",
+        "DEFAULT_CUT_HOUSE_CHARGES",
+        "DEFAULT_EDGING",
+        "DEFAULT_HANDLE_PRICES",
+        "DEFAULT_HINGE_PRESET_ID",
+        "DEFAULT_HINGE_PRICES",
+        "DEFAULT_INSTALL_RATES",
+        "DEFAULT_MASONITE",
+        "DEFAULT_MATERIALS",
+        "DEFAULT_PLASTIC_KICKPLATE",
+        "DEFAULT_QUOTE_TERMS",
+        "DEFAULT_RUNNER_PRICES",
+        "DEFAULT_SCREW_PRICES",
+        "DEFAULT_SCREW_USAGE",
+        "DEFAULT_SETTINGS",
+        "EDGING_LABELS",
+        "GELMAR_CONNECTING_FITTINGS_SCRAPED_AT",
+        "GELMAR_HANDLES",
+        "GELMAR_HANDLES_SCRAPED_AT",
+        "GELMAR_HINGES",
+        "GELMAR_HINGES_SCRAPED_AT",
+        "GELMAR_RUNNERS",
+        "GELMAR_SCRAPED_AT",
+        "GELMAR_SCREWS_SCRAPED_AT",
+        "HANDLE_CATALOG",
+        "HINGE_CATALOG",
+        "HandleCatalogEntry",
+        "HingeCatalogEntry",
+        "KICKPLATE_COVERAGE_LABELS",
+        "KICKPLATE_EDGING_CHECKBOXES",
+        "KICKPLATE_TYPE_LABELS",
+        "MOUNT_TYPE_LABELS",
+        "RUNNER_CATALOG",
+        "RUNNER_PRESETS",
+        "RunnerCatalogEntry",
+        "SCREW_CATALOG",
+        "SHEET_SIZE_PRESETS",
+        "ScrewCatalogEntry",
+        "UNIT_TYPE_LABELS",
+        "defaultPlinth",
+        "getConnectingFittingById",
+        "getDefaultConnectingFittingPrices",
+        "getDefaultHandlePrices",
+        "getDefaultHingePrices",
+        "getDefaultRunnerPrices",
+        "getDefaultScrewPrices",
+        "getHandleById",
+        "getHandleGroups",
+        "getHingeById",
+        "getHingeGroups",
+        "getRunnerById",
+        "getRunnerClearances",
+        "getRunnerGroups",
+        "getScrewById",
+        "isFloorCorner",
+        "isFloorUnit",
+        "isKitchenBase",
+        "isSpiceCupboard",
+        "isTallFloor",
+        "isWallCorner",
+        "isWallUnit",
+        "mountTypesForUnitType",
+        "normalizeMountType",
+        "plinthHasKickplate",
+        "showsKickplate",
+        "usesWallStyleCarcass"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./connectingFittingCatalog",
+        "./edgingCutSize",
+        "./handleCatalog",
+        "./hingeCatalog",
+        "./installRules",
+        "./runnerCatalog",
+        "./screwCatalog",
+        "./screwRules"
+      ],
+      "depends_on": [
+        "src/lib/connectingFittingCatalog.ts",
+        "src/lib/edgingCutSize.ts",
+        "src/lib/handleCatalog.ts",
+        "src/lib/hingeCatalog.ts",
+        "src/lib/installRules.ts",
+        "src/lib/runnerCatalog.ts",
+        "src/lib/screwCatalog.ts",
+        "src/lib/screwRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/cornerBlockRules.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 108,
+      "sha256": "42a687114d498131001e4025b17c3129a435892c5ac5bf4dc900c62200765140",
+      "exports": [
+        "CORNER_BLOCKS_MELAMINE_BACKING",
+        "cornerBlockUsageDetail",
+        "cornerBlocksPerCupboard",
+        "floorTopFillerCount",
+        "resolveLeftSideVisible",
+        "resolveRightSideVisible",
+        "totalCornerBlocksOnJob",
+        "visibleSideCount"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./carcassRules"
+      ],
+      "depends_on": [
+        "src/lib/carcassRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/costSummaryGroups.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 33,
+      "sha256": "3d2df23367c3fbb456f17a566853c68bb765be0e9ed01ba1a37fcf32585d4058",
+      "exports": [
+        "WOOD_MATERIAL_COST_CATEGORIES",
+        "WoodMaterialCostCategory",
+        "isWoodMaterialCostLine",
+        "splitQuoteCostLines"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types"
+      ],
+      "depends_on": [
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/currency.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 89,
+      "sha256": "c29396bf4ae20d16c0f0b937cbf51c6fc9256d95b984986e7ce42d1a42a0f98d",
+      "exports": [
+        "DEFAULT_QUOTE_CURRENCY",
+        "QUOTE_CURRENCIES",
+        "QuoteCurrencyCode",
+        "QuoteCurrencyDef",
+        "formatMoney",
+        "priceInputLabel",
+        "quoteCurrencyLine",
+        "ratePerUnitLabel",
+        "resolveQuoteCurrency",
+        "resolveQuoteCurrencyCode"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types"
+      ],
+      "depends_on": [
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/customExtrasRules.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 63,
+      "sha256": "0fc91c5f90c318cf592415079e5853e80c5146a128b65d806014ceb3731b48c0",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./constants",
+        "./customExtrasRules"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/customExtrasRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/customExtrasRules.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 92,
+      "sha256": "3bc2295a0a037941d1fa7d4536346859d42928b72094e533e55b0a8d1f3b160b",
+      "exports": [
+        "CustomExtraBoardCut",
+        "customExtraBoardCuts",
+        "customExtraPartName",
+        "customExtrasForCutList",
+        "defaultCustomExtraPart",
+        "usesBedroomExtrasForm",
+        "usesCustomExtrasForm"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./edgingCutSize",
+        "./extrasRules"
+      ],
+      "depends_on": [
+        "src/lib/edgingCutSize.ts",
+        "src/lib/extrasRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/cutHouseCharges.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 155,
+      "sha256": "159be283e5d1a2875fd2267558bfb42e2c7ea782cc97adbce925b762742d2d75",
+      "exports": [
+        "appendCutHouseCosts",
+        "billableEdgingMetres",
+        "countFactoryDrillHoles",
+        "jobHasCutHouseOrdering",
+        "masoniteQuoteSheetCount",
+        "materialUsesCutHouse",
+        "resolveCutHouseCharges"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./constants",
+        "./doorRules",
+        "./frontLayout",
+        "./materialSupplierPrices",
+        "./orderSupplier",
+        "./vat"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/doorRules.ts",
+        "src/lib/frontLayout.ts",
+        "src/lib/materialSupplierPrices.ts",
+        "src/lib/orderSupplier.ts",
+        "src/lib/vat.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/cutListWarnings.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 46,
+      "sha256": "84fcbd66c50a6e2aaaec0315af29ea2ca34e5345263c1f12c59c9010a975e46f",
+      "exports": [
+        "POSTFORM_TOP_NOTICE",
+        "getDrawerCutListWarnings",
+        "jobNeedsPostformTopQuote"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./constants",
+        "./drawerRules"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/drawerRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/deviceInstallId.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 18,
+      "sha256": "59407a7864a29877472b42334fc342e38838b1b3651a7ec1e68b27f9f7047e73",
+      "exports": [
+        "getDeviceInstallId"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/doorCustomSizes.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 84,
+      "sha256": "04546ed43d42853ebcfb0c1ab88c37609b3ef5369f646917b40d2ed81577634b",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./doorRules",
+        "./frontLayout"
+      ],
+      "depends_on": [
+        "src/lib/doorRules.ts",
+        "src/lib/frontLayout.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/doorRules.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 60,
+      "sha256": "4f711a11333acdb45f22a52ee8bbda17aa0c1d7aae528eb97584c13edf77f787",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./doorRules"
+      ],
+      "depends_on": [
+        "src/lib/doorRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/doorRules.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 182,
+      "sha256": "e238fe5b73abbc0a93fe93ab58743f47eb71bf73994406a96bc76d9213d4c142",
+      "exports": [
+        "DEFAULT_DOOR_GAPS",
+        "DOOR_SIDE_GAP_MM",
+        "HINGE_HOLE_HEIGHT_SPLIT_MM",
+        "HINGE_HOLE_OPTIONS",
+        "defaultHingeHoles",
+        "doorCutListSize",
+        "doorPanelHeight",
+        "doorPanelWidth",
+        "doorSizeSummary",
+        "hingesPerDoorLeafForDoor",
+        "minDoorOpeningHeight",
+        "resolveDoorGaps",
+        "resolveHingeHoleCount",
+        "seedCustomDoorHeights",
+        "syncDoorOpeningFromHeight",
+        "targetDoorOpeningHeight",
+        "upgradeLegacyDoorGaps",
+        "usesCustomDoorSizes"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./edgingCutSize"
+      ],
+      "depends_on": [
+        "src/lib/edgingCutSize.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/drawerBoxRules.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 38,
+      "sha256": "f707cdfcf80562aace4f58a4ea6191afae32844545512b6402bc762136cf276f",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "./drawerBoxRules"
+      ],
+      "depends_on": [
+        "src/lib/drawerBoxRules.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/drawerBoxRules.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 107,
+      "sha256": "8ee3e2cee071da4b1e7766c4186dba313efd61541408641a62a95e9a1c0b1a53",
+      "exports": [
+        "DRAWER_BOX_FRONT_BACK_EDGING",
+        "DRAWER_BOX_SIDE_EDGING",
+        "carcassInternalWidth",
+        "drawerBoxFrontBackWidth",
+        "drawerBoxFrontBackWidthNote",
+        "drawerBoxInnerSize",
+        "drawerBoxSideDepth",
+        "drawerBoxSideDepthNote",
+        "drawerBoxSolidBottomSize",
+        "resolveDrawerBoxFrontBackEdgingPattern",
+        "resolveDrawerBoxSideEdgingPattern",
+        "stockRunnerLengthMm"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types"
+      ],
+      "depends_on": [
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/drawerCustomSizes.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 104,
+      "sha256": "61010136335282c510278bf45abaa7658f27a0ff4784f19b8c9808f2e0b75a3f",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./drawerRules",
+        "./frontLayout"
+      ],
+      "depends_on": [
+        "src/lib/drawerRules.ts",
+        "src/lib/frontLayout.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/drawerRules.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 299,
+      "sha256": "9946a8993553514da282abc1c240ae9b155febade43d2bdd95578ca797fcf516",
+      "exports": [
+        "DEFAULT_DRAWER_GAPS",
+        "DEFAULT_GAP_TO_DOOR_MM",
+        "DRAWER_STACK_GAP_MM",
+        "activeDrawers",
+        "drawerFrontCutListSize",
+        "drawerFrontHeight",
+        "drawerFrontPanelHeight",
+        "drawerFrontVsBoxWarning",
+        "drawerFrontWidth",
+        "drawerSizeSummary",
+        "frontStackFit",
+        "frontStackOverflowWarning",
+        "isActiveDrawer",
+        "resolveDrawerBoxMaterialId",
+        "resolveDrawerFrontMaterialId",
+        "resolveDrawerGaps",
+        "resolveDrawerStackGaps",
+        "resolveFrontQty",
+        "resolveGapToDoor",
+        "seedCustomFrontHeights",
+        "syncDrawerOpeningFromFront",
+        "targetDrawerOpeningHeight",
+        "totalActiveDrawerOpeningHeight",
+        "totalDrawerFrontSlots",
+        "usesCustomDrawerSizes"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./edgingCutSize"
+      ],
+      "depends_on": [
+        "src/lib/edgingCutSize.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/edgingCutSize.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 331,
+      "sha256": "f7312fe25aec10ae65dbee6d931da0070ccb8395cd0dfd22feb345aad93e5296",
+      "exports": [
+        "CUT_SIZE_MODE_CUTLIST_HINT",
+        "CUT_SIZE_MODE_LABELS",
+        "LongAlong",
+        "PanelCutSizeResult",
+        "applyCutSizeMode",
+        "applyCutSizeModeFromEdgeCounts",
+        "deductEdgingFromDimensions",
+        "deductEdgingFromEdgeCounts",
+        "edgingRunMm",
+        "edgingRunMmFromEdgeCounts",
+        "factoryCutDimensions",
+        "formatCutListDimensions",
+        "formatPanelCutSizeSummary",
+        "getBoardEdgingThickness",
+        "longAndShortMm",
+        "panelCutSizes",
+        "resolveEdgingThickness"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types"
+      ],
+      "depends_on": [
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/edgingPatternSync.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 15,
+      "sha256": "b912e3ac4489b8f00cc2b46b036cadb4fd8a5c07f4d3f485086a239c47a7271b",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "./edgingCutSize",
+        "./edgingPatternSync"
+      ],
+      "depends_on": [
+        "src/lib/edgingCutSize.ts",
+        "src/lib/edgingPatternSync.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/edgingPatternSync.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 14,
+      "sha256": "8f01d213b9e557426f69a221257bfc4839b0c1fdb9465e14dc46bbc4abf5e110",
+      "exports": [
+        "NO_EDGING_MATERIAL_ID",
+        "edgingMaterialIdForPattern"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types"
+      ],
+      "depends_on": [
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/edgingWarnings.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 47,
+      "sha256": "d014b23f9a6d1d067d5ebe106d0ef82aca2be194b3d5aad63bd404a7c1becda8",
+      "exports": [
+        "getDoorDrawerEdgingWarnings"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./drawerRules"
+      ],
+      "depends_on": [
+        "src/lib/drawerRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/extraDrawerCarcass.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 10,
+      "sha256": "cb0b686be35a59af51693695af077a8f8faa723f4356acef20efc8bf4a63f2ec",
+      "exports": [
+        "extraDrawerCarcassSize"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types"
+      ],
+      "depends_on": [
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/extrasRules.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 267,
+      "sha256": "68be31dc828662874dcc7a3ea4a643655c2174df628da3b78c93e8788c22f1c3",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./drawerBoxRules",
+        "./extrasRules"
+      ],
+      "depends_on": [
+        "src/lib/drawerBoxRules.ts",
+        "src/lib/extrasRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/extrasRules.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 309,
+      "sha256": "287d946a4360c29ecd40a5b6d8999a9fad9958c050f2d55f9e9ce2165d95f630",
+      "exports": [
+        "ExtraBoardCut",
+        "defaultBedroomWallExtra",
+        "extraBoardCuts",
+        "extraDrawerCarcassSize",
+        "extraLayoutUnit",
+        "extraPartMaterialId",
+        "extraPartPrefix",
+        "extrasForCutList",
+        "extrasSectionEnabled",
+        "normalizeBedroomWallExtra"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./carcassRules",
+        "./edgingCutSize",
+        "./extraDrawerCarcass",
+        "./kickplateEdging"
+      ],
+      "depends_on": [
+        "src/lib/carcassRules.ts",
+        "src/lib/edgingCutSize.ts",
+        "src/lib/extraDrawerCarcass.ts",
+        "src/lib/kickplateEdging.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/factoryCutList.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 336,
+      "sha256": "66776295a0588f87a952ba4a29b2c2dcee50f965fdd88a1003654c5de4a11e9d",
+      "exports": [
+        "FactoryCutListGroup",
+        "FactoryCutListGroupHeading",
+        "FactoryCutListRow",
+        "FactoryEdgingTicks",
+        "buildFactoryCutListGroups",
+        "buildFactoryCutListRows",
+        "drawFactoryCutListGroupHeading",
+        "drawFactoryEdgingTick",
+        "edgingPatternToFactoryTicks",
+        "factoryCutListGroupHeading",
+        "factoryCutListGroupHeadingPlain",
+        "factoryTickCell",
+        "factoryTickCellPdf",
+        "mergeFactoryRowsByCutSpec",
+        "pieceToFactoryRow"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./edgingCutSize",
+        "./kickplateEdging",
+        "./sheetLayout"
+      ],
+      "depends_on": [
+        "src/lib/edgingCutSize.ts",
+        "src/lib/kickplateEdging.ts",
+        "src/lib/sheetLayout.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/floorCornerRules.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 100,
+      "sha256": "497272f6fe40889c378d3165405c8e3e5d301092a81a757553b6e28c31366bb2",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./calculator",
+        "./constants",
+        "./floorCornerRules"
+      ],
+      "depends_on": [
+        "src/lib/calculator.ts",
+        "src/lib/constants.ts",
+        "src/lib/floorCornerRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/floorCornerRules.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 199,
+      "sha256": "30887e3801b5f86a00346896e7a36f84c0aa1b8a582ddb67e416817ef1a4a93f",
+      "exports": [
+        "FLOOR_CORNER_DEFAULT_HEIGHT_MM",
+        "FLOOR_CORNER_DOOR1_WIDTH_MM",
+        "FLOOR_CORNER_DOOR2_WIDTH_MM",
+        "FLOOR_CORNER_FILLER_EDGING",
+        "FLOOR_CORNER_FILLER_LENGTH_MM",
+        "FLOOR_CORNER_FILLER_QTY",
+        "FLOOR_CORNER_FILLER_WIDTH_MM",
+        "FLOOR_CORNER_MASONITE_QTY",
+        "FLOOR_CORNER_MASONITE_WIDTH_MM",
+        "FLOOR_CORNER_PANEL_MM",
+        "FLOOR_CORNER_SIDE_DEPTH_MM",
+        "FLOOR_CORNER_SIDE_EDGING",
+        "FloorCornerSizes",
+        "applyFloorCornerDefaults",
+        "calcFloorCornerSizes",
+        "floorCornerDoorGaps",
+        "floorCornerDoorHeightMm",
+        "syncFloorCornerDoors"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./doorRules",
+        "./hingeCatalog"
+      ],
+      "depends_on": [
+        "src/lib/doorRules.ts",
+        "src/lib/hingeCatalog.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/footCatalog.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 10,
+      "sha256": "187b0c29408c414c39c1b401c96c3e4167143cef66fa9e1a788f736eb5057803",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "./footCatalog"
+      ],
+      "depends_on": [
+        "src/lib/footCatalog.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/footCatalog.ts",
+      "kind": "ts",
+      "summary": "Gelmar adjustable kitchen leg — quoted per foot on floor units (plinth).",
+      "lines": 20,
+      "sha256": "1319f317a3f0d98958f93dc4fcbe58d4fdf4e2fbe3b820f4691305664bb5caff",
+      "exports": [
+        "GELMAR_CABINET_FOOT",
+        "cabinetFootHardwareDescription",
+        "cabinetFootHardwareDetail"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/frontLayout.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 309,
+      "sha256": "4784f0b9d0842b5cbbfc4ea6b7c9c07528022e4cf0752a2adcbe29e7693f0b9b",
+      "exports": [
+        "FrontLayoutOptions",
+        "defaultDrawerOpeningHeight",
+        "maxDrawerOpeningHeight",
+        "minDrawerOpeningHeight",
+        "resolveFrontLayout",
+        "syncFrontLayoutToUnit",
+        "totalDoorOpeningHeight",
+        "totalDrawerOpeningHeight"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./constants",
+        "./doorRules",
+        "./drawerRules",
+        "./floorCornerRules",
+        "./wallCornerRules"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/doorRules.ts",
+        "src/lib/drawerRules.ts",
+        "src/lib/floorCornerRules.ts",
+        "src/lib/wallCornerRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/gelmarKickplateCatalog.ts",
+      "kind": "ts",
+      "summary": "Gelmar white PVC plinth strips (3 m) used for plastic kickplates.",
+      "lines": 53,
+      "sha256": "ab3b50952e038b3ebc6075ddd35377bd951c4fbf165a67f0aff06e47cccd677f",
+      "exports": [
+        "GELMAR_KICKPLATE_PRODUCTS",
+        "GELMAR_PLINTH_CORNER_PRODUCTS",
+        "GelmarKickplateHeight",
+        "GelmarPlinthCornerHeight",
+        "gelmarKickplateProduct",
+        "gelmarPlinthCornerProduct"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/gelmarPriceRefresh.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 110,
+      "sha256": "9354c09413b1fdc1b2a94572bb23be64eaf54f6763b6b3ddeb8aaae907350066",
+      "exports": [
+        "GELMAR_REFRESH_FAILURE_MESSAGE",
+        "GelmarPriceChange",
+        "GelmarPriceChecked",
+        "GelmarRefreshUiState",
+        "applyGelmarPricesToJob",
+        "emptyGelmarRefreshUi",
+        "fetchGelmarLivePrices",
+        "gelmarRefreshFetchErrorMessage",
+        "gelmarRefreshNote",
+        "notifyGelmarRefreshFailure"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/gelmarPriceSnapshot.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 95,
+      "sha256": "69aa306f689d79f27c7bca86cedfa7d2b9c668e13b81472891d66c5e6f611bff",
+      "exports": [
+        "GelmarPriceCategory",
+        "GelmarPriceSnapshot",
+        "applyGelmarSnapshotToJobPricing",
+        "loadGelmarPriceSnapshot",
+        "mergeGelmarSnapshots",
+        "patchGelmarCategoryPrices",
+        "saveGelmarPriceSnapshot"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./cloudPrefsPush",
+        "./userDataScope"
+      ],
+      "depends_on": [
+        "src/lib/cloudPrefsPush.ts",
+        "src/lib/userDataScope.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/gelmarProductImage.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 27,
+      "sha256": "0615bb6846c3ab89696e03498ec269debc08686e82fa809787cf2ae2d0f3d111",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "./gelmarProductImage"
+      ],
+      "depends_on": [
+        "src/lib/gelmarProductImage.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/gelmarProductImage.ts",
+      "kind": "ts",
+      "summary": "Magento catalog files on gelmar.co.za: first two SKU chars are folder names.",
+      "lines": 53,
+      "sha256": "090ad6efe7f51af0be3c0a9f3e8698d6ffb9abbec74094f1515a98d283a01650",
+      "exports": [
+        "gelmarCatalogSearchUrl",
+        "gelmarProductImageCandidates",
+        "isLikelyGelmarPlaceholderImage",
+        "uncacheGelmarMediaUrl"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/handleCatalog.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 101,
+      "sha256": "4929bd78253a7fde1ceb2de5a4f2828ce7569c574edd40d4179c7ca0945706ce",
+      "exports": [
+        "GELMAR_HANDLES",
+        "GELMAR_HANDLES_SCRAPED_AT",
+        "HANDLE_CATALOG",
+        "HANDLE_CATEGORY_LABELS",
+        "HANDLE_CATEGORY_ORDER",
+        "HandleCatalogEntry",
+        "getDefaultHandlePrices",
+        "getHandleById",
+        "getHandleGroups"
+      ],
+      "default_export": false,
+      "imports": [
+        "../data/gelmarHandles.json"
+      ],
+      "depends_on": [],
+      "imports_unresolved": [
+        "../data/gelmarHandles.json"
+      ]
+    },
+    {
+      "path": "src/lib/handleRules.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 86,
+      "sha256": "069aa2a5c5b402db676d0ece8ee16b1604a723144a320c89a3aab95d09337352",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./constants",
+        "./handleCatalog",
+        "./handleRules",
+        "./hardwarePricing",
+        "./installRules"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/handleCatalog.ts",
+        "src/lib/handleRules.ts",
+        "src/lib/hardwarePricing.ts",
+        "src/lib/installRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/handleRules.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 79,
+      "sha256": "5a0e8193ddc712db47364786444514fa48cf38603d8f7dd8cad847b8239c9604",
+      "exports": [
+        "CABINET_HANDLE_DESCRIPTION",
+        "DEFAULT_HANDLE_COUNT",
+        "HANDLE_COUNT_OPTIONS",
+        "handleDisplayName",
+        "handleUsesGelmar",
+        "isUsingJobDefaultHandle",
+        "jobDefaultHandleEntry",
+        "nestHandleDetail",
+        "resolveHandleCatalogEntry",
+        "resolveHandleCount",
+        "resolveHandlePriceEach",
+        "resolvePartHandle"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./handleCatalog",
+        "./hardwarePricing"
+      ],
+      "depends_on": [
+        "src/lib/handleCatalog.ts",
+        "src/lib/hardwarePricing.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/hardwareNest.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 156,
+      "sha256": "a8528ccd9959aeb616f2944a7bf981ee6263a3ad00ca93db324044606255a1d7",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "./handleRules",
+        "./hardwareNest"
+      ],
+      "depends_on": [
+        "src/lib/handleRules.ts",
+        "src/lib/hardwareNest.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/hardwareNest.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 74,
+      "sha256": "eb23e6ea3f7c2afeac1192e79836eb78d25aadc5a3a6f88754def683bf3f1d29",
+      "exports": [
+        "nestCabinetHandleHardware",
+        "nestHardwareByDetail",
+        "nestHardwareDetail"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./handleRules"
+      ],
+      "depends_on": [
+        "src/lib/handleRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/hardwarePricing.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 261,
+      "sha256": "15a8d0adcc8ee0657a5364dbe77d9095c4d873b8734c5c65b5e70a18d6543a6b",
+      "exports": [
+        "DEFAULT_HARDWARE_PRICING",
+        "calcCustomPackLines",
+        "getHandleByIdForJob",
+        "getHandleCatalogForJob",
+        "getHandleGroupsForJob",
+        "getHingeByIdForJob",
+        "getHingeCatalogForJob",
+        "getHingeGroupsForJob",
+        "getRunnerByIdForJob",
+        "getRunnerCatalogForJob",
+        "getRunnerClearancesForJob",
+        "getRunnerGroupsForJob",
+        "newCustomHardwareItem",
+        "resolveHandleUnitPrice",
+        "resolveHardwarePricing",
+        "resolveHingeUnitPrice",
+        "resolveRunnerUnitPrice",
+        "usesGelmarCatalog"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./handleCatalog",
+        "./hingeCatalog",
+        "./runnerCatalog"
+      ],
+      "depends_on": [
+        "src/lib/handleCatalog.ts",
+        "src/lib/hingeCatalog.ts",
+        "src/lib/runnerCatalog.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/hardwareShopping.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 119,
+      "sha256": "e2f08d8874750c56c20dc45d85f162eb08aabcee8628f9dfa56dc349260ba5ab",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./constants",
+        "./hardwareShopping"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/hardwareShopping.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/hardwareShopping.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 277,
+      "sha256": "8249ba4216f3e56140cd44a37603f261c769ab6b59fb9fa228146c4c15c447e1",
+      "exports": [
+        "HardwareShoppingItem",
+        "HardwareShoppingQtyUnit",
+        "buildHardwareShoppingList",
+        "formatShoppingQty",
+        "groupShoppingBySupplier",
+        "hardwareShoppingGrandTotal",
+        "loadHardwareShoppingTicks",
+        "parseSkuFromText",
+        "remainingShoppingItems",
+        "saveHardwareShoppingTicks"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./connectingFittingCatalog",
+        "./footCatalog",
+        "./gelmarKickplateCatalog",
+        "./gelmarProductImage",
+        "./handleCatalog",
+        "./hingeCatalog",
+        "./runnerCatalog",
+        "./screwCatalog",
+        "./userDataScope"
+      ],
+      "depends_on": [
+        "src/lib/connectingFittingCatalog.ts",
+        "src/lib/footCatalog.ts",
+        "src/lib/gelmarKickplateCatalog.ts",
+        "src/lib/gelmarProductImage.ts",
+        "src/lib/handleCatalog.ts",
+        "src/lib/hingeCatalog.ts",
+        "src/lib/runnerCatalog.ts",
+        "src/lib/screwCatalog.ts",
+        "src/lib/userDataScope.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/hardwareShoppingPdf.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 87,
+      "sha256": "9b3978f85e3fab70520b60e9a5e06e84c798aa94c778a72a31161d6bd80b81da",
+      "exports": [
+        "exportHardwareShoppingPdf"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./currency",
+        "./hardwareShopping",
+        "./pdfBrand"
+      ],
+      "depends_on": [
+        "src/lib/currency.ts",
+        "src/lib/hardwareShopping.ts",
+        "src/lib/pdfBrand.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/hingeCatalog.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 161,
+      "sha256": "42818538e1d8dcb5b47dbe919c1765fd40cc76d96421d88d128e6ecccf09ad61",
+      "exports": [
+        "DEFAULT_HINGE_PRESET_ID",
+        "GELMAR_HINGES",
+        "GELMAR_HINGES_SCRAPED_AT",
+        "HINGE_CATALOG",
+        "HINGE_CATEGORY_LABELS",
+        "HINGE_CATEGORY_ORDER",
+        "HingeCatalogEntry",
+        "HingeOverlay",
+        "getDefaultHingePrices",
+        "getHingeById",
+        "getHingeGroups"
+      ],
+      "default_export": false,
+      "imports": [
+        "../data/gelmarHinges.json"
+      ],
+      "depends_on": [],
+      "imports_unresolved": [
+        "../data/gelmarHinges.json"
+      ]
+    },
+    {
+      "path": "src/lib/installRules.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 110,
+      "sha256": "22ab0c39af58c472fd46ea3fa6aa7744d91849a9388709fcbaeb86b363efb1d8",
+      "exports": [
+        "DEFAULT_INSTALL_RATES",
+        "calcJobInstall",
+        "formatInstallSummary",
+        "resolveInstallRates"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./constants",
+        "./screwRules"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/screwRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/installerDetails.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 18,
+      "sha256": "67f2b0fee514d5ce34935a2b0fe668e99d7f5ac331f452910c012bd4df7a6d76",
+      "exports": [
+        "EMPTY_INSTALLER",
+        "normalizeInstallerDetails"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types"
+      ],
+      "depends_on": [
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/jobCloudSync.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 33,
+      "sha256": "d018431e3b897c66a414fde37bd25e46664f7f801c54a16d6f8585013a5452fa",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./jobCloudSync"
+      ],
+      "depends_on": [
+        "src/lib/jobCloudSync.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/jobCloudSync.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 253,
+      "sha256": "ed07eac0bc5dc69d7d2f6d33b64c499586074a42457728a42daca83be4142c55",
+      "exports": [
+        "CloudDeleteResult",
+        "CloudUpsertResult",
+        "deleteCloudJob",
+        "deleteCloudJobIfNotStale",
+        "fetchAccountPriceList",
+        "fetchCloudJobById",
+        "mergeJobLists",
+        "notifyCloudSaved",
+        "pullUserPrefs",
+        "pushAccountPrefsNow",
+        "pushUserPrefsFromLocal",
+        "scheduleDeleteCloudJob",
+        "schedulePushJobs",
+        "schedulePushUserPrefs",
+        "setCloudSaveListener",
+        "setCloudSyncUserId",
+        "syncAccountWithCloud",
+        "syncJobsWithCloud",
+        "upsertCloudJobIfNotStale"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./backupReminder",
+        "./cloudJobOperations",
+        "./cloudJobQueue",
+        "./cloudPrefsPush",
+        "./communityMaterials",
+        "./gelmarPriceSnapshot",
+        "./materialCatalog",
+        "./presets",
+        "./priceList",
+        "./storage",
+        "./supabaseClient",
+        "./userDataScope"
+      ],
+      "depends_on": [
+        "src/lib/backupReminder.ts",
+        "src/lib/cloudJobOperations.ts",
+        "src/lib/cloudJobQueue.ts",
+        "src/lib/cloudPrefsPush.ts",
+        "src/lib/communityMaterials.ts",
+        "src/lib/gelmarPriceSnapshot.ts",
+        "src/lib/materialCatalog.ts",
+        "src/lib/presets.ts",
+        "src/lib/priceList.ts",
+        "src/lib/storage.ts",
+        "src/lib/supabaseClient.ts",
+        "src/lib/userDataScope.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/jobMaterialDefaults.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 129,
+      "sha256": "b3f68673eb714171773b54ddb1df31b3b3ddb7514d2abc706d8cc29d42256b31",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./calculator",
+        "./constants",
+        "./jobMaterialDefaults"
+      ],
+      "depends_on": [
+        "src/lib/calculator.ts",
+        "src/lib/constants.ts",
+        "src/lib/jobMaterialDefaults.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/jobMaterialDefaults.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 102,
+      "sha256": "6f7936cb1d0951bbfd4a46e08274cdd8a7fcf13a0660de10105bdb7414397c23",
+      "exports": [
+        "ResolvedJobMaterialDefaults",
+        "omitJobMaterialDefaultsFromSettings",
+        "resolveJobMaterialDefaults"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types"
+      ],
+      "depends_on": [
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/jobSyncFingerprint.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 11,
+      "sha256": "91b74250dd67336737a241ff3c2b300c31b0476479ab461ba34d2f9880c09659",
+      "exports": [
+        "jobPayloadsEqual",
+        "jobSyncFingerprint"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types"
+      ],
+      "depends_on": [
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/kickplateEdging.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 249,
+      "sha256": "97ad02b5b80b36b6997c6459f922e28a98332a476ed9450603bc19c904046776",
+      "exports": [
+        "KICKPLATE_EDGING_NONE_VALUE",
+        "KickplateEdgingCounts",
+        "KickplateEdgingLongCount",
+        "KickplateEdgingShortCount",
+        "KickplateEdgingToggle",
+        "applyKickplateCutSizeMode",
+        "applyKickplateEdgingToggle",
+        "deductKickplateEdgingDimensions",
+        "edgeCountsToPattern",
+        "edgingTapeKeyFromMaterial",
+        "formatKickplateEdgingLabel",
+        "isKickplateEdgingChecked",
+        "kickplateEdgingFromLegacyPattern",
+        "kickplateEdgingMergeKey",
+        "kickplateEdgingRunMm",
+        "kickplateEdgingSummary",
+        "kickplateEdgingToFactoryTicks",
+        "kickplateHasNoEdging",
+        "pieceHasKickplateEdging",
+        "resolveBedroomWallSideFillerEdging",
+        "resolveBedroomWallTopFillerEdging",
+        "resolveFillerEdgeCounts",
+        "resolveKickplateEdgingCounts"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./edgingCutSize"
+      ],
+      "depends_on": [
+        "src/lib/edgingCutSize.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/kickplateRules.plasticHeight.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 109,
+      "sha256": "61410e6804af60e8b63df5b9eb8a949bd04c901b83521daef3cf565a3569c448",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./constants",
+        "./kickplateRules"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/kickplateRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/kickplateRules.plinthCorner.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 38,
+      "sha256": "e22e35b7b4af8331d987384c8c45940a83d8ff5cb6939009f776fc934d4f6fa7",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "./constants",
+        "./gelmarKickplateCatalog",
+        "./kickplateRules"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/gelmarKickplateCatalog.ts",
+        "src/lib/kickplateRules.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/kickplateRules.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 57,
+      "sha256": "66362ef1e2b8ae5ad6d0ea5e9700d798c5abdd6a9f35c602e8fdbc8c4b5fdd3a",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./kickplateRules"
+      ],
+      "depends_on": [
+        "src/lib/kickplateRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/kickplateRules.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 445,
+      "sha256": "86ac5afe34722ec5436f39060c5d38c20d179873854605f662d8e8c2607ab02a",
+      "exports": [
+        "DEFAULT_PLINTH_CORNER_PRICE_EACH",
+        "PLASTIC_KICKPLATE_HEIGHTS",
+        "PLASTIC_KICKPLATE_STRIP_LENGTH_M",
+        "PlasticKickplateHeight",
+        "WoodKickplatePiece",
+        "boardSheetCrossMm",
+        "boardSheetLengthMm",
+        "coverageLabel",
+        "isPlasticKickplateHeight",
+        "kickplateRunLengthMm",
+        "maxKickplateFrontRunMm",
+        "maxKickplatePieceRunMm",
+        "maxKickplateSideRunMm",
+        "normalizePlasticKickplate",
+        "plasticKickplatePurchaseDetail",
+        "plasticKickplateStripsToBuy",
+        "plinthCornerQtyPerCupboard",
+        "resolveGelmarPlasticKickplatePricePerMetre",
+        "resolveKickplateFrontRunMm",
+        "resolveKickplateSideRunMm",
+        "resolvePlasticKickplateProductForUnit",
+        "resolvePlinthCornerPriceEach",
+        "snapPlasticKickplateHeight",
+        "summarizePlasticKickplatePurchases",
+        "withGelmarCornerPrice",
+        "withGelmarKickplatePrice",
+        "woodKickplatePieces"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./gelmarKickplateCatalog"
+      ],
+      "depends_on": [
+        "src/lib/gelmarKickplateCatalog.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/masoniteSheetRules.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 117,
+      "sha256": "322bb1103def739f04c8960ed6545570030e147cf1b78d65af84ee6f96134d73",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./masoniteSheetRules"
+      ],
+      "depends_on": [
+        "src/lib/masoniteSheetRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/masoniteSheetRules.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 167,
+      "sha256": "3beec1f48e7da1dccd21dda94309cf95d05bc5dc131529024fc83503a832f9a0",
+      "exports": [
+        "DEFAULT_LARGE_MASONITE_H",
+        "DEFAULT_LARGE_MASONITE_PRICE",
+        "DEFAULT_LARGE_MASONITE_W",
+        "DEFAULT_SMALL_MASONITE_H",
+        "DEFAULT_SMALL_MASONITE_W",
+        "MasoniteSheetSizeLabel",
+        "ResolvedMasoniteSheet",
+        "panelFitsOnSheet",
+        "resolveLargeMasoniteSheet",
+        "resolveMasoniteSheetForJob",
+        "resolveMasoniteSheetIdentity",
+        "resolveSmallMasoniteSheet"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./sheetCost"
+      ],
+      "depends_on": [
+        "src/lib/sheetCost.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/materialCatalog.merge.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 139,
+      "sha256": "0e0b09257ec5a35a5aa739b9179c7d90be41ec0790c34a7b39690dd743f918ba",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./materialCatalog",
+        "./userDataScope"
+      ],
+      "depends_on": [
+        "src/lib/materialCatalog.ts",
+        "src/lib/userDataScope.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/materialCatalog.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 287,
+      "sha256": "fcdda619911d7b487fb52d4e2e68d444a59b54abdf351847d7c18e244cd2a37c",
+      "exports": [
+        "BoardCatalog",
+        "applyBoardAdditionsToJobs",
+        "applyCatalogToAllJobs",
+        "applyEdgingAdditionsToJobs",
+        "catalogFingerprint",
+        "catalogJobSyncFingerprint",
+        "ensureMaterialCatalog",
+        "hydrateJobFromCatalog",
+        "loadMaterialCatalog",
+        "mergeEdgingAddOnly",
+        "mergeEdgingIntoCatalog",
+        "mergeIntoMaterialCatalog",
+        "mergeMaterialsAddOnly",
+        "pushBoardCatalogToAllJobs",
+        "pushEdgingToAllJobs",
+        "saveMaterialCatalog",
+        "unionMaterialsFromJobs",
+        "upsertEdgingById",
+        "upsertMaterialCatalogFromJob",
+        "upsertMaterialsById"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./constants",
+        "./materialSupplierPrices",
+        "./orderSupplier",
+        "./userDataScope"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/materialSupplierPrices.ts",
+        "src/lib/orderSupplier.ts",
+        "src/lib/userDataScope.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/materialSupplierPrices.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 176,
+      "sha256": "db08570e04a4510bfd4c925603ebf50cb504f83c73cde448cd904e8f0c4df4e8",
+      "exports": [
+        "SUPPLIER_NAME_MIN_LENGTH",
+        "addMaterialSupplierRow",
+        "canonicalSupplierName",
+        "extractSupplierNamesFromMaterials",
+        "isCompleteSupplierName",
+        "mergeSupplierNameLists",
+        "normalizeMaterialSuppliers",
+        "normalizeSupplierName",
+        "pruneIncrementalSupplierNames",
+        "removeMaterialSupplier",
+        "setMaterialOrderFromSupplier",
+        "setMaterialQuoteFromSupplier",
+        "setMaterialQuoteManual",
+        "supplierNameInList",
+        "updateMaterialSupplier"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types"
+      ],
+      "depends_on": [
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/orderSupplier.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 146,
+      "sha256": "dcab9db8d41cdb606065401d1f1d58ab9cb4429611dace6fe4c4cab73bc5dcb3",
+      "exports": [
+        "MASONITE_MATERIAL_ID",
+        "collectOrderSupplierNamesFromJobMaterials",
+        "countUnassignedOrderSupplierPieces",
+        "filterPiecesForOrderSupplier",
+        "filterSheetMapGroupsForOrderSupplier",
+        "listOrderSuppliersOnJob",
+        "pieceMatchesOrderSupplierFilter",
+        "resolveOrderSupplierForMaterialId",
+        "slugifySupplierForFilename",
+        "summarizeUnassignedOrderSupplierPieces"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./masoniteSheetRules",
+        "./materialSupplierPrices"
+      ],
+      "depends_on": [
+        "src/lib/masoniteSheetRules.ts",
+        "src/lib/materialSupplierPrices.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/payfastCheckout.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 89,
+      "sha256": "a8f5dfceb5f662cc33b8f749b816d99fbe244c2f8f6b367acd0705459dec4bd5",
+      "exports": [
+        "startPayfastSubscription",
+        "subscriptionPriceLabel"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/pdf.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 596,
+      "sha256": "4c00a23bfdfe2534029b0c716896b93fc24234344314206f4d92c2e957fd9a97",
+      "exports": [
+        "CutListPdfMode",
+        "CutListPdfOptions",
+        "exportCutListPdf"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./constants",
+        "./costSummaryGroups",
+        "./currency",
+        "./cutListWarnings",
+        "./edgingCutSize",
+        "./factoryCutList",
+        "./hardwareNest",
+        "./orderSupplier",
+        "./pdfBrand",
+        "./quotePdf",
+        "./sheetLayout",
+        "./sheetMapPdf",
+        "./vat"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/costSummaryGroups.ts",
+        "src/lib/currency.ts",
+        "src/lib/cutListWarnings.ts",
+        "src/lib/edgingCutSize.ts",
+        "src/lib/factoryCutList.ts",
+        "src/lib/hardwareNest.ts",
+        "src/lib/orderSupplier.ts",
+        "src/lib/pdfBrand.ts",
+        "src/lib/quotePdf.ts",
+        "src/lib/sheetLayout.ts",
+        "src/lib/sheetMapPdf.ts",
+        "src/lib/vat.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/pdfBrand.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 58,
+      "sha256": "49af9fd283c697a5c0dc5da17d81856c732d0f5fb443af43d02e4cbc65d39f94",
+      "exports": [
+        "PdfBrandHeaderOptions",
+        "drawPdfBrandHeader",
+        "loadPdfLogoDataUrl"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/perUnitBreakdown.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 69,
+      "sha256": "e64cb06a6e303b0fbd00e87ff6c6fbd7dd2c8438e6ecc7fa601c3aa59af348a9",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./calculator",
+        "./constants",
+        "./hardwarePricing",
+        "./installRules",
+        "./perUnitBreakdown"
+      ],
+      "depends_on": [
+        "src/lib/calculator.ts",
+        "src/lib/constants.ts",
+        "src/lib/hardwarePricing.ts",
+        "src/lib/installRules.ts",
+        "src/lib/perUnitBreakdown.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/perUnitBreakdown.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 85,
+      "sha256": "ca7c7f30a026c4105c07a7b7683765d9f6c7a8415858d0400712e840cfeed36e",
+      "exports": [
+        "PerUnitBreakdownSection",
+        "buildPerUnitBreakdownSections"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./constants"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/presets.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 126,
+      "sha256": "3ece63b447c83a02ff7e6c336f598f2889543084d2d92a7e3c4082835abe3b38",
+      "exports": [
+        "UnitPresetsBundle",
+        "adoptLegacyUnitPresetsIfEmpty",
+        "deletePreset",
+        "loadPresets",
+        "loadPresetsBundle",
+        "mergePresetBundles",
+        "savePresets",
+        "saveUnitAsPreset",
+        "unitFromPreset",
+        "writePresetsBundle"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./cloudPrefsPush",
+        "./userDataScope"
+      ],
+      "depends_on": [
+        "src/lib/cloudPrefsPush.ts",
+        "src/lib/userDataScope.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/priceList.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 128,
+      "sha256": "077395317b90b3bb690b79e1b176790a0f96f9e7083fad1aa0d05bccac065e23",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./constants",
+        "./materialCatalog",
+        "./priceList",
+        "./userDataScope"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/materialCatalog.ts",
+        "src/lib/priceList.ts",
+        "src/lib/userDataScope.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/priceList.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 176,
+      "sha256": "81a58b864db8f00ce4b5845b9599bfe99e94ae07ea21daba2bda36b79fd4b224",
+      "exports": [
+        "PriceList",
+        "applyPriceListToJob",
+        "loadPriceList",
+        "normalizeSettingsFromPriceList",
+        "saveDefaultsAcrossJobs",
+        "savePriceListFromJob"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./constants",
+        "./installerDetails",
+        "./jobMaterialDefaults",
+        "./materialCatalog",
+        "./userDataScope"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/installerDetails.ts",
+        "src/lib/jobMaterialDefaults.ts",
+        "src/lib/materialCatalog.ts",
+        "src/lib/userDataScope.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/quotePdf.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 183,
+      "sha256": "bc7bf4eaf5078bb608eb414ae9f094eec3ddce9e2776c445c1927bb20457d1b1",
+      "exports": [
+        "exportClientQuotePdf"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./constants",
+        "./currency",
+        "./cutListWarnings",
+        "./pdfBrand",
+        "./vat"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/currency.ts",
+        "src/lib/cutListWarnings.ts",
+        "src/lib/pdfBrand.ts",
+        "src/lib/vat.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/runnerCatalog.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 221,
+      "sha256": "fc83006a76aa840e753628632ea871dc2db5ce1eda8d352879730398dc06584f",
+      "exports": [
+        "BRAND_RUNNER_PRESETS",
+        "GELMAR_RUNNERS",
+        "GELMAR_SCRAPED_AT",
+        "RUNNER_CATALOG",
+        "RUNNER_CATEGORY_LABELS",
+        "RUNNER_CATEGORY_ORDER",
+        "RunnerCatalogEntry",
+        "RunnerSource",
+        "getDefaultRunnerPrices",
+        "getRunnerById",
+        "getRunnerClearances",
+        "getRunnerGroups",
+        "suggestGelmarRunnerId"
+      ],
+      "default_export": false,
+      "imports": [
+        "../data/gelmarRunners.json"
+      ],
+      "depends_on": [],
+      "imports_unresolved": [
+        "../data/gelmarRunners.json"
+      ]
+    },
+    {
+      "path": "src/lib/screwCatalog.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 40,
+      "sha256": "eba4c1d00e390f8349446ca7ccf14d2759dd05eac4566fa54bac46d4505abc31",
+      "exports": [
+        "GELMAR_SCREWS_SCRAPED_AT",
+        "SCREW_CATALOG",
+        "ScrewCatalogEntry",
+        "getDefaultScrewPrices",
+        "getScrewById"
+      ],
+      "default_export": false,
+      "imports": [
+        "../data/gelmarScrews.json"
+      ],
+      "depends_on": [],
+      "imports_unresolved": [
+        "../data/gelmarScrews.json"
+      ]
+    },
+    {
+      "path": "src/lib/screwRules.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 252,
+      "sha256": "7d5da53a0743f8eedaa92ae98d0eddae52d35b250460c704a5ce3eb30f8ed1c3",
+      "exports": [
+        "DEFAULT_SCREW_USAGE",
+        "SCREW_ID_CHIPBOARD_4x16",
+        "SCREW_ID_DRYWALL_3_5x28",
+        "SCREW_ID_DRYWALL_3_5x28_120",
+        "SCREW_ID_DRYWALL_3_5x32",
+        "SCREW_ID_DRYWALL_3_5x41",
+        "SCREW_ID_DRYWALL_3_5x41_80",
+        "SCREW_ID_DRYWALL_6x32",
+        "activeDrawerBoxesPerCupboard",
+        "activeDrawerFrontsPerCupboard",
+        "calcFloorUnitScrewTotals",
+        "calcJobScrews",
+        "exposedCarcassSideCount",
+        "pickGelmarPackByQuantity",
+        "screwLineDetail"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./connectingFittingRules",
+        "./constants",
+        "./cornerBlockRules",
+        "./drawerRules",
+        "./hardwarePricing",
+        "./screwCatalog"
+      ],
+      "depends_on": [
+        "src/lib/connectingFittingRules.ts",
+        "src/lib/constants.ts",
+        "src/lib/cornerBlockRules.ts",
+        "src/lib/drawerRules.ts",
+        "src/lib/hardwarePricing.ts",
+        "src/lib/screwCatalog.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/sheetCost.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 80,
+      "sha256": "309a5793f7bfc24f52a5be2093db5c63374da57ab2181edb871f9ff1ce8d6571",
+      "exports": [
+        "DEFAULT_SHEET_PURCHASE_UNIT",
+        "SHEET_PURCHASE_FRACTION",
+        "estimateSheetsFromArea",
+        "formatSheetCount",
+        "masonitePurchaseFraction",
+        "resolveMasonitePurchaseUnit",
+        "resolveSheetPurchaseUnit",
+        "sheetPurchaseDetailLabel",
+        "sheetPurchaseFraction"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types"
+      ],
+      "depends_on": [
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/sheetLayout.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 201,
+      "sha256": "3ea84e126b5cfee6f99cbdcb9f3d5a7ea87033686f382a53b7ddf12b7fec1aa3",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "./sheetLayout"
+      ],
+      "depends_on": [
+        "src/lib/sheetLayout.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/sheetLayout.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 610,
+      "sha256": "1043b32292e4b957adba082782d6a053f0e1bc05cf31197d31d064dd49bfb03a",
+      "exports": [
+        "LayoutOffcut",
+        "LayoutOffcutRect",
+        "LayoutPaidRegion",
+        "LayoutPiece",
+        "LayoutPlacement",
+        "LayoutSheetDetail",
+        "MAX_STRIP_HEIGHT_SLACK_MM",
+        "MIN_OFFCUT_MM",
+        "SAW_KERF_MM",
+        "SheetLayoutResult",
+        "billedFractionLabel",
+        "grainLabel",
+        "layoutSheets",
+        "paidRegionForSheet",
+        "resolveSawKerfMm"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types"
+      ],
+      "depends_on": [
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/sheetLayoutPieces.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 58,
+      "sha256": "c78434f521c88e911e608ad9999ef95ff3f4ce2982f00ac94c335bd6c92ffdb2",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./sheetLayout",
+        "./sheetLayoutPieces"
+      ],
+      "depends_on": [
+        "src/lib/sheetLayout.ts",
+        "src/lib/sheetLayoutPieces.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/sheetLayoutPieces.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 28,
+      "sha256": "b6fe82a38e222d5aa2003673fa380049ff575aad45c0c354ca047844eb933e04",
+      "exports": [
+        "cutPiecesToLayout"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./sheetLayout"
+      ],
+      "depends_on": [
+        "src/lib/sheetLayout.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/sheetMapDiagram.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 209,
+      "sha256": "9d0d146b98f8fb3678518f614e5b5e9a797ee6e13cbcb895843988f7e0d10866",
+      "exports": [
+        "SheetMapSvgOptions",
+        "buildSheetMapSvg",
+        "guillotineCutLines",
+        "sheetMapSvgViewBoxSize"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types"
+      ],
+      "depends_on": [
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/sheetMapPdf.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 176,
+      "sha256": "0cf404cff8036c1ef9abe7f601f68247930d698ab0aebfb4985dfb1e1303134a",
+      "exports": [
+        "appendSheetMapsToPdf"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./sheetMapDiagram"
+      ],
+      "depends_on": [
+        "src/lib/sheetMapDiagram.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/sheetMaps.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 110,
+      "sha256": "20f0947387528bd314d3e910ee17b1925cb489339219383fb663b26af68261f3",
+      "exports": [
+        "calcSheetMaps"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./masoniteSheetRules",
+        "./sheetCost",
+        "./sheetLayout",
+        "./sheetLayoutPieces"
+      ],
+      "depends_on": [
+        "src/lib/masoniteSheetRules.ts",
+        "src/lib/sheetCost.ts",
+        "src/lib/sheetLayout.ts",
+        "src/lib/sheetLayoutPieces.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/sheetOffcuts.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 79,
+      "sha256": "066130c44a6ccc836ecb7279fb0dfbe5e8f19fdef669c76be447a6cc1cfa2fbf",
+      "exports": [
+        "calcBoardOffcuts"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./masoniteSheetRules",
+        "./sheetCost",
+        "./sheetLayout",
+        "./sheetLayoutPieces"
+      ],
+      "depends_on": [
+        "src/lib/masoniteSheetRules.ts",
+        "src/lib/sheetCost.ts",
+        "src/lib/sheetLayout.ts",
+        "src/lib/sheetLayoutPieces.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/spiceCupboardRules.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 24,
+      "sha256": "14059eeffe42b499c00bf8ad052adf946010640ea111abb09d4a042724c00e6d",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "./spiceCupboardRules"
+      ],
+      "depends_on": [
+        "src/lib/spiceCupboardRules.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/spiceCupboardRules.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 71,
+      "sha256": "b3f033e5606422260383e691fdc5ee9af8f4103bfdf6de4adda95f2db70bc3b0",
+      "exports": [
+        "DEFAULT_SPICE_FRONT_HEIGHT_MM",
+        "DEFAULT_SPICE_RUNNER_SIDE_CLEARANCE_MM",
+        "SPICE_FILLER_HEIGHT_MM",
+        "SpiceCupboardSizes",
+        "calcSpiceCupboardSizes",
+        "defaultSpiceCupboardConfig",
+        "resolveSpiceFrontHeightMm",
+        "resolveSpiceRunnerSideClearanceMm"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./drawerBoxRules"
+      ],
+      "depends_on": [
+        "src/lib/drawerBoxRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/storage.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 422,
+      "sha256": "1ca8b0c84677a9c6960dad5773c3d3a322de3a670ee9ee8324b710a2390bedf6",
+      "exports": [
+        "createNewJob",
+        "deleteJob",
+        "duplicateJob",
+        "exportAllJobsJson",
+        "exportJobJson",
+        "importJobsJson",
+        "loadJobs",
+        "migrateCutHouseCharges",
+        "migrateJob",
+        "migrateJobs",
+        "saveJobs",
+        "upsertJob"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./backupReminder",
+        "./connectingFittingCatalog",
+        "./constants",
+        "./doorRules",
+        "./drawerRules",
+        "./extrasRules",
+        "./floorCornerRules",
+        "./frontLayout",
+        "./gelmarPriceSnapshot",
+        "./handleCatalog",
+        "./hardwarePricing",
+        "./hingeCatalog",
+        "./installerDetails",
+        "./kickplateEdging",
+        "./kickplateRules",
+        "./materialCatalog",
+        "./materialSupplierPrices",
+        "./priceList",
+        "./runnerCatalog",
+        "./screwCatalog",
+        "./spiceCupboardRules",
+        "./userDataScope",
+        "./wallCornerRules"
+      ],
+      "depends_on": [
+        "src/lib/backupReminder.ts",
+        "src/lib/connectingFittingCatalog.ts",
+        "src/lib/constants.ts",
+        "src/lib/doorRules.ts",
+        "src/lib/drawerRules.ts",
+        "src/lib/extrasRules.ts",
+        "src/lib/floorCornerRules.ts",
+        "src/lib/frontLayout.ts",
+        "src/lib/gelmarPriceSnapshot.ts",
+        "src/lib/handleCatalog.ts",
+        "src/lib/hardwarePricing.ts",
+        "src/lib/hingeCatalog.ts",
+        "src/lib/installerDetails.ts",
+        "src/lib/kickplateEdging.ts",
+        "src/lib/kickplateRules.ts",
+        "src/lib/materialCatalog.ts",
+        "src/lib/materialSupplierPrices.ts",
+        "src/lib/priceList.ts",
+        "src/lib/runnerCatalog.ts",
+        "src/lib/screwCatalog.ts",
+        "src/lib/spiceCupboardRules.ts",
+        "src/lib/userDataScope.ts",
+        "src/lib/wallCornerRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/supabaseClient.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 23,
+      "sha256": "983d92322b3e6f566cd42a40b89a1e6c7572e908ec75f6e70d2adae6871d60ba",
+      "exports": [
+        "getSupabase",
+        "isSupabaseConfigured"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/timbercityCutList.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 156,
+      "sha256": "38ae0b32b082d6f4d148bbef8f95c9d77d6125f0e446fea848dfe07d18fabc59",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./calculator",
+        "./constants",
+        "./hardwarePricing",
+        "./installRules",
+        "./timbercityCutList"
+      ],
+      "depends_on": [
+        "src/lib/calculator.ts",
+        "src/lib/constants.ts",
+        "src/lib/hardwarePricing.ts",
+        "src/lib/installRules.ts",
+        "src/lib/timbercityCutList.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/timbercityCutList.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 201,
+      "sha256": "85bbabbcaa347233272a0ba1acd1e78ad4eef7e5eaca1f4255a63bdf1a494ada",
+      "exports": [
+        "TIMBERCITY_ROWS_PER_PAGE",
+        "TimbercityFormHeader",
+        "TimbercityFormPage",
+        "TimbercityFormRow",
+        "buildTimbercityFormPages",
+        "edgeLongLabel",
+        "edgeShortLabel",
+        "factoryRowToTimbercityRow",
+        "formatTimbercityEdgingType",
+        "timbercityPageLabel"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./factoryCutList",
+        "./installerDetails"
+      ],
+      "depends_on": [
+        "src/lib/factoryCutList.ts",
+        "src/lib/installerDetails.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/timbercityPdf.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 254,
+      "sha256": "ea9f2b4db8d1c37f83f0de6f08e4b4441cbb6da99042743e0d01aa996e8b4f33",
+      "exports": [
+        "TimbercityPdfOptions",
+        "exportTimbercityCutListPdf"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./orderSupplier",
+        "./sheetMapPdf",
+        "./timbercityCutList"
+      ],
+      "depends_on": [
+        "src/lib/orderSupplier.ts",
+        "src/lib/sheetMapPdf.ts",
+        "src/lib/timbercityCutList.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/unitAccentColor.ts",
+      "kind": "ts",
+      "summary": "Distinct left-border accent per unit (stable for a given unit id).",
+      "lines": 35,
+      "sha256": "6f1d65fcb43d21659091b40f042ed6ed12cd39296ff81f7f3c709918f41ed582",
+      "exports": [
+        "UNIT_ACCENT_COLOR_COUNT",
+        "unitAccentColor"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/useWarningChime.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 24,
+      "sha256": "63de414f1058890769352958f5aeef07981426e05fbe23e44154e186b72070a9",
+      "exports": [
+        "useWarningChime"
+      ],
+      "default_export": false,
+      "imports": [
+        "./warningChime"
+      ],
+      "depends_on": [
+        "src/lib/warningChime.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/userDataScope.ts",
+      "kind": "ts",
+      "summary": "Active Supabase user — all job/catalog localStorage keys are scoped per account.",
+      "lines": 61,
+      "sha256": "d541a665b76ac14825821be6074e4b57da1b3b923b3beda940e1eef5657d3c61",
+      "exports": [
+        "adoptLegacyDeviceStorageIfEmpty",
+        "getUserDataScope",
+        "requireUserDataScope",
+        "setUserDataScope",
+        "userStorageKeys"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/vat.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 113,
+      "sha256": "6e8c05ec3ad5dfd427dc46d997f3005d02ff061b24e6209d08fe82a11b86a49e",
+      "exports": [
+        "DEFAULT_VAT_RATE_PERCENT",
+        "VatTotals",
+        "calcVatTotals",
+        "calcVatTotalsForJob",
+        "exCentsToIncl",
+        "formatVatLine",
+        "inclForCutHouseQuoteUnit",
+        "inclToExCents",
+        "normalizeInclUnitPrice",
+        "quoteLineSubtotal",
+        "quoteUnitPrice",
+        "quoteUnitPriceExVat",
+        "resolvePricesEnterAsInclVat",
+        "resolveShowVatOnQuote",
+        "resolveVatRatePercent"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types"
+      ],
+      "depends_on": [
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/visibleBackPanel.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 77,
+      "sha256": "426785524f43c2ded5d196ef0a52cd402316f70c2dec3a61e7313c71ae6d7463",
+      "exports": [
+        "VisibleBackPanelConfig",
+        "defaultVisibleBackPanel",
+        "normalizeVisibleBackPanel",
+        "resolveVisibleBackPanelEdging",
+        "resolveVisibleBackPanelMaterialId"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./drawerRules"
+      ],
+      "depends_on": [
+        "src/lib/drawerRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/wallCornerRules.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 107,
+      "sha256": "a7f23492f7a36de27e07928f3688a8ce1f713aa7c730f639d0489f2a9bbffc3e",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./calculator",
+        "./constants",
+        "./wallCornerRules"
+      ],
+      "depends_on": [
+        "src/lib/calculator.ts",
+        "src/lib/constants.ts",
+        "src/lib/wallCornerRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/wallCornerRules.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 215,
+      "sha256": "bb82e507b9dc40cb391ed20f85ef7e8162e5bad8326b296fda1acd836743c5a6",
+      "exports": [
+        "WALL_CORNER_DEFAULT_HEIGHT_MM",
+        "WALL_CORNER_DOOR1_WIDTH_MM",
+        "WALL_CORNER_DOOR2_WIDTH_MM",
+        "WALL_CORNER_FILLER1_QTY",
+        "WALL_CORNER_FILLER1_WIDTH_DEFAULT_MM",
+        "WALL_CORNER_FILLER2_LENGTH_MM",
+        "WALL_CORNER_FILLER2_QTY",
+        "WALL_CORNER_FILLER2_WIDTH_MM",
+        "WALL_CORNER_FILLER3_LENGTH_MM",
+        "WALL_CORNER_FILLER3_QTY",
+        "WALL_CORNER_FILLER3_WIDTH_MM",
+        "WALL_CORNER_FILLER_EDGING",
+        "WALL_CORNER_MASONITE_QTY",
+        "WALL_CORNER_MASONITE_WIDTH_MM",
+        "WALL_CORNER_PANEL_MM",
+        "WALL_CORNER_SIDE_DEPTH_MM",
+        "WALL_CORNER_SIDE_EDGING",
+        "WallCornerSizes",
+        "applyWallCornerDefaults",
+        "calcWallCornerSizes",
+        "resolveWallCornerFiller1WidthMm",
+        "syncWallCornerDoors",
+        "wallCornerDoorGaps",
+        "wallCornerDoorHeightMm"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./floorCornerRules",
+        "./hingeCatalog"
+      ],
+      "depends_on": [
+        "src/lib/floorCornerRules.ts",
+        "src/lib/hingeCatalog.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/warningChime.ts",
+      "kind": "ts",
+      "summary": "Short warning beep (Web Audio). Works on desktop; mobile usually needs a prior user tap to unlock audio (we unlock on first pointer/keydown).",
+      "lines": 73,
+      "sha256": "f3c5cb6876c7280f358a72f31b83e724c4be256431f393cba17efa4c065dc7c4",
+      "exports": [
+        "bindWarningChimeUnlock",
+        "playWarningChime",
+        "unlockWarningChime"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/main.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 35,
+      "sha256": "7a64466ffccdf3dc20b4c4f9dd2d3636261275e8bbc8604b973e9e776a9a66d2",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "./App.tsx",
+        "./index.css"
+      ],
+      "depends_on": [],
+      "imports_unresolved": [
+        "./App.tsx",
+        "./index.css"
+      ]
+    },
+    {
+      "path": "src/types/index.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 903,
+      "sha256": "c7e15782428d71fa8af70f748874c2deb897de5ec23f8b4aa83a786a15bd6329",
+      "exports": [
+        "BackingType",
+        "BedroomWallExtra",
+        "BoardOffcut",
+        "BoardThickness",
+        "BottomType",
+        "CarcassConfig",
+        "Client",
+        "ConnectingFittingPrices",
+        "ConsolidatedEdging",
+        "ConsolidatedPiece",
+        "CostLine",
+        "CountertopType",
+        "CustomExtraPart",
+        "CustomExtraPartKind",
+        "CustomHardwareItem",
+        "CustomHardwarePriceUnit",
+        "CutHouseChargeSettings",
+        "CutListGroup",
+        "CutListResult",
+        "CutPiece",
+        "CutPieceCategory",
+        "CutSizeMode",
+        "DoorConfig",
+        "DoorGaps",
+        "DoorHinge",
+        "DrawerConfig",
+        "DrawerGaps",
+        "DrawerRunner",
+        "EdgingLine",
+        "EdgingMaterial",
+        "EdgingPattern",
+        "HandleCount",
+        "HandlePrices",
+        "HardwareItem",
+        "HardwarePricing",
+        "HingePrices",
+        "InstallEstimate",
+        "InstallLine",
+        "InstallRates",
+        "InstallerDetails",
+        "Job",
+        "JobSettings",
+        "KickplateCoverage",
+        "KickplateSide",
+        "KickplateType",
+        "KitchenPlinthConfig",
+        "MasoniteConfig",
+        "Material",
+        "MaterialSupplierPrice",
+        "MountType",
+        "PartHandle",
+        "PlasticKickplateConfig",
+        "PlasticKickplateLine",
+        "PlasticKickplateProduct",
+        "PlasticKickplatePurchase",
+        "QuoteTerms",
+        "RunnerPrices",
+        "ScrewLine",
+        "ScrewPrices",
+        "SheetMapGroup",
+        "SheetMapOffcutRect",
+        "SheetMapPaidRegion",
+        "SheetMapPlacement",
+        "SheetMapSheet",
+        "SheetPurchaseUnit",
+        "SpiceCupboardConfig",
+        "Unit",
+        "UnitPreset",
+        "UnitType",
+        "VisibleBackPanelConfig"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    }
+  ]
+}

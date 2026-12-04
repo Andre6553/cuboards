@@ -17,6 +17,15 @@ Strong candidate to sell as a tool/subscription to installers.
   (http://localhost:5173). See `README.md`.
 - Docs in `docs/`.
 
+## For AI agents (read first)
+- `AI_CONTEXT.json` is the freshest **repo map** (every module's path, exports, imports,
+  dependencies, line count and content hash). Read it before diving into `src/` so you can
+  jump straight to the files that matter instead of scanning everything.
+- Regenerated automatically on **every commit** via a pre-commit hook (install with
+  `npm run hooks:install`); regenerate manually with `npm run map`.
+- Add optional one-line purpose notes per file in `scripts/context-summaries.json` to enrich
+  the generated `summary` fields.
+
 ## Status
 Active (v1 feature set built: client jobs, calculators, edging, hardware, PDF export).
 **Supabase auth live 2026-10-22** — email/password login, **30-day trial** (full access), one trial per
