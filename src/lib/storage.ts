@@ -198,9 +198,26 @@ export function duplicateJob(source: Job): Job {
     id: crypto.randomUUID(),
     createdAt: now,
     updatedAt: now,
+    orderLocked: false,
+    orderLockedAt: undefined,
     client: { ...copy.client, name: `${copy.client.name || 'Untitled job'} (copy)` },
     units: copy.units.map((u) => ({ ...u, id: crypto.randomUUID() })),
   };
+}
+
+export function isJobOrderLocked(job: Job): boolean {
+  return job.orderLocked === true;
+}
+
+export function setJobOrderLocked(jobs: Job[], jobId: string, locked: boolean): Job[] {
+  const now = new Date().toISOString();
+  return jobs.map((j) => {
+    if (j.id !== jobId) return j;
+    if (locked) {
+      return { ...j, orderLocked: true, orderLockedAt: now, updatedAt: now };
+    }
+    return { ...j, orderLocked: false, orderLockedAt: undefined, updatedAt: now };
+  });
 }
 
 export function migrateCutHouseCharges(ch?: CutHouseChargeSettings): Required<CutHouseChargeSettings> {

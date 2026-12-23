@@ -9,7 +9,17 @@ import {
 import { formatMoney } from '../lib/currency';
 import { fetchAccountPriceList } from '../lib/jobCloudSync';
 import { displayGrandTotal } from './QuoteTotals';
-import { createNewJob, deleteJob, duplicateJob, exportAllJobsJson, exportJobJson, importJobsJson } from '../lib/storage';
+import {
+  createNewJob,
+  deleteJob,
+  duplicateJob,
+  exportAllJobsJson,
+  exportJobJson,
+  importJobsJson,
+  isJobOrderLocked,
+  setJobOrderLocked,
+} from '../lib/storage';
+import { OrderLockButton } from './OrderLockButton';
 import { CouponPanel } from './CouponPanel';
 
 interface Props {
@@ -146,6 +156,27 @@ export function Dashboard({
     }
   };
 
+  const handleToggleLock = (job: Job, e: React.MouseEvent) => {
+    e.stopPropagation();
+    const locked = isJobOrderLocked(job);
+    if (locked) {
+      if (
+        !confirm(
+          'Unlock this project? You can edit units and prices again.\n\nUse this only if the order changed or you need to fix something before cutting.',
+        )
+      ) {
+        return;
+      }
+    } else if (
+      !confirm(
+        'Lock this project as view only?\n\n• No new units or setting changes\n• Cut list and PDF download still work\n\nTypical use: wood is already ordered at the cut house.',
+      )
+    ) {
+      return;
+    }
+    onJobsChange(setJobOrderLocked(jobs, job.id, !locked));
+  };
+
   const syncStatus = cloudStatusDetail(cloudSyncState, cloudPendingCount, lastCloudSyncIso);
   const backupReminder = shouldShowBackupReminder(jobs.length);
   const projectCountLabel =
@@ -274,8 +305,9 @@ export function Dashboard({
               {visibleJobs.map((job) => {
                 const total = totals.get(job.id);
                 const openJob = () => onOpen(job.id);
+                const locked = isJobOrderLocked(job);
                 return (
-                  <article key={job.id} className="job-card">
+                  <article key={job.id} className={`job-card${locked ? ' job-card--order-locked' : ''}`}>
                     <div
                       className="job-card-body"
                       onClick={openJob}
@@ -291,6 +323,7 @@ export function Dashboard({
                       </div>
                       <div className="job-card-meta-row">
                         {job.client.ref ? <span className="job-card-ref">Ref {job.client.ref}</span> : null}
+                        {locked ? <span className="job-card-locked-badge">Locked · view only</span> : null}
                         <span className="job-card-units">
                           {job.units.length} unit{job.units.length !== 1 ? 's' : ''}
                         </span>
@@ -315,6 +348,7 @@ export function Dashboard({
                       <button type="button" className="btn btn-ghost btn-sm" onClick={() => exportJobJson(job)}>
                         Export
                       </button>
+                      <OrderLockButton locked={locked} variant="card" onClick={(e) => handleToggleLock(job, e)} />
                       <button
                         type="button"
                         className="btn btn-ghost btn-sm danger"

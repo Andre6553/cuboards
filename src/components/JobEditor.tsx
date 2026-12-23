@@ -9,11 +9,14 @@ import { MaterialsForm } from './MaterialsForm';
 import { PriceListBar } from './PriceListBar';
 import { PresetPicker, UnitForm } from './UnitForm';
 import { CutListView } from './CutListView';
+import { isJobOrderLocked } from '../lib/storage';
+import { OrderLockButton } from './OrderLockButton';
 
 interface Props {
   job: Job;
   onChange: (job: Job) => void;
   onBack: () => void;
+  onToggleOrderLock?: (locked: boolean) => void;
   onPrefsSaved?: () => void;
   /** Persist account defaults onto every job; returns the updated list. */
   onSaveDefaultsAcrossJobs: (sourceJob: Job) => Job[];
@@ -28,6 +31,7 @@ export function JobEditor({
   job,
   onChange,
   onBack,
+  onToggleOrderLock,
   onPrefsSaved,
   onSaveDefaultsAcrossJobs,
   totalJobCount,
@@ -37,6 +41,18 @@ export function JobEditor({
   const [tab, setTab] = useState<Tab>('units');
   const [unitsCollapseGeneration, setUnitsCollapseGeneration] = useState(0);
   const activeUnitCount = job.units.filter((u) => (u.unitQty ?? 0) > 0).length;
+  const locked = isJobOrderLocked(job);
+
+  const confirmToggleLock = (nextLocked: boolean) => {
+    if (nextLocked) {
+      return confirm(
+        'Lock this project as view only?\n\n• No new units or setting changes\n• Cut list and PDF download still work\n\nTypical use: wood is already ordered at the cut house.',
+      );
+    }
+    return confirm(
+      'Unlock this project? You can edit units and prices again.\n\nUse this only if the order changed or you need to fix something before cutting.',
+    );
+  };
 
   const selectTab = (next: Tab) => {
     if (tab === 'units' && next !== 'units') {
@@ -48,10 +64,12 @@ export function JobEditor({
   const collapseAllUnits = () => setUnitsCollapseGeneration((g) => g + 1);
 
   const addUnit = () => {
+    if (locked) return;
     onChange({ ...job, units: [...job.units, createDefaultUnit(job, job.units.length)] });
   };
 
   const addFromPreset = (presetId: string) => {
+    if (locked) return;
     const preset = loadPresets().find((p) => p.id === presetId);
     if (!preset) return;
     const unit = unitFromPreset(preset);
@@ -59,6 +77,7 @@ export function JobEditor({
   };
 
   const removeUnit = (id: string, name: string) => {
+    if (locked) return;
     if (!confirm(`Remove "${name || 'this unit'}" from the job? This can't be undone.`)) return;
     onChange({ ...job, units: job.units.filter((u) => u.id !== id) });
   };
@@ -71,6 +90,17 @@ export function JobEditor({
           <h1>{job.client.name || 'Untitled job'}</h1>
         </div>
         <div className="page-header-tab-cluster">
+          {onToggleOrderLock ? (
+            <OrderLockButton
+              locked={locked}
+              variant="toolbar"
+              onClick={(e) => {
+                e.preventDefault();
+                if (!confirmToggleLock(!locked)) return;
+                onToggleOrderLock(!locked);
+              }}
+            />
+          ) : null}
           {tab === 'units' && job.units.length > 0 && (
             <button type="button" className="btn btn-secondary btn-sm collapse-all-units-btn" onClick={collapseAllUnits}>
               Collapse all units
@@ -90,23 +120,37 @@ export function JobEditor({
         </div>
       </header>
 
+      {locked ? (
+        <div className="order-lock-banner" role="status">
+          <strong>Project locked</strong> — view only after wood is ordered. Units and prices cannot be changed. Use{' '}
+          <button type="button" className="link-btn" onClick={() => selectTab('cutlist')}>
+            Cut list
+          </button>{' '}
+          to review or download PDFs. Unlock from the lock control above if you still need to edit.
+        </div>
+      ) : null}
+
       {tab === 'units' && (
         <>
-          <ClientForm
-            key={job.id}
-            client={job.client}
-            installer={job.installer ?? { businessName: '', phone: '', email: '' }}
-            onChange={(client) => onChange({ ...job, client })}
-            onInstallerChange={(installer) => onChange({ ...job, installer })}
-          />
+          <fieldset className="job-editor-lock-fieldset" disabled={locked}>
+            <ClientForm
+              key={job.id}
+              client={job.client}
+              installer={job.installer ?? { businessName: '', phone: '', email: '' }}
+              onChange={(client) => onChange({ ...job, client })}
+              onInstallerChange={(installer) => onChange({ ...job, installer })}
+            />
+          </fieldset>
 
           <section className="card units-card">
             <div className="units-header">
               <h2>Units <span className="units-count">{activeUnitCount} on cut list · {job.units.length} configured</span></h2>
-              <div className="units-toolbar">
-                <PresetPicker onSelect={addFromPreset} />
-                <button type="button" className="btn btn-primary btn-sm" onClick={addUnit}>+ Add unit</button>
-              </div>
+              {!locked ? (
+                <div className="units-toolbar">
+                  <PresetPicker onSelect={addFromPreset} />
+                  <button type="button" className="btn btn-primary btn-sm" onClick={addUnit}>+ Add unit</button>
+                </div>
+              ) : null}
             </div>
             {job.units.length === 0 && (
               <p className="hint">No units yet. Click <strong>+ Add unit</strong> (or pick a saved preset) to start the cut list.</p>
@@ -114,24 +158,30 @@ export function JobEditor({
           </section>
 
           {job.units.map((unit) => (
-            <UnitForm
-              key={unit.id}
-              job={job}
-              unit={unit}
-              materials={job.materials}
-              edgingMaterials={job.edgingMaterials}
-              settings={job.settings}
-              unitsCollapseGeneration={unitsCollapseGeneration}
-              onChange={(updated) =>
-                onChange({ ...job, units: job.units.map((u) => (u.id === unit.id ? updated : u)) })
-              }
-              onRemove={() => removeUnit(unit.id, unit.name)}
-            />
+            <fieldset key={unit.id} className="job-editor-lock-fieldset" disabled={locked}>
+              <UnitForm
+                job={job}
+                unit={unit}
+                materials={job.materials}
+                edgingMaterials={job.edgingMaterials}
+                settings={job.settings}
+                unitsCollapseGeneration={unitsCollapseGeneration}
+                readOnly={locked}
+                onChange={(updated) =>
+                  onChange({ ...job, units: job.units.map((u) => (u.id === unit.id ? updated : u)) })
+                }
+                onRemove={() => removeUnit(unit.id, unit.name)}
+              />
+            </fieldset>
           ))}
 
           {job.units.length > 0 && (
             <div className="units-footer">
-              <button type="button" className="btn btn-secondary" onClick={addUnit}>+ Add another unit</button>
+              {!locked ? (
+                <button type="button" className="btn btn-secondary" onClick={addUnit}>+ Add another unit</button>
+              ) : (
+                <span />
+              )}
               <div className="units-footer-actions">
                 <button type="button" className="btn btn-secondary" onClick={collapseAllUnits}>
                   Collapse all units
@@ -146,7 +196,7 @@ export function JobEditor({
       )}
 
       {tab === 'prices' && (
-        <>
+        <fieldset className="job-editor-lock-fieldset" disabled={locked}>
           <PriceListBar
             job={job}
             onChange={onChange}
@@ -184,7 +234,7 @@ export function JobEditor({
             onSyncBoardMaterialsToAllJobs={onSyncBoardMaterialsToAllJobs}
             onSyncEdgingToAllJobs={onSyncEdgingToAllJobs}
           />
-        </>
+        </fieldset>
       )}
 
       {tab === 'cutlist' && <CutListView job={job} />}

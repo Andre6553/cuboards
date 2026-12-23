@@ -703,6 +703,10 @@ export interface Job {
   id: string;
   createdAt: string;
   updatedAt: string;
+  /** When true, units and prices are view-only; cut list / PDF download stay available. */
+  orderLocked?: boolean;
+  /** Set when orderLocked becomes true (ISO). */
+  orderLockedAt?: string;
   client: Client;
   /** Installer business — Timbercity form Customer Name / Phone use these. */
   installer?: InstallerDetails;

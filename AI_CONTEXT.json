@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repo": "cuboards",
-  "generated_at": "2026-12-04T11:58:50.517Z",
-  "digest": "1572c94b7e53471c14faae283180ca4056b2bc1b07e1a8a22b5ee7a5191c415f",
+  "generated_at": "2026-12-23T04:23:37.403Z",
+  "digest": "ff00b6511583f86649b615ff51743791189513ddf4e71dc0ff16c45e5ef2906c",
   "source_roots": [
     "src",
     "api"
@@ -24,7 +24,7 @@
       "api/payfast-notify.js"
     ]
   },
-  "module_count": 172,
+  "module_count": 174,
   "modules": [
     {
       "path": "api/_gelmar.js",
@@ -245,8 +245,8 @@
       "path": "src/App.tsx",
       "kind": "tsx",
       "summary": "",
-      "lines": 439,
-      "sha256": "f4933a5c240920519389644bbbfe9f28ff649461c3c9bb7ef28e4da0e13d04ce",
+      "lines": 449,
+      "sha256": "aefb0f89aa0821a20b12d72fc3fdbc7e428ea70acad4969ddafb7c58dc34a64a",
       "exports": [],
       "default_export": true,
       "imports": [
@@ -566,8 +566,8 @@
       "path": "src/components/Dashboard.tsx",
       "kind": "tsx",
       "summary": "",
-      "lines": 336,
-      "sha256": "0380ca762eeb11d0dcaf345a0c0a3aa2b7d797a3fd313586ff6f2d34e6e3a7c0",
+      "lines": 370,
+      "sha256": "d17401282b5955bae4ae5a091cc7edfa36b14a5de31626fd11ccad3e4383cb02",
       "exports": [
         "Dashboard"
       ],
@@ -580,10 +580,12 @@
         "../lib/storage",
         "../types",
         "./CouponPanel",
+        "./OrderLockButton",
         "./QuoteTotals"
       ],
       "depends_on": [
         "src/components/CouponPanel.tsx",
+        "src/components/OrderLockButton.tsx",
         "src/components/QuoteTotals.tsx",
         "src/lib/backupReminder.ts",
         "src/lib/calculator.ts",
@@ -814,8 +816,8 @@
       "path": "src/components/JobEditor.tsx",
       "kind": "tsx",
       "summary": "",
-      "lines": 194,
-      "sha256": "1fdaaccda5fb327cf7540a02db15d3558154700712729166011436da61f40bbb",
+      "lines": 244,
+      "sha256": "0e9956d287fe44071741ead5cc22199b4f5549edefa6870e706ee5bdb6df04e1",
       "exports": [
         "JobEditor"
       ],
@@ -825,10 +827,12 @@
         "../lib/constants",
         "../lib/hardwarePricing",
         "../lib/presets",
+        "../lib/storage",
         "../types",
         "./ClientForm",
         "./CutListView",
         "./MaterialsForm",
+        "./OrderLockButton",
         "./PriceListBar",
         "./UnitForm"
       ],
@@ -836,12 +840,14 @@
         "src/components/ClientForm.tsx",
         "src/components/CutListView.tsx",
         "src/components/MaterialsForm.tsx",
+        "src/components/OrderLockButton.tsx",
         "src/components/PriceListBar.tsx",
         "src/components/UnitForm.tsx",
         "src/lib/calculator.ts",
         "src/lib/constants.ts",
         "src/lib/hardwarePricing.ts",
         "src/lib/presets.ts",
+        "src/lib/storage.ts",
         "src/types/index.ts"
       ],
       "imports_unresolved": []
@@ -904,6 +910,20 @@
       "sha256": "9651cc60bf52bf885f19a7ec3fc28cf4a4dc5f18a9d437b5889a3d5a999b8ad8",
       "exports": [
         "NumberInput"
+      ],
+      "default_export": false,
+      "imports": [],
+      "depends_on": [],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/components/OrderLockButton.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 48,
+      "sha256": "a12c9010f5e5bcaf6f57d8ced3e383264b435ccdecb0af3f4a718c0793435424",
+      "exports": [
+        "OrderLockButton"
       ],
       "default_export": false,
       "imports": [],
@@ -1067,8 +1087,8 @@
       "path": "src/components/UnitForm.tsx",
       "kind": "tsx",
       "summary": "",
-      "lines": 2533,
-      "sha256": "f1309ba56f141aeb74ae06a8f919d06a79d2ec5781679bcddadb1f5baa067c65",
+      "lines": 2539,
+      "sha256": "aa4dc407cc547e7016130cf1fc29eba26531b73d412c37753b7fcfeff52cb700",
       "exports": [
         "PresetPicker",
         "UnitForm"
@@ -3241,6 +3261,24 @@
       "imports_unresolved": []
     },
     {
+      "path": "src/lib/jobOrderLock.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 44,
+      "sha256": "0c114d925d5319918c4b0ad72f35a6ed31b1459d9cbca22bf23a251fd4858c0e",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./storage"
+      ],
+      "depends_on": [
+        "src/lib/storage.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
       "path": "src/lib/jobSyncFingerprint.ts",
       "kind": "ts",
       "summary": "",
@@ -4172,8 +4210,8 @@
       "path": "src/lib/storage.ts",
       "kind": "ts",
       "summary": "",
-      "lines": 422,
-      "sha256": "1ca8b0c84677a9c6960dad5773c3d3a322de3a670ee9ee8324b710a2390bedf6",
+      "lines": 439,
+      "sha256": "0323dc296c806ff18ac06ac981e9e9f528b4e7903faf303e690923401dd66765",
       "exports": [
         "createNewJob",
         "deleteJob",
@@ -4181,11 +4219,13 @@
         "exportAllJobsJson",
         "exportJobJson",
         "importJobsJson",
+        "isJobOrderLocked",
         "loadJobs",
         "migrateCutHouseCharges",
         "migrateJob",
         "migrateJobs",
         "saveJobs",
+        "setJobOrderLocked",
         "upsertJob"
       ],
       "default_export": false,
@@ -4552,8 +4592,8 @@
       "path": "src/types/index.ts",
       "kind": "ts",
       "summary": "",
-      "lines": 903,
-      "sha256": "c7e15782428d71fa8af70f748874c2deb897de5ec23f8b4aa83a786a15bd6329",
+      "lines": 907,
+      "sha256": "d9d033b171d57b16b916d93c763f4586faa9ad4374ecd653550e22a50295872b",
       "exports": [
         "BackingType",
         "BedroomWallExtra",

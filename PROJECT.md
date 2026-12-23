@@ -12,6 +12,7 @@ Strong candidate to sell as a tool/subscription to installers.
 - **Supabase (Cuboards only):** ref `vnsmgvdmxlrfffehzjpf`, region `eu-west-1` — credentials in
   `.env`; migrations in `supabase/migrations/`. MCP: `supabase-cuboards` in `~/.cursor/mcp.json`.
   SQL policy: `.cursor/rules/supabase-sql.mdc`. **Not** the BizTap DB (`vsujfqufdyoxfaopqcut`).
+  Dashboard owner: `info.sasolarsales@gmail.com` (org **Whatsapp**, free plan).
 - **Vite + TypeScript** web app. Source in `src/`, built site in `dist/`.
 - `Start Cuboards.bat` launches it; dev: `npm install` then `npm run dev`
   (http://localhost:5173). See `README.md`.
@@ -27,7 +28,10 @@ Strong candidate to sell as a tool/subscription to installers.
   the generated `summary` fields.
 
 ## Status
+**2026-12-21 — sign-in blocked:** Cuboards Supabase project `vnsmgvdmxlrfffehzjpf` is **INACTIVE** (paused) on the free **Whatsapp** org. Dashboard owner email: `info.sasolarsales@gmail.com`. Hostname `vnsmgvdmxlrfffehzjpf.supabase.co` returns **NXDOMAIN**. Live app loads; saved session stays on **Loading…** until Auth refresh fails. Resume: https://supabase.com/dashboard/project/vnsmgvdmxlrfffehzjpf
+
 Active (v1 feature set built: client jobs, calculators, edging, hardware, PDF export).
+**Project order lock (2026-12-13):** Dashboard and job header **Lock** — `orderLocked` on job JSON (cloud sync included). While locked, units and prices are view-only; cut list tab and PDF download unchanged. **Duplicate** starts unlocked. Unlock/Lock from dashboard card (between Export and Delete) or job editor toolbar.
 **Supabase auth live 2026-10-22** — email/password login, **30-day trial** (full access), one trial per
 browser install id (anti re-signup abuse). **Jobs + default prices sync to Supabase** when signed in
 (`cuboards_jobs`, `cuboards_user_prefs`, migration `0004_jobs_cloud_sync.sql`); localStorage is a cache.

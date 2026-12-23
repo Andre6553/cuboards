@@ -51,7 +51,7 @@ import {
 import { setUserDataScope } from './lib/userDataScope';
 import { getLastCloudSyncIso, recordCloudSync } from './lib/backupReminder';
 import { saveDefaultsAcrossJobs } from './lib/priceList';
-import { migrateJob, saveJobs, upsertJob } from './lib/storage';
+import { isJobOrderLocked, migrateJob, saveJobs, setJobOrderLocked, upsertJob } from './lib/storage';
 import './App.css';
 
 function MissingSupabaseConfig() {
@@ -231,10 +231,17 @@ function CuboardsApp() {
     [userId],
   );
 
+  const handleToggleOrderLock = useCallback(
+    (jobId: string, locked: boolean) => {
+      persist(setJobOrderLocked(jobsRef.current, jobId, locked));
+    },
+    [persist],
+  );
+
   const handleSyncBoardMaterialsToAllJobs = useCallback((): { updatedCount: number; totalJobs: number } => {
     const source = activeJobId ? jobsRef.current.find((j) => j.id === activeJobId) : undefined;
     const totalJobs = jobsRef.current.length;
-    if (!source) return { updatedCount: 0, totalJobs };
+    if (!source || isJobOrderLocked(source)) return { updatedCount: 0, totalJobs };
     const { jobs: synced, updatedCount } = pushBoardCatalogToAllJobs(
       jobsRef.current,
       source.materials,
@@ -248,7 +255,7 @@ function CuboardsApp() {
   const handleSyncEdgingToAllJobs = useCallback((): { updatedCount: number; totalJobs: number } => {
     const source = activeJobId ? jobsRef.current.find((j) => j.id === activeJobId) : undefined;
     const totalJobs = jobsRef.current.length;
-    if (!source) return { updatedCount: 0, totalJobs };
+    if (!source || isJobOrderLocked(source)) return { updatedCount: 0, totalJobs };
     const { jobs: synced, updatedCount } = pushEdgingToAllJobs(jobsRef.current, source.edgingMaterials);
     schedulePushUserPrefs();
     persist(synced.map((j) => migrateJob(j)));
@@ -257,6 +264,7 @@ function CuboardsApp() {
 
   const handleSaveDefaultsAcrossJobs = useCallback(
     (sourceJob: Job): Job[] => {
+      if (isJobOrderLocked(sourceJob)) return jobsRef.current;
       const { jobs: next } = saveDefaultsAcrossJobs(jobsRef.current, sourceJob);
       const migrated = next.map((j) => migrateJob(j));
       persist(migrated);
@@ -267,6 +275,7 @@ function CuboardsApp() {
 
   const handleJobChange = (job: Job) => {
     const prev = jobs.find((j) => j.id === job.id);
+    if (prev && isJobOrderLocked(prev)) return;
     const catalogFullChanged =
       !prev ||
       catalogFingerprint(prev.materials, prev.edgingMaterials) !==
@@ -329,6 +338,7 @@ function CuboardsApp() {
             job={activeJob}
             onChange={handleJobChange}
             onBack={() => setActiveJobId(null)}
+            onToggleOrderLock={(locked) => handleToggleOrderLock(activeJob.id, locked)}
             onPrefsSaved={() => schedulePushUserPrefs()}
             onSaveDefaultsAcrossJobs={handleSaveDefaultsAcrossJobs}
             totalJobCount={jobs.length}

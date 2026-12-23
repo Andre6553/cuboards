@@ -1288,6 +1288,75 @@
   justify-content: center;
 }
 
+.job-card--order-locked {
+  border-color: #c4b5fd;
+}
+
+.job-card-locked-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #5b21b6;
+  background: #ede9fe;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+}
+
+.order-lock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.order-lock-btn--locked {
+  color: #5b21b6;
+  font-weight: 700;
+}
+
+.order-lock-icon {
+  flex-shrink: 0;
+}
+
+.order-lock-banner {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #f5f3ff;
+  border: 1px solid #c4b5fd;
+  color: #4c1d95;
+  font-size: 0.9rem;
+}
+
+.order-lock-banner .link-btn {
+  font-weight: 700;
+  color: #5b21b6;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+fieldset.job-editor-lock-fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+
+fieldset.job-editor-lock-fieldset:disabled {
+  opacity: 0.88;
+}
+
+fieldset.job-editor-lock-fieldset:disabled input,
+fieldset.job-editor-lock-fieldset:disabled select,
+fieldset.job-editor-lock-fieldset:disabled textarea,
+fieldset.job-editor-lock-fieldset:disabled button {
+  cursor: not-allowed;
+}
+
 .page-header-tab-cluster {
   display: flex;
   flex-wrap: wrap;

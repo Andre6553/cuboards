@@ -133,6 +133,7 @@ interface Props {
   unitsCollapseGeneration: number;
   onChange: (unit: Unit) => void;
   onRemove: () => void;
+  readOnly?: boolean;
 }
 
 function MaterialSelect({
@@ -193,6 +194,7 @@ export function UnitForm({
   unitsCollapseGeneration,
   onChange,
   onRemove,
+  readOnly = false,
 }: Props) {
   const [presets, setPresets] = useState(loadPresets);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -589,8 +591,12 @@ export function UnitForm({
           />
         </label>
         <div className="unit-header-actions">
-          <button type="button" className="btn btn-secondary btn-sm" onClick={handleSavePreset}>Save as preset</button>
-          <button type="button" className="btn btn-ghost btn-sm danger" onClick={onRemove}>Remove unit</button>
+          {!readOnly ? (
+            <>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={handleSavePreset}>Save as preset</button>
+              <button type="button" className="btn btn-ghost btn-sm danger" onClick={onRemove}>Remove unit</button>
+            </>
+          ) : null}
         </div>
       </div>
       {!isOnCutList && (

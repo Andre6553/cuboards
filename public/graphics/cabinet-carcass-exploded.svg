@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" role="img" aria-label="Exploded cupboard carcass without back top rail">
+  <defs>
+    <linearGradient id="wood" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c4a574"/>
+      <stop offset="35%" stop-color="#ddc9a3"/>
+      <stop offset="70%" stop-color="#b8956a"/>
+      <stop offset="100%" stop-color="#d9c59a"/>
+    </linearGradient>
+    <pattern id="woodGrain" patternUnits="userSpaceOnUse" width="12" height="12">
+      <rect width="12" height="12" fill="url(#wood)"/>
+      <path d="M0 3h12M0 7h12M0 11h12" stroke="#a98658" stroke-width="0.35" opacity="0.45"/>
+    </pattern>
+    <linearGradient id="whiteFace" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f0f0ee"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1a1a" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- Isometric exploded carcass: 2 sides, bottom, shelf, top, back, front stretcher only — NO back top rail -->
+
+  <!-- Back panel (offset rear) -->
+  <g filter="url(#softShadow)">
+    <path fill="url(#whiteFace)" stroke="#d8d6d0" stroke-width="1.2"
+      d="M 318 118 L 498 48 L 498 408 L 318 478 Z"/>
+    <path fill="#e8e6e0" stroke="#d0cec8" stroke-width="1"
+      d="M 498 48 L 568 78 L 568 438 L 498 408 Z"/>
+    <path fill="#f5f4f2" stroke="#d8d6d0" stroke-width="1"
+      d="M 318 478 L 498 408 L 568 438 L 388 508 Z"/>
+  </g>
+
+  <!-- Left side -->
+  <g filter="url(#softShadow)">
+    <path fill="url(#woodGrain)" stroke="#9a7548" stroke-width="1.2"
+      d="M 88 248 L 218 178 L 218 538 L 88 608 Z"/>
+    <path fill="#b8956a" stroke="#8a6840" stroke-width="1"
+      d="M 218 178 L 288 208 L 288 568 L 218 538 Z"/>
+    <path fill="#c9a876" stroke="#9a7548" stroke-width="1"
+      d="M 88 608 L 218 538 L 288 568 L 158 638 Z"/>
+  </g>
+
+  <!-- Right side -->
+  <g filter="url(#softShadow)">
+    <path fill="url(#woodGrain)" stroke="#9a7548" stroke-width="1.2"
+      d="M 548 248 L 678 178 L 678 538 L 548 608 Z"/>
+    <path fill="#b8956a" stroke="#8a6840" stroke-width="1"
+      d="M 678 178 L 748 208 L 748 568 L 678 538 Z"/>
+    <path fill="#c9a876" stroke="#9a7548" stroke-width="1"
+      d="M 548 608 L 678 538 L 748 568 L 618 638 Z"/>
+  </g>
+
+  <!-- Bottom -->
+  <g filter="url(#softShadow)">
+    <path fill="url(#whiteFace)" stroke="#c4a574" stroke-width="2"
+      d="M 248 468 L 518 338 L 518 398 L 248 528 Z"/>
+    <path fill="#e8e6e0" stroke="#c4a574" stroke-width="1.5"
+      d="M 518 338 L 588 368 L 588 428 L 518 398 Z"/>
+    <path fill="#f5f4f2" stroke="#c4a574" stroke-width="1.5"
+      d="M 248 528 L 518 398 L 588 428 L 318 558 Z"/>
+  </g>
+
+  <!-- Shelf -->
+  <g filter="url(#softShadow)">
+    <path fill="url(#whiteFace)" stroke="#c4a574" stroke-width="2"
+      d="M 258 348 L 528 218 L 528 278 L 258 408 Z"/>
+    <path fill="#e8e6e0" stroke="#c4a574" stroke-width="1.5"
+      d="M 528 218 L 598 248 L 598 308 L 528 278 Z"/>
+    <path fill="#f5f4f2" stroke="#c4a574" stroke-width="1.5"
+      d="M 258 408 L 528 278 L 598 308 L 328 438 Z"/>
+  </g>
+
+  <!-- Top panel -->
+  <g filter="url(#softShadow)">
+    <path fill="url(#whiteFace)" stroke="#c4a574" stroke-width="2"
+      d="M 248 208 L 518 78 L 518 138 L 248 268 Z"/>
+    <path fill="#e8e6e0" stroke="#c4a574" stroke-width="1.5"
+      d="M 518 78 L 588 108 L 588 168 L 518 138 Z"/>
+    <path fill="#f5f4f2" stroke="#c4a574" stroke-width="1.5"
+      d="M 248 268 L 518 138 L 588 168 L 318 298 Z"/>
+  </g>
+
+  <!-- Front top stretcher only (no back rail) -->
+  <g filter="url(#softShadow)">
+    <path fill="url(#whiteFace)" stroke="#c4a574" stroke-width="1.5"
+      d="M 258 192 L 528 62 L 528 92 L 258 222 Z"/>
+    <path fill="#e8e6e0" stroke="#c4a574" stroke-width="1"
+      d="M 528 62 L 558 77 L 558 107 L 528 92 Z"/>
+    <path fill="url(#woodGrain)" stroke="#9a7548" stroke-width="1"
+      d="M 258 222 L 528 92 L 558 107 L 288 237 Z"/>
+  </g>
+</svg>
