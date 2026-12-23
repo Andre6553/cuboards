@@ -150,10 +150,16 @@ export function Dashboard({
     onOpen(copy.id);
   };
 
-  const handleDelete = (id: string, name: string) => {
-    if (confirm(`Delete job for "${name || 'Untitled'}"?`)) {
-      onJobsChange(deleteJob(jobs, id));
+  const handleDelete = (e: React.MouseEvent, id: string, name: string) => {
+    e.stopPropagation();
+    if (
+      !confirm(
+        `Delete project for "${name || 'Untitled'}"? This removes it from this device and cloud after sync.`,
+      )
+    ) {
+      return;
     }
+    onJobsChange(deleteJob(jobs, id));
   };
 
   const handleToggleLock = (job: Job, e: React.MouseEvent) => {
@@ -352,7 +358,7 @@ export function Dashboard({
                       <button
                         type="button"
                         className="btn btn-ghost btn-sm danger"
-                        onClick={() => handleDelete(job.id, job.client.name)}
+                        onClick={(e) => handleDelete(e, job.id, job.client.name)}
                       >
                         Delete
                       </button>

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repo": "cuboards",
-  "generated_at": "2026-12-23T04:23:37.403Z",
-  "digest": "ff00b6511583f86649b615ff51743791189513ddf4e71dc0ff16c45e5ef2906c",
+  "generated_at": "2026-12-23T04:40:04.041Z",
+  "digest": "b4eaca029ce3430121d8e427da46267235c2acb8f89a45b211a952e867ccf4d6",
   "source_roots": [
     "src",
     "api"
@@ -24,7 +24,7 @@
       "api/payfast-notify.js"
     ]
   },
-  "module_count": 174,
+  "module_count": 176,
   "modules": [
     {
       "path": "api/_gelmar.js",
@@ -245,8 +245,8 @@
       "path": "src/App.tsx",
       "kind": "tsx",
       "summary": "",
-      "lines": 449,
-      "sha256": "aefb0f89aa0821a20b12d72fc3fdbc7e428ea70acad4969ddafb7c58dc34a64a",
+      "lines": 453,
+      "sha256": "21cea099dcc7281e6809ab4456206fa1e6a53373da81eb1b59aedb599eed151c",
       "exports": [],
       "default_export": true,
       "imports": [
@@ -264,6 +264,7 @@
         "./lib/communityMaterials",
         "./lib/constants",
         "./lib/jobCloudSync",
+        "./lib/localPendingJobDeletes",
         "./lib/materialCatalog",
         "./lib/priceList",
         "./lib/storage",
@@ -285,6 +286,7 @@
         "src/lib/communityMaterials.ts",
         "src/lib/constants.ts",
         "src/lib/jobCloudSync.ts",
+        "src/lib/localPendingJobDeletes.ts",
         "src/lib/materialCatalog.ts",
         "src/lib/priceList.ts",
         "src/lib/storage.ts",
@@ -566,8 +568,8 @@
       "path": "src/components/Dashboard.tsx",
       "kind": "tsx",
       "summary": "",
-      "lines": 370,
-      "sha256": "d17401282b5955bae4ae5a091cc7edfa36b14a5de31626fd11ccad3e4383cb02",
+      "lines": 376,
+      "sha256": "1b5260582b7757f69031f6e420264dfb123a8775ac1c4e495f56a846591d25b7",
       "exports": [
         "Dashboard"
       ],
@@ -1657,7 +1659,7 @@
       "kind": "ts",
       "summary": "",
       "lines": 173,
-      "sha256": "1769d9d1d5eac7971910af49f51be9a266996afe2ba04440caf1122d0dabb7c2",
+      "sha256": "e1fe869048670ca60a604278e08eb7735a29513f747760dde692fa125879b8f8",
       "exports": [],
       "default_export": false,
       "imports": [
@@ -1696,8 +1698,8 @@
       "path": "src/lib/cloudJobQueue.ts",
       "kind": "ts",
       "summary": "",
-      "lines": 328,
-      "sha256": "ce1ceff49c630af852478979b8712944e3edac0e8d3e9ed8a6c76be2737b58fc",
+      "lines": 331,
+      "sha256": "febd465e0a2f495bf657b583cf3ba4cf3e2c2c40e9c50d4e3ed581bd77b584ed",
       "exports": [
         "CloudSaveStatus",
         "MAX_CLOUD_SYNC_ATTEMPTS",
@@ -1720,11 +1722,13 @@
       "imports": [
         "../types",
         "./cloudJobOperations",
-        "./cloudJobQueueDb"
+        "./cloudJobQueueDb",
+        "./localPendingJobDeletes"
       ],
       "depends_on": [
         "src/lib/cloudJobOperations.ts",
         "src/lib/cloudJobQueueDb.ts",
+        "src/lib/localPendingJobDeletes.ts",
         "src/types/index.ts"
       ],
       "imports_unresolved": []
@@ -3162,8 +3166,8 @@
       "path": "src/lib/jobCloudSync.ts",
       "kind": "ts",
       "summary": "",
-      "lines": 253,
-      "sha256": "ed07eac0bc5dc69d7d2f6d33b64c499586074a42457728a42daca83be4142c55",
+      "lines": 259,
+      "sha256": "a1649b76f58d19f5c183da70503fadd6622f8b6e4810dcb20f663657fbf6227f",
       "exports": [
         "CloudDeleteResult",
         "CloudUpsertResult",
@@ -3194,6 +3198,7 @@
         "./cloudPrefsPush",
         "./communityMaterials",
         "./gelmarPriceSnapshot",
+        "./localPendingJobDeletes",
         "./materialCatalog",
         "./presets",
         "./priceList",
@@ -3208,6 +3213,7 @@
         "src/lib/cloudPrefsPush.ts",
         "src/lib/communityMaterials.ts",
         "src/lib/gelmarPriceSnapshot.ts",
+        "src/lib/localPendingJobDeletes.ts",
         "src/lib/materialCatalog.ts",
         "src/lib/presets.ts",
         "src/lib/priceList.ts",
@@ -3440,6 +3446,45 @@
       "depends_on": [
         "src/lib/gelmarKickplateCatalog.ts",
         "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/localPendingJobDeletes.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 31,
+      "sha256": "49d6eab125efb8e254ed449a5002bb2e2d3b5f6795d679a50c1d776d12136848",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "./localPendingJobDeletes",
+        "./userDataScope"
+      ],
+      "depends_on": [
+        "src/lib/localPendingJobDeletes.ts",
+        "src/lib/userDataScope.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/localPendingJobDeletes.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 35,
+      "sha256": "d7d200d233f7207b246c4125b2beb54018f9f2e2da460db6fc696c24cf619f90",
+      "exports": [
+        "clearLocalPendingJobDelete",
+        "isLocalPendingJobDelete",
+        "loadLocalPendingJobDeletes",
+        "markLocalPendingJobDelete"
+      ],
+      "default_export": false,
+      "imports": [
+        "./userDataScope"
+      ],
+      "depends_on": [
+        "src/lib/userDataScope.ts"
       ],
       "imports_unresolved": []
     },

@@ -28,6 +28,8 @@ Strong candidate to sell as a tool/subscription to installers.
   the generated `summary` fields.
 
 ## Status
+**2026-12-23 — dashboard delete:** Local delete now records a pending tombstone before cloud enqueue so **Sync now** / pull cannot resurrect removed jobs. Cloud delete uses a fresh `updatedAt`; delete conflicts no longer call `remoteNewerListener` (job stays gone locally until server delete succeeds).
+
 **2026-12-21 — sign-in blocked:** Cuboards Supabase project `vnsmgvdmxlrfffehzjpf` is **INACTIVE** (paused) on the free **Whatsapp** org. Dashboard owner email: `info.sasolarsales@gmail.com`. Hostname `vnsmgvdmxlrfffehzjpf.supabase.co` returns **NXDOMAIN**. Live app loads; saved session stays on **Loading…** until Auth refresh fails. Resume: https://supabase.com/dashboard/project/vnsmgvdmxlrfffehzjpf
 
 Active (v1 feature set built: client jobs, calculators, edging, hardware, PDF export).

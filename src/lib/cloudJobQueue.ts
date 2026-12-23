@@ -1,4 +1,5 @@
 import type { Job } from '../types';
+import { clearLocalPendingJobDelete } from './localPendingJobDeletes';
 import {
   deleteCloudJobIfNotStale,
   fetchCloudJobById,
@@ -215,9 +216,11 @@ async function commitIfStillCurrent(
 async function applyOp(record: CloudJobQueueRecord): Promise<'done' | 'conflict'> {
   if (record.kind === 'delete') {
     const result: CloudDeleteResult = await deleteCloudJobIfNotStale(record.userId, record.jobId, record.updatedAt);
-    if (result === 'ok') return 'done';
-    const remote = await fetchCloudJobById(record.userId, record.jobId);
-    if (remote) remoteNewerListener?.(remote);
+    if (result === 'ok') {
+      clearLocalPendingJobDelete(record.jobId);
+      return 'done';
+    }
+    // Keep the job hidden locally until delete wins; do not resurrect via remoteNewerListener.
     return 'conflict';
   }
   const job = JSON.parse(record.jobJson ?? '{}') as Job;

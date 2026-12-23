@@ -121,7 +121,7 @@ describe('cloud job queue processor', () => {
     await processCloudJobQueue();
 
     expect(ops.deleteCloudJobIfNotStale).toHaveBeenCalledWith(userId, deletedJob.id, deletedJob.updatedAt);
-    expect(remoteNewer).toEqual([remoteJob]);
+    expect(remoteNewer).toEqual([]);
     expect(await store.listForUser(userId)).toHaveLength(0);
   });
 

@@ -48,6 +48,7 @@ import {
   setCloudSyncUserId,
   syncAccountWithCloud,
 } from './lib/jobCloudSync';
+import { isLocalPendingJobDelete, markLocalPendingJobDelete } from './lib/localPendingJobDeletes';
 import { setUserDataScope } from './lib/userDataScope';
 import { getLastCloudSyncIso, recordCloudSync } from './lib/backupReminder';
 import { saveDefaultsAcrossJobs } from './lib/priceList';
@@ -106,6 +107,7 @@ function CuboardsApp() {
       if (!manualCloudSyncRef.current) setCloudSyncState(status);
     });
     setCloudRemoteNewerListener((remoteJob) => {
+      if (isLocalPendingJobDelete(remoteJob.id)) return;
       const merged = mergeJobLists(jobsRef.current, [migrateJob(remoteJob)]);
       saveJobs(merged);
       setJobs(merged);
@@ -214,7 +216,9 @@ function CuboardsApp() {
       if (userId) {
         for (const p of prev) {
           if (!next.some((n) => n.id === p.id)) {
-            scheduleDeleteCloudJob(userId, p);
+            markLocalPendingJobDelete(p.id);
+            const deletedAt = new Date().toISOString();
+            void scheduleDeleteCloudJob(userId, { ...p, updatedAt: deletedAt });
           }
         }
         const changed = next.filter((n) => {

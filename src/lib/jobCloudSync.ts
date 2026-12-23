@@ -31,6 +31,7 @@ import {
   getCloudJobQueueSnapshot,
 } from './cloudJobQueue';
 import { fetchCloudJobs } from './cloudJobOperations';
+import { loadLocalPendingJobDeletes } from './localPendingJobDeletes';
 import { loadJobs, migrateJob, migrateJobs } from './storage';
 import { getSupabase } from './supabaseClient';
 import { adoptLegacyDeviceStorageIfEmpty, requireUserDataScope, userStorageKeys } from './userDataScope';
@@ -90,7 +91,10 @@ export async function syncJobsWithCloud(userId: string): Promise<Job[]> {
   // Honour durable queue ops that have not flushed yet so a pull cannot resurrect
   // deleted jobs, and queued upserts win over older remote copies.
   const pending = await getCloudJobQueueSnapshot(userId);
-  const pendingDeletes = new Set(pending.filter((op) => op.kind === 'delete').map((op) => op.jobId));
+  const pendingDeletes = new Set([
+    ...pending.filter((op) => op.kind === 'delete').map((op) => op.jobId),
+    ...loadLocalPendingJobDeletes(),
+  ]);
   const pendingUpserts = new Map<string, Job>();
   for (const op of pending) {
     if (op.kind === 'upsert' && op.jobJson) {
@@ -247,6 +251,8 @@ export function schedulePushJobs(userId: string, jobs: Job[]): void {
 }
 
 /** Immediate durable delete (IndexedDB queue + retries). */
-export function scheduleDeleteCloudJob(userId: string, job: Job): void {
-  void enqueueCloudJobDelete(userId, job).catch((e) => console.error('enqueueCloudJobDelete', e));
+export function scheduleDeleteCloudJob(userId: string, job: Job): Promise<void> {
+  return enqueueCloudJobDelete(userId, job).catch((e) => {
+    console.error('enqueueCloudJobDelete', e);
+  });
 }
