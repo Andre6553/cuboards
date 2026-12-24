@@ -9,6 +9,8 @@ import {
   planFootprintMm,
   SNAP_THRESHOLD_MM,
   snapPosition,
+  interiorHintFromLayoutRects,
+  snapRectToWalls,
   wallOutlineCorners,
   type LayoutRect,
   type RotationDeg,
@@ -21,6 +23,18 @@ import {
 } from './countertopCatalog';
 
 const RUN_GAP_MM = SNAP_THRESHOLD_MM;
+/** On-screen grab so tops still snap when the plan is zoomed out. */
+export const TOP_SNAP_GRAB_PX = 56;
+export const TOP_SNAP_GRAB_PX_TOUCH = 68;
+export const TOP_SNAP_MIN_MM = 240;
+export const TOP_SNAP_MAX_MM = 320;
+export const TOP_SNAP_RELEASE_EXTRA_MM = 110;
+
+export function topSnapThresholdMm(mmPerPx: number, touch = false): number {
+  const px = touch ? TOP_SNAP_GRAB_PX_TOUCH : TOP_SNAP_GRAB_PX;
+  const fromPx = px / Math.max(0.04, mmPerPx);
+  return Math.round(Math.min(TOP_SNAP_MAX_MM, Math.max(TOP_SNAP_MIN_MM, fromPx)));
+}
 /** Typical steel joining strip between two butted tops. */
 export const STEEL_JOIN_STRIP_MM = 3;
 /** Left/right overhang may be negative so a joining strip can sit in the gap. */
@@ -64,6 +78,21 @@ export function countertopJointGapNote(
 export function unitCanTakeCountertop(unit: Pick<Unit, 'type' | 'carcass' | 'unitQty'>): boolean {
   if ((unit.unitQty ?? 0) <= 0) return false;
   return installPlanLayer(unit) === 'floor';
+}
+
+/** Rotate a plan top 90° clockwise around its centre (length/depth unchanged on the cut). */
+export function rotateCountertop90(top: InstallCountertop): InstallCountertop {
+  const newRot = normalizeRotationDeg(top.rotationDeg + 90);
+  const oldRect = layoutRectFromCountertop(top);
+  const newF = planFootprintMm(Math.max(1, top.lengthMm), Math.max(1, top.depthMm), 1, newRot);
+  const cx = oldRect.x + oldRect.w / 2;
+  const cy = oldRect.y + oldRect.h / 2;
+  return {
+    ...top,
+    rotationDeg: newRot,
+    xMm: Math.round(cx - newF.w / 2),
+    yMm: Math.round(cy - newF.h / 2),
+  };
 }
 
 export function layoutRectFromCountertop(top: InstallCountertop): LayoutRect {
@@ -581,15 +610,91 @@ export function poseCountertopFromUFill(
   };
 }
 
+/** L-join: snap a corner or top edge onto a neighbour's FRONT face (door side). */
+export function snapTopLToNeighbourFront(
+  moving: InstallCountertop,
+  others: InstallCountertop[],
+  threshold = CORNER_SNAP_THRESHOLD_MM,
+): { xMm: number; yMm: number; dist: number } | null {
+  if (others.length === 0) return null;
+  const m = layoutRectFromCountertop(moving);
+  const movingCorners = [
+    { x: m.x, y: m.y },
+    { x: m.x + m.w, y: m.y },
+    { x: m.x, y: m.y + m.h },
+    { x: m.x + m.w, y: m.y + m.h },
+  ];
+  let bestCorner: { xMm: number; yMm: number; dist: number } | null = null;
+  let bestEdge: { xMm: number; yMm: number; dist: number } | null = null;
+
+  const considerCorner = (xMm: number, yMm: number, dist: number) => {
+    if (dist < 1 || dist > threshold) return;
+    const next = { xMm: Math.round(xMm), yMm: Math.round(yMm), dist };
+    if (!bestCorner || dist < bestCorner.dist) bestCorner = next;
+  };
+  const considerEdge = (xMm: number, yMm: number, dist: number) => {
+    if (dist < 1 || dist > threshold) return;
+    const next = { xMm: Math.round(xMm), yMm: Math.round(yMm), dist };
+    if (!bestEdge || dist < bestEdge.dist) bestEdge = next;
+  };
+
+  for (const other of others) {
+    const o = layoutRectFromCountertop(other);
+    const oFront = frontSideForRotation(o.rotationDeg);
+    const frontCorners: { x: number; y: number }[] = [];
+    if (oFront === 'bottom') {
+      frontCorners.push({ x: o.x, y: o.y + o.h }, { x: o.x + o.w, y: o.y + o.h });
+    } else if (oFront === 'top') {
+      frontCorners.push({ x: o.x, y: o.y }, { x: o.x + o.w, y: o.y });
+    } else if (oFront === 'left') {
+      frontCorners.push({ x: o.x, y: o.y }, { x: o.x, y: o.y + o.h });
+    } else {
+      frontCorners.push({ x: o.x + o.w, y: o.y }, { x: o.x + o.w, y: o.y + o.h });
+    }
+
+    for (const fc of frontCorners) {
+      for (const mc of movingCorners) {
+        const dx = fc.x - mc.x;
+        const dy = fc.y - mc.y;
+        if (Math.abs(dx) > threshold || Math.abs(dy) > threshold) continue;
+        considerCorner(moving.xMm + dx, moving.yMm + dy, Math.hypot(dx, dy));
+      }
+    }
+
+    const xOverlap = rangesNear(m.x, m.x + m.w, o.x, o.x + o.w, threshold);
+    const yOverlap = rangesNear(m.y, m.y + m.h, o.y, o.y + o.h, threshold);
+
+    if (oFront === 'bottom' && xOverlap) {
+      considerEdge(moving.xMm, o.y + o.h, Math.abs(o.y + o.h - m.y));
+    }
+    if (oFront === 'top' && xOverlap) {
+      const targetY = o.y - m.h;
+      considerEdge(moving.xMm, targetY, Math.abs(targetY - m.y));
+    }
+    if (oFront === 'left' && yOverlap) {
+      const targetX = o.x - m.w;
+      considerEdge(targetX, moving.yMm, Math.abs(targetX - m.x));
+    }
+    if (oFront === 'right' && yOverlap) {
+      const targetX = o.x + o.w;
+      considerEdge(targetX, moving.yMm, Math.abs(targetX - m.x));
+    }
+  }
+
+  return bestCorner ?? bestEdge;
+}
+
 /** Snap a top to neighbours; negative L/R overhang leaves that many mm of joint gap. */
 export function snapCountertopPosition(
   moving: InstallCountertop,
   others: InstallCountertop[],
   threshold = SNAP_THRESHOLD_MM,
+  cornerSlack = Math.max(CORNER_SNAP_THRESHOLD_MM, threshold),
 ): { xMm: number; yMm: number } {
   const movingRect = layoutRectFromCountertop(moving);
   const otherRects = others.map((top) => layoutRectFromCountertop(top));
-  const flush = snapPosition(movingRect, otherRects, threshold);
+  const lFront = snapTopLToNeighbourFront(moving, others, cornerSlack);
+  const flush = snapPosition(movingRect, otherRects, SNAP_THRESHOLD_MM, cornerSlack);
   const rot = normalizeRotationDeg(moving.rotationDeg);
   const leftOh = clampSideOverhangMm(moving.leftOverhangMm);
   const rightOh = clampSideOverhangMm(moving.rightOverhangMm);
@@ -619,7 +724,15 @@ export function snapCountertopPosition(
       other.x + other.w,
       threshold,
     );
-    if ((rot === 0 || rot === 180) && yNear) {
+    const buttGapX = Math.min(
+      Math.abs(movingRect.x - (other.x + other.w)),
+      Math.abs(other.x - (movingRect.x + movingRect.w)),
+    );
+    const buttGapY = Math.min(
+      Math.abs(movingRect.y - (other.y + other.h)),
+      Math.abs(other.y - (movingRect.y + movingRect.h)),
+    );
+    if ((rot === 0 || rot === 180) && yNear && buttGapX <= threshold) {
       const oLeft = other.x;
       const oRight = other.x + other.w;
       if (rot === 0) {
@@ -630,7 +743,7 @@ export function snapCountertopPosition(
         consider('x', oLeft - movingRect.w + leftOh);
       }
     }
-    if ((rot === 90 || rot === 270) && xNear) {
+    if ((rot === 90 || rot === 270) && xNear && buttGapY <= threshold) {
       const oTop = other.y;
       const oBottom = other.y + other.h;
       if (rot === 90) {
@@ -644,10 +757,62 @@ export function snapCountertopPosition(
   }
 
   const along = alongHit[0];
-  return {
-    xMm: Math.round(along && along.axis === 'x' ? along.value : flush.x),
-    yMm: Math.round(along && along.axis === 'y' ? along.value : flush.y),
-  };
+  const xMm = Math.round(along && along.axis === 'x' ? along.value : flush.x);
+  const yMm = Math.round(along && along.axis === 'y' ? along.value : flush.y);
+  if (along && along.dist <= threshold) {
+    return { xMm, yMm };
+  }
+  if (lFront && lFront.dist <= cornerSlack) {
+    return { xMm: lFront.xMm, yMm: lFront.yMm };
+  }
+  return { xMm, yMm };
+}
+
+function countertopsOverlapMm(a: InstallCountertop, b: InstallCountertop, slack = 12): boolean {
+  const ra = layoutRectFromCountertop(a);
+  const rb = layoutRectFromCountertop(b);
+  const ow = Math.min(ra.x + ra.w, rb.x + rb.w) - Math.max(ra.x, rb.x);
+  const oh = Math.min(ra.y + ra.h, rb.y + rb.h) - Math.max(ra.y, rb.y);
+  return ow > slack && oh > slack;
+}
+
+function poseOverlapsOthers(pose: InstallCountertop, others: InstallCountertop[]): boolean {
+  return others.some((other) => countertopsOverlapMm(pose, other));
+}
+
+/** Snap a dragged top to other tops, then room walls — not cupboard carcasses. */
+export function snapCountertopLayoutPosition(
+  moving: InstallCountertop,
+  others: InstallCountertop[],
+  walls: InstallWall[],
+  roomRects: LayoutRect[] = [],
+  threshold = CORNER_SNAP_THRESHOLD_MM,
+): { xMm: number; yMm: number } {
+  const grab = Math.max(CORNER_SNAP_THRESHOLD_MM, threshold);
+  const toTops = snapCountertopPosition(moving, others, grab, grab);
+  let pose = { ...moving, xMm: toTops.xMm, yMm: toTops.yMm };
+  const hintRects = [
+    ...roomRects,
+    ...others.map((top) => layoutRectFromCountertop(top)),
+  ];
+  const interiorHint = interiorHintFromLayoutRects(hintRects);
+  const toWalls = snapRectToWalls(layoutRectFromCountertop(pose), walls, grab, grab, interiorHint);
+  pose = { ...pose, xMm: Math.round(toWalls.x), yMm: Math.round(toWalls.y) };
+  const lFront = snapTopLToNeighbourFront(pose, others, grab);
+  if (lFront && lFront.dist <= grab) {
+    pose = { ...pose, xMm: lFront.xMm, yMm: lFront.yMm };
+  }
+  if (poseOverlapsOthers(pose, others)) {
+    const lOnly = snapTopLToNeighbourFront(moving, others, grab);
+    if (lOnly) {
+      const rescued = { ...moving, xMm: lOnly.xMm, yMm: lOnly.yMm };
+      if (!poseOverlapsOthers(rescued, others)) {
+        return { xMm: rescued.xMm, yMm: rescued.yMm };
+      }
+    }
+    return { xMm: Math.round(moving.xMm), yMm: Math.round(moving.yMm) };
+  }
+  return { xMm: pose.xMm, yMm: pose.yMm };
 }
 
 export function normalizeInstallCountertops(

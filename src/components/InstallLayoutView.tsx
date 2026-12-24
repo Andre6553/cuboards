@@ -49,7 +49,10 @@ import {
   resolveOverhangWithWall,
   SIDE_OVERHANG_MAX_MM,
   SIDE_OVERHANG_MIN_MM,
-  snapCountertopPosition,
+  rotateCountertop90,
+  snapCountertopLayoutPosition,
+  topSnapThresholdMm,
+  TOP_SNAP_RELEASE_EXTRA_MM,
   splitLengthToStock,
   suggestedJoinOverhangMm,
   topsInRoom,
@@ -135,7 +138,9 @@ export function InstallLayoutView({ job, onChange, readOnly = false }: Props) {
     startClientY: number;
     startXmm: number;
     startYmm: number;
+    touch: boolean;
   } | null>(null);
+  const topSnapLockRef = useRef<{ xMm: number; yMm: number } | null>(null);
   const [cutListUnitId, setCutListUnitId] = useState<string | null>(null);
   const [zoom, setZoom] = useState(1);
   const [compactUi, setCompactUi] = useState(
@@ -404,6 +409,29 @@ export function InstallLayoutView({ job, onChange, readOnly = false }: Props) {
     );
   };
 
+  const rotateTop = useCallback(
+    (topId: string) => {
+      if (readOnly) return;
+      const top = roomTops.find((item) => item.id === topId);
+      if (!top) return;
+      const rotated = rotateCountertop90(top);
+      const mmPerPx = BASE_PX_PER_MM * zoomRef.current;
+      const snapped = snapCountertopLayoutPosition(
+        rotated,
+        roomTops.filter((item) => item.id !== topId),
+        walls,
+        rects,
+        topSnapThresholdMm(mmPerPx, compactRef.current),
+      );
+      patchTop(topId, {
+        rotationDeg: rotated.rotationDeg,
+        xMm: snapped.xMm,
+        yMm: snapped.yMm,
+      });
+    },
+    [readOnly, roomTops, walls, installTops, units],
+  );
+
   const addTopsFromSelection = (replaceTopId?: string | null) => {
     if (readOnly) return;
     const selected = visibleUnits.filter((u) => selectedUnitIds.includes(u.id) && unitCanTakeCountertop(u));
@@ -541,6 +569,7 @@ export function InstallLayoutView({ job, onChange, readOnly = false }: Props) {
     cancelUnitLongPress();
     setDrag(null);
     setTopDrag(null);
+    topSnapLockRef.current = null;
     panRef.current = null;
     wallDragRef.current = null;
     wallRotateRef.current = null;
@@ -675,12 +704,14 @@ export function InstallLayoutView({ job, onChange, readOnly = false }: Props) {
     setSelectedId(null);
     setSelectedUnitIds(top.unitIds);
     if (readOnly || wallMode) return;
+    topSnapLockRef.current = null;
     setTopDrag({
       topId: top.id,
       startClientX: e.clientX,
       startClientY: e.clientY,
       startXmm: top.xMm,
       startYmm: top.yMm,
+      touch: e.pointerType !== 'mouse',
     });
     try {
       (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
@@ -779,13 +810,23 @@ export function InstallLayoutView({ job, onChange, readOnly = false }: Props) {
         yMm: topDrag.startYmm + dyMm,
       };
       const otherTops = roomTops.filter((item) => item.id !== top.id);
-      const toTops = snapCountertopPosition(moved, otherTops);
-      const moving = layoutRectFromCountertop({ ...moved, xMm: toTops.xMm, yMm: toTops.yMm });
-      const afterTops = { ...moving, x: toTops.xMm, y: toTops.yMm, carcassX: toTops.xMm, carcassY: toTops.yMm };
-      const snapped = snapLayoutPosition(afterTops, rects, walls);
+      const grab = topSnapThresholdMm(mmPerPx, topDrag.touch || compactRef.current);
+      const lock = topSnapLockRef.current;
+      if (lock) {
+        const hold = Math.hypot(moved.xMm - lock.xMm, moved.yMm - lock.yMm);
+        if (hold <= grab + TOP_SNAP_RELEASE_EXTRA_MM) {
+          patchTop(top.id, { xMm: lock.xMm, yMm: lock.yMm });
+          return;
+        }
+        topSnapLockRef.current = null;
+      }
+      const snapped = snapCountertopLayoutPosition(moved, otherTops, walls, rects, grab);
+      if (Math.hypot(snapped.xMm - moved.xMm, snapped.yMm - moved.yMm) >= 1) {
+        topSnapLockRef.current = { xMm: snapped.xMm, yMm: snapped.yMm };
+      }
       patchTop(top.id, {
-        xMm: Math.round(snapped.x),
-        yMm: Math.round(snapped.y),
+        xMm: snapped.xMm,
+        yMm: snapped.yMm,
       });
       return;
     }
@@ -841,6 +882,7 @@ export function InstallLayoutView({ job, onChange, readOnly = false }: Props) {
     wallDragRef.current = null;
     setDrag(null);
     setTopDrag(null);
+    topSnapLockRef.current = null;
   };
 
   const defaultFillerMm = Math.max(1, job.settings.defaultFillerWidth || 100);
@@ -1049,7 +1091,7 @@ export function InstallLayoutView({ job, onChange, readOnly = false }: Props) {
             <div className="install-layout-top-tools">
               <h3 className="section-title">Countertops</h3>
               <p className="hint">
-                Shift-click or tap cupboards to select a run, then add a top. Left, right, and front overhangs are as you face the doors (front is the door side). Cut depth is the stock board width; leftover hangs off the back (wall). If a wall caps an end, leave that overhang at 0 (or tap To wall) — the gap from the cupboard to the wall is filled, including any filler on that end. Type the overhang on the open end only. Use −3 mm left/right for a steel joining strip.
+                {compactUi ? 'Tap' : 'Shift-click or tap'} cupboards to select a run, then add a top. The thick <strong>FRONT</strong> bar on each top is the door side (same as floor cupboards). Drag a return near the wing — it snaps to the wing <strong>FRONT</strong> edge and the room wall, with a wider grab when the plan is zoomed out. Left, right, and front overhangs are as you face the doors. Cut depth is the stock board width; leftover hangs off the back (wall). If a wall caps an end, leave that overhang at 0 (or tap To wall) — the gap from the cupboard to the wall is filled, including any filler on that end. Type the overhang on the open end only. Use −3 mm left/right for a steel joining strip.
               </p>
               {catalogProducts.length === 0 ? (
                 <p className="hint">Add a wooden or granite slab under Prices &amp; settings → Countertops first.</p>
@@ -1230,6 +1272,15 @@ export function InstallLayoutView({ job, onChange, readOnly = false }: Props) {
             return (
               <div className="install-layout-filler-fields">
                 <h3 className="section-title">This top</h3>
+                {!readOnly && (
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-ghost install-layout-top-rotate-side"
+                    onClick={() => rotateTop(top.id)}
+                  >
+                    ↻ Rotate 90°
+                  </button>
+                )}
                 <label>
                   Type
                   <select
@@ -1861,12 +1912,13 @@ export function InstallLayoutView({ job, onChange, readOnly = false }: Props) {
                 const pxW = rect.w * pxPerMm;
                 const pxH = rect.h * pxPerMm;
                 const topCompact = pxW < 150 || pxH < 88;
+                const topFront = frontSideForRotation(normalizeRotationDeg(top.rotationDeg));
                 return (
                   <div
                     key={top.id}
                     role="button"
                     tabIndex={0}
-                    className={`install-layout-top${topCompact ? ' compact' : ''}${selectedTopId === top.id ? ' selected' : ''}${splits.length > 1 ? ' needs-join' : ''}`}
+                    className={`install-layout-top front-${topFront}${topCompact ? ' compact' : ''}${selectedTopId === top.id ? ' selected' : ''}${splits.length > 1 ? ' needs-join' : ''}`}
                     style={{
                       left: (rect.x - bounds.minX) * pxPerMm,
                       top: (rect.y - bounds.minY) * pxPerMm,
@@ -1877,6 +1929,27 @@ export function InstallLayoutView({ job, onChange, readOnly = false }: Props) {
                     onPointerDown={(e) => onPointerDownTop(e, top)}
                     onClick={(e) => e.stopPropagation()}
                   >
+                    <span className={`install-layout-front-bar install-layout-top-front front-${topFront}`} aria-hidden="true">
+                      FRONT
+                    </span>
+                    {!readOnly && selectedTopId === top.id && (
+                      <button
+                        type="button"
+                        className={`install-layout-rotate-btn install-layout-top-rotate front-${topFront}`}
+                        title="Rotate top 90°"
+                        aria-label="Rotate countertop 90 degrees"
+                        onPointerDown={(e) => {
+                          e.stopPropagation();
+                          e.preventDefault();
+                        }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          rotateTop(top.id);
+                        }}
+                      >
+                        ↻
+                      </button>
+                    )}
                     {splits.length > 1 &&
                       splits.slice(0, -1).map((_, index) => {
                         const along = splits.slice(0, index + 1).reduce((sum, n) => sum + n, 0);

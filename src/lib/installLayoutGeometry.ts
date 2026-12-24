@@ -648,13 +648,29 @@ export function wallBounds(wall: InstallWall): { x: number; y: number; w: number
   return { x: minX, y: minY, w: Math.max(...xs) - minX, h: Math.max(...ys) - minY };
 }
 
+function wallFaceShiftCandidates(n0: number, n1: number, half: number): { shift: number; dist: number }[] {
+  const out: { shift: number; dist: number }[] = [];
+  const toPosFace = half - n0;
+  const toNegFace = -half - n1;
+  if (Math.abs(toPosFace) >= 1) {
+    out.push({ shift: toPosFace, dist: Math.abs(toPosFace) });
+  }
+  if (Math.abs(toNegFace) >= 1) {
+    out.push({ shift: toNegFace, dist: Math.abs(toNegFace) });
+  }
+  return out;
+}
+
 function wallFaceSnap(
   rect: LayoutRect,
   walls: InstallWall[],
   threshold: number,
   alongSlack = SNAP_THRESHOLD_MM,
+  interiorHint: { x: number; y: number } | null = null,
 ): { x: number; y: number; dist: number } | null {
-  let best: { x: number; y: number; dist: number } | null = null;
+  /** When the kitchen hint is set, allow snapping across the wall slab to the room-side face. */
+  const snapCap = interiorHint ? Math.max(threshold, 640) : threshold;
+  let best: { x: number; y: number; dist: number; hintDist: number } | null = null;
 
   for (const wall of walls) {
     const len = wallLengthMm(wall);
@@ -673,32 +689,33 @@ function wallFaceSnap(
     const n0 = Math.min(...normal);
     const n1 = Math.max(...normal);
 
-    let shift = 0;
-    let dist = Infinity;
-    if (n0 >= half) {
-      dist = n0 - half;
-      shift = -(n0 - half);
-    } else if (n1 <= -half) {
-      dist = -half - n1;
-      shift = -half - n1;
-    } else {
-      const pushPos = half - n0;
-      const pushNeg = -half - n1;
-      if (Math.abs(pushPos) <= Math.abs(pushNeg)) {
-        dist = Math.abs(pushPos);
-        shift = pushPos;
-      } else {
-        dist = Math.abs(pushNeg);
-        shift = pushNeg;
+    for (const cand of wallFaceShiftCandidates(n0, n1, half)) {
+      if (cand.dist < 1 || cand.dist > snapCap) continue;
+      const snapX = rect.x + nx * cand.shift;
+      const snapY = rect.y + ny * cand.shift;
+      const cx = snapX + rect.w / 2;
+      const cy = snapY + rect.h / 2;
+      const hintDist = interiorHint
+        ? Math.hypot(cx - interiorHint.x, cy - interiorHint.y)
+        : cand.dist;
+      const snap = { x: snapX, y: snapY, dist: cand.dist, hintDist };
+      if (!best) {
+        best = snap;
+        continue;
       }
-    }
-    if (dist < 1) continue;
-    if (dist <= threshold && (!best || dist < best.dist)) {
-      best = { x: rect.x + nx * shift, y: rect.y + ny * shift, dist };
+      if (interiorHint) {
+        if (snap.hintDist < best.hintDist - 0.5) {
+          best = snap;
+        } else if (Math.abs(snap.hintDist - best.hintDist) <= 0.5 && snap.dist < best.dist) {
+          best = snap;
+        }
+      } else if (snap.dist < best.dist) {
+        best = snap;
+      }
     }
   }
 
-  return best;
+  return best ? { x: best.x, y: best.y, dist: best.dist } : null;
 }
 
 function wallJoinCornerSnap(
@@ -729,16 +746,29 @@ function wallJoinCornerSnap(
  * Snap a cupboard flush to nearby wall faces (including both walls of an L) and
  * filler/outer corners onto thick-wall outline corners.
  */
+/** Centre of other plan blocks — used to pick the wall face on the room side. */
+export function interiorHintFromLayoutRects(rects: LayoutRect[]): { x: number; y: number } | null {
+  if (rects.length === 0) return null;
+  let sx = 0;
+  let sy = 0;
+  for (const r of rects) {
+    sx += r.x + r.w / 2;
+    sy += r.y + r.h / 2;
+  }
+  return { x: sx / rects.length, y: sy / rects.length };
+}
+
 export function snapRectToWalls(
   rect: LayoutRect,
   walls: InstallWall[],
   threshold = WALL_CORNER_SNAP_THRESHOLD_MM,
   cornerThreshold = WALL_CORNER_SNAP_THRESHOLD_MM,
+  interiorHint: { x: number; y: number } | null = null,
 ): { x: number; y: number } {
   let current = rect;
   let seatedOnWall = false;
   for (let pass = 0; pass < 2; pass++) {
-    const face = wallFaceSnap(current, walls, threshold);
+    const face = wallFaceSnap(current, walls, threshold, SNAP_THRESHOLD_MM, interiorHint);
     if (!face) break;
     seatedOnWall = true;
     current = translateLayoutRect(current, face.x, face.y);

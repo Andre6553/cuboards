@@ -1880,7 +1880,7 @@ fieldset.job-editor-lock-fieldset:disabled button {
   touch-action: none;
   -webkit-touch-callout: none;
   color: #7c2d12;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .install-layout-top.selected {
@@ -1963,6 +1963,36 @@ fieldset.job-editor-lock-fieldset:disabled button {
 
 .install-layout-top.needs-join {
   border-style: dashed;
+}
+
+.install-layout-top .install-layout-top-front {
+  z-index: 2;
+  background: #9a3412;
+}
+
+.install-layout-top.compact .install-layout-top-front {
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+
+.install-layout-top.compact .install-layout-top-front.front-bottom,
+.install-layout-top.compact .install-layout-top-front.front-top {
+  height: 14px;
+}
+
+.install-layout-top.compact .install-layout-top-front.front-left,
+.install-layout-top.compact .install-layout-top-front.front-right {
+  width: 14px;
+}
+
+.install-layout-top .install-layout-top-rotate {
+  border-color: #9a3412;
+  color: #9a3412;
+}
+
+.install-layout-top-rotate-side {
+  min-height: 40px;
+  width: 100%;
 }
 
 .install-layout-front-bar {
@@ -2144,6 +2174,15 @@ fieldset.job-editor-lock-fieldset:disabled button {
 
   .install-layout-rotate-btn.front-right {
     left: -16px;
+  }
+
+  .install-layout-top-rotate-side {
+    min-height: 44px;
+  }
+
+  .kitchen-elevation .btn {
+    width: 100%;
+    min-height: 44px;
   }
 
   .install-layout-filler-add {

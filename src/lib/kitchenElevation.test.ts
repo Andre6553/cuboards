@@ -667,6 +667,21 @@ describe('kitchen AI prompt', () => {
     expect(prompt).toContain('Wooden laminated top: grain runs along the LENGTH of the run');
   });
 
+  it('includes ultra-realistic photography guidance', () => {
+    const unit = floorUnit({ id: 'kas', name: '750 kas' });
+    const prompt = buildKitchenAiPrompt({
+      units: [unit],
+      tops: [],
+      walls: [],
+      job: jobStub([unit]),
+      roomName: 'Kitchen',
+      angleLabel: 'Inside',
+    });
+    expect(prompt).toContain('IMAGE STYLE — ULTRA-REALISTIC PHOTOGRAPH');
+    expect(prompt).toContain('not a 3D render');
+    expect(prompt).toContain('One image only');
+  });
+
   it('does not ask for a tops texture when no worktops are placed', () => {
     const unit = floorUnit({ id: 'kas', name: '750 kas' });
     const prompt = buildKitchenAiPrompt({

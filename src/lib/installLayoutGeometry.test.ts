@@ -5,7 +5,9 @@ import {
   setWallAngle,
   setWallLength,
   snapMovedWall,
+  interiorHintFromLayoutRects,
   snapRectToWalls,
+  WALL_CORNER_SNAP_THRESHOLD_MM,
   snapWallEndToSquare,
   installPlanLayer,
   layoutRectFromUnit,
@@ -332,6 +334,22 @@ describe('install walls', () => {
     const snapped = snapRectToWalls(kas, [wall]);
     expect(snapped.x).toBe(3000);
     expect(snapped.y).toBe(55);
+  });
+
+  it('seats a block on the kitchen side of a wall when an exterior face is closer', () => {
+    const walls = [{ id: 'v', x1Mm: 0, y1Mm: 0, x2Mm: 0, y2Mm: 2000, thicknessMm: 110 }];
+    const wing = rect('wing', 55, 55, 2000, 600);
+    const interior = interiorHintFromLayoutRects([wing]);
+    expect(interior).not.toBeNull();
+    const legOutside = rect('leg', -520, 650, 600, 600);
+    const snapped = snapRectToWalls(
+      legOutside,
+      walls,
+      WALL_CORNER_SNAP_THRESHOLD_MM,
+      WALL_CORNER_SNAP_THRESHOLD_MM,
+      interior,
+    );
+    expect(snapped.x).toBe(55);
   });
 });
 

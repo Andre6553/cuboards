@@ -33,12 +33,13 @@ export function KitchenElevationView({ job, units, tops, walls, roomName }: Prop
       <h2>AI picture prompt</h2>
       <p className="hint">
         Download a prompt for an image AI. It first asks you to upload board and tops texture
-        photos, and what colour the kickplate must be. It includes a drawer and door checklist
+        photos, and what colour the kickplate must be. It asks for an ultra-realistic
+        interior photograph (not a CGI render). It includes a drawer and door checklist
         (equal sizes per cupboard — not graduated drawers). Grain is listed where it matters.
         Walls are listed only where you drew them on this install plan. Open sides stay open.
       </p>
       <div className="install-layout-layer-switch">
-        <button type="button" className="btn btn-sm btn-primary" onClick={downloadPrompt}>
+        <button type="button" className="btn btn-primary" onClick={downloadPrompt}>
           Download AI prompt
         </button>
       </div>

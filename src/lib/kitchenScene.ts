@@ -824,6 +824,42 @@ function describePrintOutput(): string[] {
   ];
 }
 
+function describePhotorealismRules(): string[] {
+  return [
+    'IMAGE STYLE — ULTRA-REALISTIC PHOTOGRAPH',
+    'The result must look like a professional interior photograph from a real camera — not a 3D render, CAD screenshot, sketch, or cartoon.',
+    'Goal: builder handover / architectural magazine realism. A viewer should believe this kitchen was photographed on site.',
+    '',
+    'Avoid CGI and AI tells:',
+    '- Plastic or waxy cabinet faces, oversaturated HDR, or glowing edges.',
+    '- Melting handles, smeared gaps, uneven doors that ignore the millimetre rules above.',
+    '- Heavy fake blur, fisheye distortion, or video-game lighting.',
+    '- Collages, split screens, annotations, logos, or text baked into the image.',
+    '',
+    'Camera and composition:',
+    '- Full-frame DSLR or mirrorless look; focal length about 24–35 mm equivalent.',
+    '- Eye level near 1.5 m. Straight verticals (correct perspective). Whole fitted run readable.',
+    '- Use the stated camera angle. Do not invent dramatic angles that hide listed cupboards.',
+    '',
+    'Light and shadows:',
+    '- Soft natural daylight (window light with gentle falloff).',
+    '- Real contact shadows under worktops, along kickplates, and in handle recesses.',
+    '- No flat studio wash unless it still reads as a real room.',
+    '',
+    'Surfaces and hardware:',
+    '- Use uploaded board and tops photos as the real finishes; match colour and grain.',
+    '- Subtle laminate or melamine sheen, fine edge-banding lines where visible.',
+    '- Brushed or satin metal handles with soft, plausible reflections — not mirror chrome unless the job says so.',
+    '- Worktop thickness and front edge should look like installed stock, not a flat texture slab.',
+    '',
+    'Room context:',
+    '- Only walls drawn on the plan. Open sides stay open.',
+    '- Neutral plaster or painted wall where listed; believable floor (tiles, screed, or laminate) if the lower frame is visible.',
+    '- Do not add windows, appliances, islands, or décor that are not in this brief.',
+    '',
+  ];
+}
+
 function isBlindCornerUnit(unit: Unit): boolean {
   return /blind\s*corner/i.test(unit.name ?? '');
 }
@@ -1228,8 +1264,8 @@ export function buildKitchenAiPrompt(opts: {
     '',
     ...describeKickplateColourAsk(units, opts.job),
     '',
-    'Create a photorealistic interior photograph of this fitted kitchen.',
-    'Use natural daylight, accurate joinery, real shadows, and true millimetre proportions.',
+    'Create one ultra-realistic interior photograph of this fitted kitchen (see IMAGE STYLE — ULTRA-REALISTIC PHOTOGRAPH).',
+    'Accurate joinery and true millimetre proportions are mandatory; realism of light, materials, and camera must match.',
     `Room: ${opts.roomName}.`,
     `Camera: ${opts.angleLabel}.`,
     'Do not invent extra cabinets, islands, appliances, windows, or walls that are not listed.',
@@ -1238,6 +1274,7 @@ export function buildKitchenAiPrompt(opts: {
     'Use the kickplate colour the user answered. Do not invent a kickplate colour.',
     'WALL RULE: generate a room wall ONLY on a line listed under WALLS. If a side is OPEN, leave that side open. Do not close the room with extra walls.',
     '',
+    ...describePhotorealismRules(),
     ...describeFrontPanelRules(units),
     'CUPBOARDS',
   ];
@@ -1332,7 +1369,9 @@ export function buildKitchenAiPrompt(opts: {
     hasKickplates
       ? 'Also ask what colour the kickplate must be, then wait.'
       : 'No kickplates on this plan, so do not ask for a kickplate colour.',
-    'After those answers and photos are in, make a single photorealistic interior photograph of this kitchen from the stated camera angle.',
+    'After those answers and photos are in, make a single ultra-realistic interior photograph of this kitchen from the stated camera angle.',
+    'Follow IMAGE STYLE — ULTRA-REALISTIC PHOTOGRAPH: real-camera look, natural light, faithful textures, no CGI tells.',
+    'One image only — no collage, diagram overlay, or caption text.',
     'Use the uploaded photos as the board and worktop finishes. Keep grain direction as listed.',
     'Use the kickplate colour the user answered.',
     'Put each kickplate only on the sides listed for that cupboard. Left and right are as you face that cupboard\'s doors.',

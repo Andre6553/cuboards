@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { InstallCountertop, Unit } from '../types';
-import { snapPosition } from './installLayoutGeometry';
+import { layoutRectFromUnit, snapPosition } from './installLayoutGeometry';
 import {
   clampSideOverhangMm,
   createTopsFromUnits,
@@ -16,7 +16,11 @@ import {
   resolveOverhangWithWall,
   SIDE_OVERHANG_MAX_MM,
   SIDE_OVERHANG_MIN_MM,
+  rotateCountertop90,
+  snapCountertopLayoutPosition,
+  topSnapThresholdMm,
   snapCountertopPosition,
+  snapTopLToNeighbourFront,
   splitLengthToStock,
   STEEL_JOIN_STRIP_MM,
   unitCanTakeCountertop,
@@ -311,6 +315,39 @@ describe('split when longer than stock', () => {
 
   it('splits into more than two pieces when needed', () => {
     expect(splitLengthToStock(8000, 3600)).toEqual([3600, 3600, 800]);
+  });
+});
+
+describe('topSnapThresholdMm', () => {
+  it('keeps at least the cupboard corner grab, and grows when zoomed out', () => {
+    expect(topSnapThresholdMm(0.26)).toBeGreaterThanOrEqual(240);
+    expect(topSnapThresholdMm(0.09)).toBe(320);
+    expect(topSnapThresholdMm(0.09, true)).toBe(320);
+  });
+});
+
+describe('rotateCountertop90', () => {
+  it('rotates 90° around the centre and swaps footprint width/height', () => {
+    const top: InstallCountertop = {
+      id: 't1',
+      productId: 'p',
+      unitIds: [],
+      leftOverhangMm: 0,
+      rightOverhangMm: 0,
+      frontOverhangMm: 0,
+      backOverhangMm: 0,
+      xMm: 100,
+      yMm: 200,
+      rotationDeg: 0,
+      lengthMm: 2000,
+      depthMm: 600,
+    };
+    const rotated = rotateCountertop90(top);
+    expect(rotated.rotationDeg).toBe(90);
+    expect(rotated.lengthMm).toBe(2000);
+    expect(rotated.depthMm).toBe(600);
+    expect(rotated.xMm).toBe(800);
+    expect(rotated.yMm).toBe(-500);
   });
 });
 
@@ -643,6 +680,184 @@ describe('U middle fill between wing tops', () => {
     expect(edited.rightOverhangMm).toBe(-3);
     expect(edited.depthMm).toBe(600);
     expect(edited.backOverhangMm).toBe(50);
+  });
+});
+
+describe('snapCountertopLayoutPosition', () => {
+  it('seats a return top on the kitchen side of a vertical wall', () => {
+    const wing: InstallCountertop = {
+      id: 't-wing',
+      productId: 'p',
+      unitIds: ['a'],
+      leftOverhangMm: 0,
+      rightOverhangMm: 0,
+      frontOverhangMm: 0,
+      backOverhangMm: 0,
+      xMm: 55,
+      yMm: 55,
+      rotationDeg: 0,
+      lengthMm: 2000,
+      depthMm: 600,
+    };
+    const leg: InstallCountertop = {
+      id: 't-leg',
+      productId: 'p',
+      unitIds: ['b'],
+      leftOverhangMm: 0,
+      rightOverhangMm: 0,
+      frontOverhangMm: 0,
+      backOverhangMm: 0,
+      xMm: -520,
+      yMm: 650,
+      rotationDeg: 90,
+      lengthMm: 600,
+      depthMm: 600,
+    };
+    const walls = [{ id: 'v', x1Mm: 0, y1Mm: 0, x2Mm: 0, y2Mm: 2000, thicknessMm: 110 }];
+    const roomUnit = floorUnit('a', 2000, 560, 55, 55);
+    const snapped = snapCountertopLayoutPosition(leg, [wing], walls, [layoutRectFromUnit(roomUnit)]);
+    expect(snapped.xMm).toBeGreaterThanOrEqual(55);
+  });
+});
+
+describe('snapTopLToNeighbourFront', () => {
+  it('snaps return top to the wing front face at the inside corner', () => {
+    const wing: InstallCountertop = {
+      id: 't-wing',
+      productId: 'p',
+      unitIds: ['a'],
+      leftOverhangMm: 0,
+      rightOverhangMm: 0,
+      frontOverhangMm: 0,
+      backOverhangMm: 0,
+      xMm: 55,
+      yMm: 55,
+      rotationDeg: 0,
+      lengthMm: 2000,
+      depthMm: 600,
+    };
+    const leg: InstallCountertop = {
+      id: 't-leg',
+      productId: 'p',
+      unitIds: ['b'],
+      leftOverhangMm: 0,
+      rightOverhangMm: 0,
+      frontOverhangMm: 0,
+      backOverhangMm: 0,
+      xMm: 55,
+      yMm: 720,
+      rotationDeg: 90,
+      lengthMm: 600,
+      depthMm: 600,
+    };
+    const snapped = snapTopLToNeighbourFront(leg, [wing]);
+    expect(snapped).not.toBeNull();
+    expect(snapped!.yMm).toBe(655);
+    expect(snapped!.xMm).toBe(55);
+  });
+
+  it('does not stack a return on top of the wing when the grab is wide', () => {
+    const wing: InstallCountertop = {
+      id: 't-wing',
+      productId: 'p',
+      unitIds: ['a'],
+      leftOverhangMm: 0,
+      rightOverhangMm: 0,
+      frontOverhangMm: 0,
+      backOverhangMm: 0,
+      xMm: 55,
+      yMm: 55,
+      rotationDeg: 0,
+      lengthMm: 2000,
+      depthMm: 600,
+    };
+    const stacked: InstallCountertop = {
+      id: 't-leg',
+      productId: 'p',
+      unitIds: ['b'],
+      leftOverhangMm: 0,
+      rightOverhangMm: 0,
+      frontOverhangMm: 0,
+      backOverhangMm: 0,
+      xMm: 55,
+      yMm: 80,
+      rotationDeg: 90,
+      lengthMm: 600,
+      depthMm: 600,
+    };
+    const snapped = snapCountertopLayoutPosition(stacked, [wing], [], [], 280);
+    expect(snapped.yMm).not.toBe(55);
+  });
+
+  it('still catches a return that is about 220 mm off the wing front', () => {
+    const wing: InstallCountertop = {
+      id: 't-wing',
+      productId: 'p',
+      unitIds: ['a'],
+      leftOverhangMm: 0,
+      rightOverhangMm: 0,
+      frontOverhangMm: 0,
+      backOverhangMm: 0,
+      xMm: 55,
+      yMm: 55,
+      rotationDeg: 0,
+      lengthMm: 2000,
+      depthMm: 600,
+    };
+    const leg: InstallCountertop = {
+      id: 't-leg',
+      productId: 'p',
+      unitIds: ['b'],
+      leftOverhangMm: 0,
+      rightOverhangMm: 0,
+      frontOverhangMm: 0,
+      backOverhangMm: 0,
+      xMm: 55,
+      yMm: 875,
+      rotationDeg: 90,
+      lengthMm: 600,
+      depthMm: 600,
+    };
+    expect(snapTopLToNeighbourFront(leg, [wing], 160)).toBeNull();
+    const snapped = snapTopLToNeighbourFront(leg, [wing], 240);
+    expect(snapped).not.toBeNull();
+    expect(snapped!.yMm).toBe(655);
+  });
+});
+
+describe('snap of L-shaped return top', () => {
+  it('snaps under the left end of a wing instead of jumping to the far end', () => {
+    const wing: InstallCountertop = {
+      id: 't-wing',
+      productId: 'p',
+      unitIds: ['a'],
+      leftOverhangMm: 0,
+      rightOverhangMm: 0,
+      frontOverhangMm: 0,
+      backOverhangMm: 0,
+      xMm: 55,
+      yMm: 55,
+      rotationDeg: 0,
+      lengthMm: 2000,
+      depthMm: 600,
+    };
+    const leg: InstallCountertop = {
+      id: 't-leg',
+      productId: 'p',
+      unitIds: ['b'],
+      leftOverhangMm: 0,
+      rightOverhangMm: 0,
+      frontOverhangMm: 0,
+      backOverhangMm: 0,
+      xMm: 55,
+      yMm: 720,
+      rotationDeg: 90,
+      lengthMm: 600,
+      depthMm: 600,
+    };
+    const snapped = snapCountertopPosition(leg, [wing]);
+    expect(snapped.xMm).toBe(55);
+    expect(snapped.yMm).toBe(655);
   });
 });
 
