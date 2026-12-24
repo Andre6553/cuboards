@@ -84,6 +84,7 @@ import {
   masonitePanelSize,
   carcassShelfSize,
   melamineBackingSize,
+  isNoFillerMaterialId,
   resolveFillerMaterial,
   topFillerCount,
   usesFullHeightMelamineBack,
@@ -145,6 +146,9 @@ import {
 } from './cutHouseCharges';
 import { boardQuoteStoredUnitPrice } from './boardQuotePricing';
 import { splitQuoteCostLines } from './costSummaryGroups';
+import { normalizeCountertopCatalog, resolveDefaultCountertopProductId } from './countertopCatalog';
+import { calcJobCountertops } from './countertopRules';
+import { installSideFillerCuts } from './installLayoutGeometry';
 import { quoteLineSubtotal, quoteUnitPrice } from './vat';
 import type {
   ConsolidatedEdging,
@@ -161,6 +165,7 @@ import type {
   HardwareItem,
   Job,
   Material,
+  CountertopPurchase,
   PlasticKickplateLine,
   ScrewLine,
   Unit,
@@ -976,6 +981,55 @@ function calcCarcass(
       'External back · no carcass backing',
       edging.pattern,
       edging.edgingMaterialId,
+      'length',
+    );
+  }
+}
+
+function calcInstallSideFillers(
+  unit: Unit,
+  job: Job,
+  pieces: CutPiece[],
+  edging: EdgingLine[],
+  mult: number,
+) {
+  if (mult <= 0) return;
+  const cuts = installSideFillerCuts(unit);
+  if (cuts.length === 0) return;
+  let materialId = resolveFillerMaterial(unit.carcass, job.materials);
+  if (!materialId || isNoFillerMaterialId(materialId)) {
+    materialId = unit.carcass.leftMaterialId || unit.carcass.rightMaterialId || job.materials[0]?.id || '';
+  }
+  if (!materialId) return;
+  const edgingMaterialId = unit.carcass.fillerEdgingMaterialId || unit.carcass.leftEdgingMaterialId;
+  for (const cut of cuts) {
+    const partName = cut.side === 'left' ? 'Side filler (left)' : 'Side filler (right)';
+    pushBoardPiece(job, pieces, {
+      category: 'carcass',
+      materialId,
+      partName,
+      unitId: unit.id,
+      unitName: unit.name,
+      width: cut.widthMm,
+      length: cut.lengthMm,
+      qty: mult,
+      grain: 'none',
+      notes: `Install plan · ${cut.widthMm} mm · full height${mult > 1 ? ` · ${mult} cupboards` : ''}`,
+      edgingPattern: '1_long',
+      edgingMaterialId,
+      longAlong: 'length',
+    });
+    addEdging(
+      edging,
+      job,
+      materialId,
+      partName,
+      unit.name,
+      '1_long',
+      cut.widthMm,
+      cut.lengthMm,
+      mult,
+      edgingMaterialId,
       'length',
     );
   }
@@ -1848,6 +1902,7 @@ function calcCosts(
   edging: EdgingLine[],
   hardware: HardwareItem[],
   plasticKickplates: PlasticKickplateLine[],
+  countertopPurchases: CountertopPurchase[],
   screws: ScrewLine[],
   sheetWarnings: string[],
 ): CostLine[] {
@@ -2028,6 +2083,20 @@ function calcCosts(
     });
   }
 
+  for (const purchase of countertopPurchases) {
+    const stored = purchase.pricePerSlab;
+    const slabUnit = quoteUnitPrice(stored, job.settings);
+    const kindLabel = purchase.kind === 'granite' ? 'Granite' : 'Wooden laminate';
+    costs.push({
+      category: 'countertop',
+      name: `${kindLabel}: ${purchase.typeLabel}`,
+      detail: `${purchase.detail} — see Countertops table`,
+      quantity: purchase.slabsToBuy,
+      unitPrice: slabUnit,
+      subtotal: quoteLineSubtotal(purchase.slabsToBuy, stored, job.settings),
+    });
+  }
+
   return costs;
 }
 
@@ -2042,6 +2111,7 @@ export function generateCutList(job: Job): CutListResult {
     if (mult <= 0) continue;
     const layoutUnit = syncWallCornerDoors(syncFloorCornerDoors(resolveFrontLayout(unit)));
     calcCarcass(layoutUnit, job, pieces, edging, mult);
+    calcInstallSideFillers(layoutUnit, job, pieces, edging, mult);
     calcFloorCorner(layoutUnit, job, pieces, edging, mult);
     calcWallCorner(layoutUnit, job, pieces, edging, mult);
     calcSpiceCupboard(layoutUnit, job, pieces, edging, mult);
@@ -2075,11 +2145,25 @@ export function generateCutList(job: Job): CutListResult {
   const consolidatedEdging = consolidateEdging(edging, job.edgingMaterials);
   const plasticKickplateTotalMetres = plasticKickplates.reduce((s, p) => s + p.totalMetres, 0);
   const plasticKickplatePurchases = summarizePlasticKickplatePurchases(plasticKickplates);
+  const {
+    lines: countertopLines,
+    purchases: countertopPurchases,
+    cutPieces: countertopCutPieces,
+  } = calcJobCountertops(job);
   const screws = [...calcJobScrews(job), ...calcJobConnectingFittings(job)];
   const sheetWarnings: string[] = [];
   const boardOffcuts = calcBoardOffcuts(job, pieces);
   const sheetMaps = calcSheetMaps(job, pieces);
-  const materialCosts = calcCosts(job, pieces, edging, hardware, plasticKickplates, screws, sheetWarnings);
+  const materialCosts = calcCosts(
+    job,
+    pieces,
+    edging,
+    hardware,
+    plasticKickplates,
+    countertopPurchases,
+    screws,
+    sheetWarnings,
+  );
   const install = calcJobInstall(job);
   const { woodMaterialTotal, hardwareTotal } = splitQuoteCostLines(materialCosts);
   const materialsTotal = woodMaterialTotal + hardwareTotal;
@@ -2099,6 +2183,9 @@ export function generateCutList(job: Job): CutListResult {
     plasticKickplates,
     plasticKickplateTotalMetres,
     plasticKickplatePurchases,
+    countertopLines,
+    countertopPurchases,
+    countertopCutPieces,
     costs: materialCosts,
     sheetWarnings,
     boardOffcuts,
@@ -2156,6 +2243,11 @@ export function createDefaultDrawer(unit: Unit, job: Job, materialId: string): D
 
 export function createDefaultUnit(job: Job, index: number): Unit {
   const d = resolveJobMaterialDefaults(job);
+  const countertopType = 'granite' as const;
+  const defaultCountertopId = resolveDefaultCountertopProductId(
+    normalizeCountertopCatalog(job.countertopCatalog),
+    countertopType,
+  );
   return {
     id: crypto.randomUUID(),
     name: `Unit ${index + 1}`,
@@ -2179,11 +2271,12 @@ export function createDefaultUnit(job: Job, index: number): Unit {
       fillerWidth: job.settings.defaultFillerWidth,
       backingType: 'none',
       backingMaterialId: d.carcassMaterialId,
-      countertopType: 'granite',
+      countertopType,
       mountType: 'floor',
     },
     plinth: defaultPlinth(job, d.visibleSideMaterialId),
     doors: [],
     drawers: [],
+    countertopProductId: defaultCountertopId,
   };
 }

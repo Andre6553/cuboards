@@ -37,6 +37,13 @@ export interface PerUnitBreakdownSection {
  * One section per job unit row (cupboard line), with every cut size listed — no merge across units
  * or by unit type + material (that consolidation lives on the board cut list only).
  */
+/** Job JSON scoped to one cupboard line — feed this to `generateCutList` for that unit only. */
+export function jobForSingleUnit(job: Job, unitId: string): Job | null {
+  const unit = job.units.find((u) => u.id === unitId);
+  if (!unit) return null;
+  return { ...job, units: [unit] };
+}
+
 export function buildPerUnitBreakdownSections(job: Job, pieces: CutPiece[]): PerUnitBreakdownSection[] {
   const byUnit = new Map<string, CutPiece[]>();
   for (const p of pieces) {

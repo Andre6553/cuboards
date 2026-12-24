@@ -16,6 +16,7 @@ import { buildHardwareShoppingList } from '../lib/hardwareShopping';
 import { exportHardwareShoppingPdf } from '../lib/hardwareShoppingPdf';
 import { HardwareShoppingView } from './HardwareShoppingView';
 import { TimbercityFormView } from './TimbercityFormView';
+import { GroupedCutTable } from './CutListTables';
 import { QuoteCostSummary, QuoteCostSummaryCompact } from './QuoteCostSummary';
 import { SheetMapView } from './SheetMapView';
 import { grainLabel, MIN_OFFCUT_MM, resolveSawKerfMm } from '../lib/sheetLayout';
@@ -31,7 +32,7 @@ import {
   listOrderSuppliersOnJob,
 } from '../lib/orderSupplier';
 import { buildPerUnitBreakdownSections } from '../lib/perUnitBreakdown';
-import type { CutListGroup, Job } from '../types';
+import type { Job } from '../types';
 
 interface Props {
   job: Job;
@@ -121,49 +122,6 @@ function FactoryCutListTable({
           </div>
         </div>
       ))}
-    </>
-  );
-}
-
-function GroupedCutTable({ groups, showEdging = true }: { groups: CutListGroup[]; showEdging?: boolean }) {
-  if (groups.length === 0) {
-    return <p className="hint">No pieces in this section.</p>;
-  }
-
-  return (
-    <>
-      {groups.map((group, gi) => {
-        const showGrain = group.items.some((p) => p.grain !== 'none');
-        return (
-          <div key={gi} className="cutlist-group">
-            <h4 className="subsection-title">{group.heading}</h4>
-            <div className="table-wrap">
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>Part</th>
-                    <th>Length × Height (mm)</th>
-                    <th>Qty</th>
-                    {showGrain && <th>Grain</th>}
-                    {showEdging && <th>Edging</th>}
-                  </tr>
-                </thead>
-                <tbody>
-                  {group.items.map((p, i) => (
-                    <tr key={i}>
-                      <td>{p.partName}</td>
-                      <td>{formatCutListDimensions(p.width, p.length, p.longAlong ?? 'length')}</td>
-                      <td><strong>{p.totalQty}</strong></td>
-                      {showGrain && <td>{grainLabel(p.grain)}</td>}
-                      {showEdging && <td>{p.edgingLabel}</td>}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        );
-      })}
     </>
   );
 }
@@ -608,6 +566,125 @@ export function CutListView({ job }: Props) {
                   </tbody>
                 </table>
               </div>
+            </>
+          )}
+
+          {showCutLists && (result.countertopCutPieces.length > 0 || (showPricingDetail && result.countertopLines.length > 0)) && (
+            <>
+              <h3 className="section-title">Countertops</h3>
+              {result.countertopCutPieces.length > 0 ? (
+                <>
+                  <p className="hint">
+                    Cut sizes from the Install plan Tops layer. A run longer than the catalog stock length
+                    is split into pieces that fit. Leftover from one top can be used for another cupboard.
+                    Buy by slab type nests those offcuts onto the stock length.
+                  </p>
+                  <div className="table-wrap">
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>Product</th>
+                          <th>Cut (mm)</th>
+                          <th>Qty</th>
+                          <th>Covers</th>
+                          <th>Stock (mm)</th>
+                          <th>Leftover (mm)</th>
+                          <th>Note</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {result.countertopCutPieces.map((piece, i) => (
+                          <tr key={`${piece.topId}-${i}`}>
+                            <td>
+                              {piece.kind === 'granite' ? 'Granite' : 'Wooden'} · {piece.typeLabel}
+                            </td>
+                            <td>{piece.lengthMm} × {piece.depthMm}</td>
+                            <td>{piece.qty}</td>
+                            <td>{piece.coveredUnits || '—'}</td>
+                            <td>{piece.stockLengthMm}</td>
+                            <td>{piece.leftoverMm}</td>
+                            <td>{[piece.joinNote, piece.grainNote].filter(Boolean).join(' · ') || '—'}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p className="hint">
+                    One slab per cupboard when the top fits on the catalog slab; otherwise area is rounded up per cupboard.
+                    Grouped buy list rolls up the same slab product.
+                  </p>
+                  <div className="table-wrap">
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>Unit</th>
+                          <th>Type</th>
+                          <th>Top (mm)</th>
+                          <th>Slab (mm)</th>
+                          <th>Cupboards</th>
+                          <th>Slabs</th>
+                          {!factory && <th>{currencySymbol}/slab</th>}
+                          {!factory && <th>Subtotal</th>}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {result.countertopLines.map((line, i) => (
+                          <tr key={i}>
+                            <td>{line.unitName}</td>
+                            <td>{line.typeLabel}</td>
+                            <td>{line.topLengthMm} × {line.topWidthMm}</td>
+                            <td>{line.slabLengthMm} × {line.slabWidthMm}</td>
+                            <td>{line.cupboardQty}</td>
+                            <td>{line.slabsNeeded}</td>
+                            {!factory && <td>{fmt(line.pricePerSlab)}</td>}
+                            {!factory && <td>{fmt(line.subtotal)}</td>}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
+              )}
+              {!factory && result.countertopPurchases.length > 0 && (
+                <>
+                  <h4 className="section-title" style={{ marginTop: '1rem' }}>Buy by slab type</h4>
+                  <div className="table-wrap">
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>Kind · product</th>
+                          <th>Slab (mm)</th>
+                          <th>Slabs to buy</th>
+                          <th>{currencySymbol}/slab</th>
+                          <th>Subtotal</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {result.countertopPurchases.map((p, i) => (
+                          <tr key={i}>
+                            <td>{p.kind === 'granite' ? 'Granite' : 'Wooden'} · {p.typeLabel}</td>
+                            <td>{p.slabLengthMm} × {p.slabWidthMm}</td>
+                            <td>{p.slabsToBuy}</td>
+                            <td>{fmt(p.pricePerSlab)}</td>
+                            <td>{fmt(p.subtotal)}</td>
+                          </tr>
+                        ))}
+                        <tr className="total-row">
+                          <td colSpan={4}><strong>Countertop total</strong></td>
+                          <td>
+                            <strong>
+                              {fmt(result.countertopPurchases.reduce((sum, p) => sum + p.subtotal, 0))}
+                            </strong>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </>
+              )}
             </>
           )}
 

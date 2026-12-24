@@ -9,6 +9,7 @@ import { MaterialsForm } from './MaterialsForm';
 import { PriceListBar } from './PriceListBar';
 import { PresetPicker, UnitForm } from './UnitForm';
 import { CutListView } from './CutListView';
+import { InstallLayoutView, jobWithSeededInstallLayouts } from './InstallLayoutView';
 import { isJobOrderLocked } from '../lib/storage';
 import { OrderLockButton } from './OrderLockButton';
 
@@ -25,7 +26,7 @@ interface Props {
   onSyncEdgingToAllJobs?: () => { updatedCount: number; totalJobs: number };
 }
 
-type Tab = 'units' | 'prices' | 'cutlist';
+type Tab = 'units' | 'layout' | 'prices' | 'cutlist';
 
 export function JobEditor({
   job,
@@ -57,6 +58,10 @@ export function JobEditor({
   const selectTab = (next: Tab) => {
     if (tab === 'units' && next !== 'units') {
       setUnitsCollapseGeneration((g) => g + 1);
+    }
+    if (next === 'layout') {
+      const seeded = jobWithSeededInstallLayouts(job);
+      if (seeded !== job) onChange(seeded);
     }
     setTab(next);
   };
@@ -106,16 +111,30 @@ export function JobEditor({
               Collapse all units
             </button>
           )}
-          <div className="tab-bar">
-            <button type="button" className={`tab ${tab === 'units' ? 'active' : ''}`} onClick={() => selectTab('units')}>
-              Units ({activeUnitCount})
-            </button>
-            <button type="button" className={`tab ${tab === 'prices' ? 'active' : ''}`} onClick={() => selectTab('prices')}>
+          <div className="tab-bar-wrap">
+            <div className="tab-bar">
+              <button type="button" className={`tab ${tab === 'units' ? 'active' : ''}`} onClick={() => selectTab('units')}>
+                Units ({activeUnitCount})
+              </button>
+              <button type="button" className={`tab ${tab === 'layout' ? 'active' : ''}`} onClick={() => selectTab('layout')}>
+                Install plan
+              </button>
+              <button type="button" className={`tab ${tab === 'prices' ? 'active' : ''}`} onClick={() => selectTab('prices')}>
               Prices &amp; settings
             </button>
-            <button type="button" className={`tab ${tab === 'cutlist' ? 'active' : ''}`} onClick={() => selectTab('cutlist')}>
-              Cut list
-            </button>
+              <button type="button" className={`tab ${tab === 'cutlist' ? 'active' : ''}`} onClick={() => selectTab('cutlist')}>
+                Cut list
+              </button>
+            </div>
+            {tab === 'units' && job.units.length > 0 && (
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm install-plan-quick-btn"
+                onClick={() => selectTab('layout')}
+              >
+                Top view — arrange &amp; snap
+              </button>
+            )}
           </div>
         </div>
       </header>
@@ -195,6 +214,14 @@ export function JobEditor({
         </>
       )}
 
+      {tab === 'layout' && (
+        <InstallLayoutView
+          job={job}
+          onChange={onChange}
+          readOnly={false}
+        />
+      )}
+
       {tab === 'prices' && (
         <fieldset className="job-editor-lock-fieldset" disabled={locked}>
           <PriceListBar
@@ -208,6 +235,7 @@ export function JobEditor({
             edgingMaterials={job.edgingMaterials}
             masonite={job.masonite}
             plasticKickplate={job.plasticKickplate}
+            countertopCatalog={job.countertopCatalog}
             runnerPrices={job.runnerPrices}
             hingePrices={job.hingePrices}
             handlePrices={job.handlePrices ?? {}}
@@ -220,6 +248,7 @@ export function JobEditor({
             onEdgingChange={(edgingMaterials) => onChange({ ...job, edgingMaterials })}
             onMasoniteChange={(masonite) => onChange({ ...job, masonite })}
             onPlasticKickplateChange={(plasticKickplate) => onChange({ ...job, plasticKickplate })}
+            onCountertopCatalogChange={(countertopCatalog) => onChange({ ...job, countertopCatalog })}
             onRunnerPricesChange={(runnerPrices) => onChange({ ...job, runnerPrices })}
             onHingePricesChange={(hingePrices) => onChange({ ...job, hingePrices })}
             onHandlePricesChange={(handlePrices) => onChange({ ...job, handlePrices })}

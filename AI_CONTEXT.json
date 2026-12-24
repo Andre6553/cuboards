@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repo": "cuboards",
-  "generated_at": "2026-12-23T04:40:04.041Z",
-  "digest": "b4eaca029ce3430121d8e427da46267235c2acb8f89a45b211a952e867ccf4d6",
+  "generated_at": "2026-12-24T09:07:34.142Z",
+  "digest": "efc4ff82374fcb0cfcd2c7e9deef4e8136df3fc702000c9eb3f3fb76c1a891cb",
   "source_roots": [
     "src",
     "api"
@@ -24,7 +24,7 @@
       "api/payfast-notify.js"
     ]
   },
-  "module_count": 176,
+  "module_count": 193,
   "modules": [
     {
       "path": "api/_gelmar.js",
@@ -423,6 +423,32 @@
       "imports_unresolved": []
     },
     {
+      "path": "src/components/CountertopCatalogSection.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 131,
+      "sha256": "080e8174f957acc61c1156eb3222bd1fdcfa114aea0c3c4687f4b8bdd0458133",
+      "exports": [
+        "CountertopCatalogSection"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/countertopCatalog",
+        "../lib/currency",
+        "../types",
+        "./CollapsibleSection",
+        "./NumberInput"
+      ],
+      "depends_on": [
+        "src/components/CollapsibleSection.tsx",
+        "src/components/NumberInput.tsx",
+        "src/lib/countertopCatalog.ts",
+        "src/lib/currency.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
       "path": "src/components/CouponPanel.tsx",
       "kind": "tsx",
       "summary": "",
@@ -503,11 +529,33 @@
       "imports_unresolved": []
     },
     {
+      "path": "src/components/CutListTables.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 47,
+      "sha256": "e8439c6960406b9135f8ccfe8c420171c34281482ddc44ac67ff89cb462c0a3c",
+      "exports": [
+        "GroupedCutTable"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/edgingCutSize",
+        "../lib/sheetLayout",
+        "../types"
+      ],
+      "depends_on": [
+        "src/lib/edgingCutSize.ts",
+        "src/lib/sheetLayout.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
       "path": "src/components/CutListView.tsx",
       "kind": "tsx",
       "summary": "",
-      "lines": 925,
-      "sha256": "a20fa074c31c7ea3d81c71815eefe6d96c3e89facfad583d41dfc4dae13ac8cd",
+      "lines": 1002,
+      "sha256": "5d366c5379220355814dbe14ddb89f92841fd07f9ae59e1c4bb69e66b7cd357a",
       "exports": [
         "CutListView"
       ],
@@ -532,12 +580,14 @@
         "../lib/sheetLayout",
         "../lib/timbercityPdf",
         "../types",
+        "./CutListTables",
         "./HardwareShoppingView",
         "./QuoteCostSummary",
         "./SheetMapView",
         "./TimbercityFormView"
       ],
       "depends_on": [
+        "src/components/CutListTables.tsx",
         "src/components/HardwareShoppingView.tsx",
         "src/components/QuoteCostSummary.tsx",
         "src/components/SheetMapView.tsx",
@@ -791,6 +841,41 @@
       "imports_unresolved": []
     },
     {
+      "path": "src/components/InstallLayoutView.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 1942,
+      "sha256": "276b30709c40cb7652010d9852bf31375201dc86ec3f42a5730a1b8a2c8d08e7",
+      "exports": [
+        "InstallLayoutView",
+        "jobWithSeededInstallLayouts"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/constants",
+        "../lib/countertopCatalog",
+        "../lib/countertopLayout",
+        "../lib/installLayoutGeometry",
+        "../lib/unitAccentColor",
+        "../types",
+        "./KitchenElevationView",
+        "./NumberInput",
+        "./UnitCutListSheet"
+      ],
+      "depends_on": [
+        "src/components/KitchenElevationView.tsx",
+        "src/components/NumberInput.tsx",
+        "src/components/UnitCutListSheet.tsx",
+        "src/lib/constants.ts",
+        "src/lib/countertopCatalog.ts",
+        "src/lib/countertopLayout.ts",
+        "src/lib/installLayoutGeometry.ts",
+        "src/lib/unitAccentColor.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
       "path": "src/components/JobDefaultHandlePicker.tsx",
       "kind": "tsx",
       "summary": "",
@@ -818,8 +903,8 @@
       "path": "src/components/JobEditor.tsx",
       "kind": "tsx",
       "summary": "",
-      "lines": 244,
-      "sha256": "0e9956d287fe44071741ead5cc22199b4f5549edefa6870e706ee5bdb6df04e1",
+      "lines": 273,
+      "sha256": "5ef09c55e706a5d76200a400ca0cda8599c9a1c0823b2957afc9330016366b8d",
       "exports": [
         "JobEditor"
       ],
@@ -833,6 +918,7 @@
         "../types",
         "./ClientForm",
         "./CutListView",
+        "./InstallLayoutView",
         "./MaterialsForm",
         "./OrderLockButton",
         "./PriceListBar",
@@ -841,6 +927,7 @@
       "depends_on": [
         "src/components/ClientForm.tsx",
         "src/components/CutListView.tsx",
+        "src/components/InstallLayoutView.tsx",
         "src/components/MaterialsForm.tsx",
         "src/components/OrderLockButton.tsx",
         "src/components/PriceListBar.tsx",
@@ -855,11 +942,31 @@
       "imports_unresolved": []
     },
     {
+      "path": "src/components/KitchenElevationView.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 48,
+      "sha256": "acd0a1df1b69951c04a6a2a1c3a93d2844cff75e9b6fad2389efffbd2b5bd387",
+      "exports": [
+        "KitchenElevationView"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/kitchenScene",
+        "../types"
+      ],
+      "depends_on": [
+        "src/lib/kitchenScene.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
       "path": "src/components/MaterialsForm.tsx",
       "kind": "tsx",
       "summary": "",
-      "lines": 2526,
-      "sha256": "a21dbdf400b1bb8f3555ce618c58bd2c328b426e98a0f23ba4b266881f896cfe",
+      "lines": 2563,
+      "sha256": "b4bf52ab0d4654886065b8b36070b9f46c103e50d32df648a9bfe5d196515498",
       "exports": [
         "MaterialsForm"
       ],
@@ -868,6 +975,7 @@
         "../lib/cloudPrefsPush",
         "../lib/communityMaterials",
         "../lib/constants",
+        "../lib/countertopCatalog",
         "../lib/currency",
         "../lib/gelmarKickplateCatalog",
         "../lib/gelmarPriceRefresh",
@@ -877,6 +985,7 @@
         "../lib/materialSupplierPrices",
         "../types",
         "./CollapsibleSection",
+        "./CountertopCatalogSection",
         "./CustomHardwareEditor",
         "./GelmarPriceRefreshPanel",
         "./JobDefaultHandlePicker",
@@ -885,6 +994,7 @@
       ],
       "depends_on": [
         "src/components/CollapsibleSection.tsx",
+        "src/components/CountertopCatalogSection.tsx",
         "src/components/CustomHardwareEditor.tsx",
         "src/components/GelmarPriceRefreshPanel.tsx",
         "src/components/JobDefaultHandlePicker.tsx",
@@ -893,6 +1003,7 @@
         "src/lib/cloudPrefsPush.ts",
         "src/lib/communityMaterials.ts",
         "src/lib/constants.ts",
+        "src/lib/countertopCatalog.ts",
         "src/lib/currency.ts",
         "src/lib/gelmarKickplateCatalog.ts",
         "src/lib/gelmarPriceRefresh.ts",
@@ -909,7 +1020,7 @@
       "kind": "tsx",
       "summary": "",
       "lines": 104,
-      "sha256": "9651cc60bf52bf885f19a7ec3fc28cf4a4dc5f18a9d437b5889a3d5a999b8ad8",
+      "sha256": "63a900bc1a57f97e1f6c42b0dcb0191e17a8eff404f093f589560a4f35b66ff7",
       "exports": [
         "NumberInput"
       ],
@@ -1086,11 +1197,41 @@
       "imports_unresolved": []
     },
     {
+      "path": "src/components/UnitCutListSheet.tsx",
+      "kind": "tsx",
+      "summary": "",
+      "lines": 241,
+      "sha256": "dced49a70fd02f9196a35cf6d4cd07307250507cedf5be870d8682c0bf843372",
+      "exports": [
+        "UnitCutListSheet"
+      ],
+      "default_export": false,
+      "imports": [
+        "../lib/calculator",
+        "../lib/constants",
+        "../lib/currency",
+        "../lib/hardwareNest",
+        "../lib/perUnitBreakdown",
+        "../types",
+        "./CutListTables"
+      ],
+      "depends_on": [
+        "src/components/CutListTables.tsx",
+        "src/lib/calculator.ts",
+        "src/lib/constants.ts",
+        "src/lib/currency.ts",
+        "src/lib/hardwareNest.ts",
+        "src/lib/perUnitBreakdown.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
       "path": "src/components/UnitForm.tsx",
       "kind": "tsx",
       "summary": "",
-      "lines": 2539,
-      "sha256": "aa4dc407cc547e7016130cf1fc29eba26531b73d412c37753b7fcfeff52cb700",
+      "lines": 2592,
+      "sha256": "2bb1623a55e2e5b1c380ac6e53a4d8e8ee0d54daacfa2093d6735ae7d3238083",
       "exports": [
         "PresetPicker",
         "UnitForm"
@@ -1100,6 +1241,7 @@
         "../lib/carcassRules",
         "../lib/constants",
         "../lib/cornerBlockRules",
+        "../lib/countertopCatalog",
         "../lib/customExtrasRules",
         "../lib/doorRules",
         "../lib/drawerBoxRules",
@@ -1137,6 +1279,7 @@
         "src/lib/carcassRules.ts",
         "src/lib/constants.ts",
         "src/lib/cornerBlockRules.ts",
+        "src/lib/countertopCatalog.ts",
         "src/lib/customExtrasRules.ts",
         "src/lib/doorRules.ts",
         "src/lib/drawerBoxRules.ts",
@@ -1436,8 +1579,8 @@
       "path": "src/lib/calculator.ts",
       "kind": "ts",
       "summary": "",
-      "lines": 2190,
-      "sha256": "3e022ed5998547453a1c6fec82212c8ab5db47ef0a734b45e8148870f7c8549b",
+      "lines": 2283,
+      "sha256": "2896ff302a1dcf91892fbd7c3938d37b09266f1c42286af1580bdf137bb9c3b2",
       "exports": [
         "createDefaultDoor",
         "createDefaultDrawer",
@@ -1452,6 +1595,8 @@
         "./connectingFittingRules",
         "./constants",
         "./costSummaryGroups",
+        "./countertopCatalog",
+        "./countertopRules",
         "./customExtrasRules",
         "./cutHouseCharges",
         "./doorRules",
@@ -1466,6 +1611,7 @@
         "./handleRules",
         "./hardwarePricing",
         "./hingeCatalog",
+        "./installLayoutGeometry",
         "./installRules",
         "./jobMaterialDefaults",
         "./kickplateEdging",
@@ -1488,6 +1634,8 @@
         "src/lib/connectingFittingRules.ts",
         "src/lib/constants.ts",
         "src/lib/costSummaryGroups.ts",
+        "src/lib/countertopCatalog.ts",
+        "src/lib/countertopRules.ts",
         "src/lib/customExtrasRules.ts",
         "src/lib/cutHouseCharges.ts",
         "src/lib/doorRules.ts",
@@ -1502,6 +1650,7 @@
         "src/lib/handleRules.ts",
         "src/lib/hardwarePricing.ts",
         "src/lib/hingeCatalog.ts",
+        "src/lib/installLayoutGeometry.ts",
         "src/lib/installRules.ts",
         "src/lib/jobMaterialDefaults.ts",
         "src/lib/kickplateEdging.ts",
@@ -2035,7 +2184,7 @@
       "kind": "ts",
       "summary": "",
       "lines": 33,
-      "sha256": "3d2df23367c3fbb456f17a566853c68bb765be0e9ed01ba1a37fcf32585d4058",
+      "sha256": "7bfddde372e174829037194548b90db771cb77c3c145da6f702511a25214434b",
       "exports": [
         "WOOD_MATERIAL_COST_CATEGORIES",
         "WoodMaterialCostCategory",
@@ -2047,6 +2196,170 @@
         "../types"
       ],
       "depends_on": [
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/countertopCatalog.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 51,
+      "sha256": "2a73d97a6dd2de755461b7e03b8272d409df726a6800c940e13297c884906062",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "./countertopCatalog"
+      ],
+      "depends_on": [
+        "src/lib/countertopCatalog.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/countertopCatalog.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 98,
+      "sha256": "f57bb9257068fdceb3a7a90c1a88206c966d7f35f41edca76440f67ad52b00f5",
+      "exports": [
+        "DEFAULT_COUNTERTOP_CATALOG",
+        "DEFAULT_COUNTERTOP_STOCK_WIDTH_MM",
+        "countertopStockWidthMm",
+        "findCountertopProductInCatalog",
+        "newCountertopProduct",
+        "normalizeCountertopCatalog",
+        "resolveDefaultCountertopProductId",
+        "resolveLayoutCountertopProductId",
+        "setCountertopCatalogDefault"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types"
+      ],
+      "depends_on": [
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/countertopLayout.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 684,
+      "sha256": "9fbdf8b712b162dfecbd781fe95bd10cc79b27d34a681f2a97f25a1916830f85",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./countertopLayout",
+        "./installLayoutGeometry"
+      ],
+      "depends_on": [
+        "src/lib/countertopLayout.ts",
+        "src/lib/installLayoutGeometry.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/countertopLayout.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 819,
+      "sha256": "05366a4cf1c10c155cdda5f10a4acb8d610e7bc4f0d834f6de155df6b4bc6825",
+      "exports": [
+        "SIDE_OVERHANG_MAX_MM",
+        "SIDE_OVERHANG_MIN_MM",
+        "STEEL_JOIN_STRIP_MM",
+        "UMiddleFill",
+        "backOverhangFromStock",
+        "clampFrontOverhangMm",
+        "clampSideOverhangMm",
+        "countertopJointGapNote",
+        "countertopsForJob",
+        "coveredUnitIds",
+        "createTopsFromUnits",
+        "findUMiddleFillCandidates",
+        "groupContiguousFloorRuns",
+        "layoutRectFromCountertop",
+        "leftoverVsStock",
+        "migrateInstallCountertops",
+        "normalizeInstallCountertops",
+        "pieceSizeFromNeighbourGap",
+        "pieceSizeFromUnits",
+        "poseCountertopFromUFill",
+        "poseCountertopOnUnits",
+        "remapInstallCountertops",
+        "resolveOverhangWithWall",
+        "snapCountertopPosition",
+        "sortRunFacingDoors",
+        "splitLengthToStock",
+        "suggestedJoinOverhangMm",
+        "topsInRoom",
+        "unitCanTakeCountertop",
+        "unitsFormStraightRun",
+        "wallCapOverhangMm",
+        "wallCapOverhangs"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./countertopCatalog",
+        "./installLayoutGeometry"
+      ],
+      "depends_on": [
+        "src/lib/countertopCatalog.ts",
+        "src/lib/installLayoutGeometry.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/countertopRules.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 313,
+      "sha256": "922b38cd320dd9d299cb68974a18d7be5665c9aaf6b397c49d498fe0e908edb5",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./countertopRules"
+      ],
+      "depends_on": [
+        "src/lib/countertopRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/countertopRules.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 326,
+      "sha256": "d0a9ae37271025b0a689589836981fcd2262d23bf7c6f7bdd0b3835b8c90e7ca",
+      "exports": [
+        "calcJobCountertops",
+        "countSlabsNeeded",
+        "countertopKindForUnit",
+        "countertopPieceAlongStockMm",
+        "findCountertopProduct",
+        "findCountertopProductAny",
+        "nestCountertopSlabs",
+        "unitUsesPurchasedCountertop"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./constants",
+        "./countertopCatalog",
+        "./countertopLayout"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/countertopCatalog.ts",
+        "src/lib/countertopLayout.ts",
         "src/types/index.ts"
       ],
       "imports_unresolved": []
@@ -3101,6 +3414,88 @@
       ]
     },
     {
+      "path": "src/lib/installLayoutGeometry.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 423,
+      "sha256": "056351d806e9eb9a035b385793f89fde2da91a67b90497b970ee46d8037f47da",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./installLayoutGeometry"
+      ],
+      "depends_on": [
+        "src/lib/installLayoutGeometry.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/installLayoutGeometry.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 855,
+      "sha256": "b8df8da2684fa42eef579ff3cf83823ff8d22617bf25b48f0994b073faf9599c",
+      "exports": [
+        "CORNER_SNAP_THRESHOLD_MM",
+        "DEFAULT_WALL_THICKNESS_MM",
+        "FillerRect",
+        "FrontSide",
+        "InstallPlanLayer",
+        "LayoutRect",
+        "MIN_WALL_LENGTH_MM",
+        "RotationDeg",
+        "SNAP_THRESHOLD_MM",
+        "ScreenEdge",
+        "WALL_CORNER_SNAP_THRESHOLD_MM",
+        "boundsOfLayout",
+        "boundsOfRects",
+        "cabinetSideScreenEdge",
+        "createInstallRoom",
+        "defaultInstallLayout",
+        "fillerExposedCorners",
+        "frontSideForRotation",
+        "installPlanLayer",
+        "installSideFillerCuts",
+        "joinSnapCorners",
+        "layoutRectFromUnit",
+        "layoutSnapCorners",
+        "nextInstallRoomName",
+        "normalizeInstallRooms",
+        "normalizeInstallWalls",
+        "normalizeRotationDeg",
+        "planFootprintMm",
+        "rotationsArePerpendicular",
+        "seedMissingInstallLayouts",
+        "setWallAngle",
+        "setWallLength",
+        "snapLayoutPosition",
+        "snapMovedWall",
+        "snapPlanPoint",
+        "snapPosition",
+        "snapRectToWalls",
+        "snapWallEndToSquare",
+        "translateLayoutRect",
+        "translateWall",
+        "unitsShareInstallLayer",
+        "wallAngleDeg",
+        "wallBounds",
+        "wallCenter",
+        "wallLengthMm",
+        "wallOutlineCorners",
+        "wallToLayoutRect"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types"
+      ],
+      "depends_on": [
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
       "path": "src/lib/installRules.ts",
       "kind": "ts",
       "summary": "",
@@ -3450,6 +3845,130 @@
       "imports_unresolved": []
     },
     {
+      "path": "src/lib/kitchenElevation.test.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 717,
+      "sha256": "ad2748f82d64bda1d4f332e1596bd59480c329e904d5b1f2163fb4a43ba08f8e",
+      "exports": [],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./kitchenScene"
+      ],
+      "depends_on": [
+        "src/lib/kitchenScene.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/kitchenElevation.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 481,
+      "sha256": "bc6a4d6c8336a9cce437bed0e9c719b2a2267fc7373ad773889169148fe4cfd5",
+      "exports": [
+        "COUNTERTOP_DRAW_THICKNESS_MM",
+        "ELEVATION_VIEWS",
+        "ElevLabel",
+        "ElevLine",
+        "ElevPoly",
+        "ElevRect",
+        "ElevationDrawing",
+        "ElevationView",
+        "WALL_UNIT_BOTTOM_MM",
+        "buildKitchenElevation"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./constants",
+        "./countertopLayout",
+        "./doorRules",
+        "./drawerRules",
+        "./frontLayout",
+        "./installLayoutGeometry"
+      ],
+      "depends_on": [
+        "src/lib/constants.ts",
+        "src/lib/countertopLayout.ts",
+        "src/lib/doorRules.ts",
+        "src/lib/drawerRules.ts",
+        "src/lib/frontLayout.ts",
+        "src/lib/installLayoutGeometry.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/kitchenScene.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 1194,
+      "sha256": "8a0806624fbb0921f4d815e6c15ea6501c1950cc8ea87c3337a9e617465fa91d",
+      "exports": [
+        "COUNTERTOP_DRAW_THICKNESS_MM",
+        "KitchenScene",
+        "SceneBox",
+        "SceneKind",
+        "WALL_UNIT_BOTTOM_MM",
+        "buildKitchenAiPrompt",
+        "buildKitchenScene",
+        "preferredFrontYawDeg"
+      ],
+      "default_export": false,
+      "imports": [
+        "../types",
+        "./carcassRules",
+        "./constants",
+        "./countertopCatalog",
+        "./countertopLayout",
+        "./doorRules",
+        "./drawerRules",
+        "./frontLayout",
+        "./handleRules",
+        "./installLayoutGeometry",
+        "./kickplateRules"
+      ],
+      "depends_on": [
+        "src/lib/carcassRules.ts",
+        "src/lib/constants.ts",
+        "src/lib/countertopCatalog.ts",
+        "src/lib/countertopLayout.ts",
+        "src/lib/doorRules.ts",
+        "src/lib/drawerRules.ts",
+        "src/lib/frontLayout.ts",
+        "src/lib/handleRules.ts",
+        "src/lib/installLayoutGeometry.ts",
+        "src/lib/kickplateRules.ts",
+        "src/types/index.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
+      "path": "src/lib/kitchenView3d.ts",
+      "kind": "ts",
+      "summary": "",
+      "lines": 256,
+      "sha256": "719f980e2cd3bfb10dad5a7424a6a72c1e4b66cd2b799d83bdf1d572fa558fca",
+      "exports": [
+        "CAMERA_ANGLES",
+        "Camera3d",
+        "cameraYawForAngle",
+        "drawKitchenScene",
+        "sceneCameraDistance"
+      ],
+      "default_export": false,
+      "imports": [
+        "./kitchenScene"
+      ],
+      "depends_on": [
+        "src/lib/kitchenScene.ts"
+      ],
+      "imports_unresolved": []
+    },
+    {
       "path": "src/lib/localPendingJobDeletes.test.ts",
       "kind": "ts",
       "summary": "",
@@ -3684,8 +4203,8 @@
       "path": "src/lib/pdf.ts",
       "kind": "ts",
       "summary": "",
-      "lines": 596,
-      "sha256": "4c00a23bfdfe2534029b0c716896b93fc24234344314206f4d92c2e957fd9a97",
+      "lines": 677,
+      "sha256": "58015f474e71d04447d17a391e8788a7c3ab39144f3ad3b4e39b8cf28601ed30",
       "exports": [
         "CutListPdfMode",
         "CutListPdfOptions",
@@ -3746,8 +4265,8 @@
       "path": "src/lib/perUnitBreakdown.test.ts",
       "kind": "ts",
       "summary": "",
-      "lines": 69,
-      "sha256": "e64cb06a6e303b0fbd00e87ff6c6fbd7dd2c8438e6ecc7fa601c3aa59af348a9",
+      "lines": 95,
+      "sha256": "518eae79fe2108c08a0d2ec6d9007b82dbf8014df81673e3921471463adf0ffd",
       "exports": [],
       "default_export": false,
       "imports": [
@@ -3772,11 +4291,12 @@
       "path": "src/lib/perUnitBreakdown.ts",
       "kind": "ts",
       "summary": "",
-      "lines": 85,
-      "sha256": "ca7c7f30a026c4105c07a7b7683765d9f6c7a8415858d0400712e840cfeed36e",
+      "lines": 92,
+      "sha256": "b1ccd448dd0cff863f6a41e13c7d2f8967a86829b7179b6ea310cc61e5437e7d",
       "exports": [
         "PerUnitBreakdownSection",
-        "buildPerUnitBreakdownSections"
+        "buildPerUnitBreakdownSections",
+        "jobForSingleUnit"
       ],
       "default_export": false,
       "imports": [
@@ -3848,8 +4368,8 @@
       "path": "src/lib/priceList.ts",
       "kind": "ts",
       "summary": "",
-      "lines": 176,
-      "sha256": "81a58b864db8f00ce4b5845b9599bfe99e94ae07ea21daba2bda36b79fd4b224",
+      "lines": 182,
+      "sha256": "303f3d2c507a41e36583338dc74f7a6fbcc064d7a9ada3cd708fe528f8be2d48",
       "exports": [
         "PriceList",
         "applyPriceListToJob",
@@ -3862,6 +4382,7 @@
       "imports": [
         "../types",
         "./constants",
+        "./countertopCatalog",
         "./installerDetails",
         "./jobMaterialDefaults",
         "./materialCatalog",
@@ -3869,6 +4390,7 @@
       ],
       "depends_on": [
         "src/lib/constants.ts",
+        "src/lib/countertopCatalog.ts",
         "src/lib/installerDetails.ts",
         "src/lib/jobMaterialDefaults.ts",
         "src/lib/materialCatalog.ts",
@@ -4255,8 +4777,8 @@
       "path": "src/lib/storage.ts",
       "kind": "ts",
       "summary": "",
-      "lines": 439,
-      "sha256": "0323dc296c806ff18ac06ac981e9e9f528b4e7903faf303e690923401dd66765",
+      "lines": 472,
+      "sha256": "bd7dd7e02074c5badd27135728c9542980fbc0ff7c68a529365ac82f60544920",
       "exports": [
         "createNewJob",
         "deleteJob",
@@ -4279,6 +4801,8 @@
         "./backupReminder",
         "./connectingFittingCatalog",
         "./constants",
+        "./countertopCatalog",
+        "./countertopLayout",
         "./doorRules",
         "./drawerRules",
         "./extrasRules",
@@ -4288,6 +4812,7 @@
         "./handleCatalog",
         "./hardwarePricing",
         "./hingeCatalog",
+        "./installLayoutGeometry",
         "./installerDetails",
         "./kickplateEdging",
         "./kickplateRules",
@@ -4304,6 +4829,8 @@
         "src/lib/backupReminder.ts",
         "src/lib/connectingFittingCatalog.ts",
         "src/lib/constants.ts",
+        "src/lib/countertopCatalog.ts",
+        "src/lib/countertopLayout.ts",
         "src/lib/doorRules.ts",
         "src/lib/drawerRules.ts",
         "src/lib/extrasRules.ts",
@@ -4313,6 +4840,7 @@
         "src/lib/handleCatalog.ts",
         "src/lib/hardwarePricing.ts",
         "src/lib/hingeCatalog.ts",
+        "src/lib/installLayoutGeometry.ts",
         "src/lib/installerDetails.ts",
         "src/lib/kickplateEdging.ts",
         "src/lib/kickplateRules.ts",
@@ -4637,8 +5165,8 @@
       "path": "src/types/index.ts",
       "kind": "ts",
       "summary": "",
-      "lines": 907,
-      "sha256": "d9d033b171d57b16b916d93c763f4586faa9ad4374ecd653550e22a50295872b",
+      "lines": 1052,
+      "sha256": "3ade231b121234657e6537ecea8ea7147038d62a19c2f6812b28cc70ae5179a4",
       "exports": [
         "BackingType",
         "BedroomWallExtra",
@@ -4651,6 +5179,11 @@
         "ConsolidatedEdging",
         "ConsolidatedPiece",
         "CostLine",
+        "CountertopCatalog",
+        "CountertopCutPiece",
+        "CountertopLine",
+        "CountertopProduct",
+        "CountertopPurchase",
         "CountertopType",
         "CustomExtraPart",
         "CustomExtraPartKind",
@@ -4676,9 +5209,12 @@
         "HardwareItem",
         "HardwarePricing",
         "HingePrices",
+        "InstallCountertop",
         "InstallEstimate",
         "InstallLine",
         "InstallRates",
+        "InstallRoom",
+        "InstallWall",
         "InstallerDetails",
         "Job",
         "JobSettings",
@@ -4707,6 +5243,7 @@
         "SheetPurchaseUnit",
         "SpiceCupboardConfig",
         "Unit",
+        "UnitInstallLayout",
         "UnitPreset",
         "UnitType",
         "VisibleBackPanelConfig"

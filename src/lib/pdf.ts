@@ -408,6 +408,87 @@ export async function exportCutListPdf(
     y = (doc as any).lastAutoTable.finalY + 8;
   }
 
+  if (result.countertopCutPieces.length > 0) {
+    if (y > 150) { doc.addPage(); y = margin; }
+    doc.setFontSize(12);
+    doc.text('Countertop cut list', margin, y);
+    y += 2;
+    autoTable(doc, {
+      startY: y,
+      head: [['Product', 'Cut L × D (mm)', 'Qty', 'Covers', 'Stock', 'Leftover', 'Note']],
+      body: result.countertopCutPieces.map((piece) => [
+        `${piece.kind === 'granite' ? 'Granite' : 'Wooden'} · ${piece.typeLabel}`,
+        `${piece.lengthMm} × ${piece.depthMm}`,
+        String(piece.qty),
+        piece.coveredUnits || '—',
+        String(piece.stockLengthMm),
+        String(piece.leftoverMm),
+        [piece.joinNote, piece.grainNote].filter(Boolean).join(' · ') || '—',
+      ]),
+      styles: { fontSize: 8, cellPadding: 2 },
+      headStyles: { fillColor: [45, 55, 72] },
+      margin: { left: margin, right: margin },
+    });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    y = (doc as any).lastAutoTable.finalY + 8;
+  } else if (!factory && result.countertopLines.length > 0) {
+    if (y > 150) { doc.addPage(); y = margin; }
+    doc.setFontSize(12);
+    doc.text('Countertops', margin, y);
+    y += 2;
+    autoTable(doc, {
+      startY: y,
+      head: [['Unit', 'Type', 'Top (mm)', 'Slab (mm)', 'Cupboards', 'Slabs', `${curSym}/slab`, 'Subtotal']],
+      body: result.countertopLines.map((line) => [
+        line.unitName,
+        line.typeLabel,
+        `${line.topLengthMm} × ${line.topWidthMm}`,
+        `${line.slabLengthMm} × ${line.slabWidthMm}`,
+        String(line.cupboardQty),
+        String(line.slabsNeeded),
+        fmt(line.pricePerSlab),
+        fmt(line.subtotal),
+      ]),
+      styles: { fontSize: 8, cellPadding: 2 },
+      headStyles: { fillColor: [45, 55, 72] },
+      margin: { left: margin, right: margin },
+    });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    y = (doc as any).lastAutoTable.finalY + 8;
+  }
+
+  if (!factory && result.countertopPurchases.length > 0) {
+    if (y > 150) { doc.addPage(); y = margin; }
+    doc.setFontSize(12);
+    doc.text('Buy by slab type', margin, y);
+    y += 2;
+    autoTable(doc, {
+      startY: y,
+      head: [['Kind · product', 'Slab (mm)', 'Slabs to buy', `${curSym}/slab`, 'Subtotal']],
+      body: [
+        ...result.countertopPurchases.map((p) => [
+          `${p.kind === 'granite' ? 'Granite' : 'Wooden'} · ${p.typeLabel}`,
+          `${p.slabLengthMm} × ${p.slabWidthMm}`,
+          String(p.slabsToBuy),
+          fmt(p.pricePerSlab),
+          fmt(p.subtotal),
+        ]),
+        [
+          'Countertop total',
+          '',
+          '',
+          '',
+          fmt(result.countertopPurchases.reduce((sum, p) => sum + p.subtotal, 0)),
+        ],
+      ],
+      styles: { fontSize: 8, cellPadding: 2 },
+      headStyles: { fillColor: [45, 55, 72] },
+      margin: { left: margin, right: margin },
+    });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    y = (doc as any).lastAutoTable.finalY + 8;
+  }
+
   if (!factory && result.plasticKickplates.length > 0) {
     if (y > 150) { doc.addPage(); y = margin; }
     doc.setFontSize(12);

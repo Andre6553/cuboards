@@ -7,6 +7,7 @@ import {
   unionMaterialsFromJobs,
   upsertMaterialCatalogFromJob,
 } from './materialCatalog';
+import { normalizeCountertopCatalog } from './countertopCatalog';
 import type { Job, JobSettings } from '../types';
 import { normalizeInstallerDetails } from './installerDetails';
 import { requireUserDataScope, userStorageKeys } from './userDataScope';
@@ -24,6 +25,7 @@ export type PriceList = Pick<
   | 'edgingMaterials'
   | 'masonite'
   | 'plasticKickplate'
+  | 'countertopCatalog'
   | 'runnerPrices'
   | 'hingePrices'
   | 'handlePrices'
@@ -69,6 +71,7 @@ function writePriceListFromJob(job: Job): PriceList {
     edgingMaterials: job.edgingMaterials,
     masonite: job.masonite,
     plasticKickplate: job.plasticKickplate,
+    countertopCatalog: normalizeCountertopCatalog(job.countertopCatalog),
     runnerPrices: job.runnerPrices,
     hingePrices: job.hingePrices,
     handlePrices: job.handlePrices,
@@ -162,6 +165,9 @@ export function applyPriceListToJob(job: Job, list: PriceList): Job {
     edgingMaterials,
     masonite: { ...list.masonite },
     plasticKickplate: { ...list.plasticKickplate },
+    countertopCatalog: normalizeCountertopCatalog(
+      list.countertopCatalog ?? job.countertopCatalog,
+    ),
     runnerPrices: { ...job.runnerPrices, ...list.runnerPrices },
     hingePrices: { ...job.hingePrices, ...list.hingePrices },
     handlePrices: { ...(job.handlePrices ?? {}), ...(list.handlePrices ?? {}) },

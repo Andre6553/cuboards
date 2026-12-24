@@ -310,6 +310,105 @@ export interface PlasticKickplateProduct {
   pricePerMetre: number;
 }
 
+/** Priced countertop slab in Prices & settings (wooden laminate or granite). */
+export interface CountertopProduct {
+  id: string;
+  /** Finished slab length (mm). */
+  lengthMm: number;
+  /** Finished slab width / depth (mm). */
+  widthMm: number;
+  /** Quote price for this size (per job VAT entry mode). */
+  price: number;
+  /** Product name or stone/laminate type. */
+  typeLabel: string;
+  /** When set on one row per list (wooden / granite): pre-select on new units matching that countertop type. */
+  isDefault?: boolean;
+}
+
+export interface CountertopCatalog {
+  wooden: CountertopProduct[];
+  granite: CountertopProduct[];
+}
+
+export interface CountertopLine {
+  unitId: string;
+  unitName: string;
+  kind: CountertopType;
+  productId: string;
+  typeLabel: string;
+  topLengthMm: number;
+  topWidthMm: number;
+  slabLengthMm: number;
+  slabWidthMm: number;
+  cupboardQty: number;
+  slabsNeeded: number;
+  pricePerSlab: number;
+  subtotal: number;
+  leftoverMm?: number;
+  joinNote?: string;
+  grainNote?: string;
+  coveredUnits?: string;
+}
+
+/** One finished cut from an install-plan top run (after stock-length split). */
+export interface CountertopCutPiece {
+  topId: string;
+  pieceIndex: number;
+  piecesInRun: number;
+  productId: string;
+  typeLabel: string;
+  kind: CountertopType;
+  lengthMm: number;
+  depthMm: number;
+  qty: number;
+  unitIds: string[];
+  coveredUnits: string;
+  stockLengthMm: number;
+  leftoverMm: number;
+  joinNote: string;
+  grainNote: string;
+}
+
+/** One arranged countertop run on the install plan (sits on floor-layer cupboards). */
+export interface InstallCountertop {
+  id: string;
+  productId: string;
+  unitIds: string[];
+  /** Extra mm past cabinet left (as you face the doors). Negative leaves a joint gap (e.g. −3 for a steel strip). */
+  leftOverhangMm: number;
+  /** Extra mm past cabinet right (as you face the doors). Negative leaves a joint gap (e.g. −3 for a steel strip). */
+  rightOverhangMm: number;
+  /** Extra mm past the FRONT / door side (as you face the doors). Default 0. */
+  frontOverhangMm: number;
+  /**
+   * Extra mm past the BACK / wall side. Auto:
+   * catalog `widthMm` − cupboard depth − front overhang (never negative).
+   */
+  backOverhangMm: number;
+  xMm: number;
+  yMm: number;
+  rotationDeg: 0 | 90 | 180 | 270;
+  /** Finished length along the cupboard run (span + L/R overhangs; negative overhang shortens for a joint). */
+  lengthMm: number;
+  /** Finished depth = catalog product `widthMm` (stock board width, typically 600). */
+  depthMm: number;
+  roomId?: string;
+}
+
+/** Job totals grouped by catalog product (slab size + type). */
+export interface CountertopPurchase {
+  kind: CountertopType;
+  productId: string;
+  typeLabel: string;
+  slabLengthMm: number;
+  slabWidthMm: number;
+  topAreaMm2: number;
+  slabsToBuy: number;
+  pricePerSlab: number;
+  subtotal: number;
+  detail: string;
+}
+
 export interface PlasticKickplateConfig {
   useGelmarCatalog?: boolean;
   customProducts?: PlasticKickplateProduct[];
@@ -660,6 +759,41 @@ export interface Unit {
   extras?: BedroomWallExtra[];
   /** Kitchen base / wall — custom doors, panels, and fillers. */
   customExtras?: CustomExtraPart[];
+  /** Slab from Prices & settings countertop catalog (wooden vs granite list follows carcass countertop type). */
+  countertopProductId?: string;
+  /** Top-view install plan position (mm) and order along the run. */
+  installLayout?: UnitInstallLayout;
+}
+
+export interface InstallWall {
+  id: string;
+  x1Mm: number;
+  y1Mm: number;
+  x2Mm: number;
+  y2Mm: number;
+  /** Wall thickness drawn on the plan (mm). */
+  thicknessMm: number;
+}
+
+/** One room on the install plan, with its own walls. */
+export interface InstallRoom {
+  id: string;
+  name: string;
+  walls: InstallWall[];
+}
+
+export interface UnitInstallLayout {
+  xMm: number;
+  yMm: number;
+  rotationDeg: 0 | 90 | 180 | 270;
+  /** 1 = first cupboard to set when installing along the run. */
+  installOrder: number;
+  /** Filler width (mm) on the cupboard left as you face the doors. 0 / omitted = none. */
+  leftFillerMm?: number;
+  /** Filler width (mm) on the cupboard right as you face the doors. 0 / omitted = none. */
+  rightFillerMm?: number;
+  /** Install-plan room this cupboard belongs to. */
+  roomId?: string;
 }
 
 export interface UnitPreset {
@@ -715,6 +849,14 @@ export interface Job {
   edgingMaterials: EdgingMaterial[];
   masonite: MasoniteConfig;
   plasticKickplate: PlasticKickplateConfig;
+  /** Wooden laminate and granite top sizes + prices for quoting. */
+  countertopCatalog?: CountertopCatalog;
+  /** Rooms on the install plan, each with its own walls. */
+  installRooms?: InstallRoom[];
+  /** @deprecated leftover walls before rooms; migrated into the first room. */
+  installWalls?: InstallWall[];
+  /** Arranged countertop runs (Tops layer on the install plan). */
+  installCountertops?: InstallCountertop[];
   runnerPrices: RunnerPrices;
   hingePrices: HingePrices;
   handlePrices: HandlePrices;
@@ -778,7 +920,7 @@ export interface HardwareItem {
 }
 
 export interface CostLine {
-  category: 'board' | 'edging' | 'masonite' | 'hardware' | 'install' | 'cutHouse';
+  category: 'board' | 'edging' | 'masonite' | 'countertop' | 'hardware' | 'install' | 'cutHouse';
   name: string;
   detail: string;
   quantity: number;
@@ -887,6 +1029,9 @@ export interface CutListResult {
   plasticKickplateTotalMetres: number;
   /** Buy list: same product/height grouped, rounded up to whole 3 m strips. */
   plasticKickplatePurchases: PlasticKickplatePurchase[];
+  countertopLines: CountertopLine[];
+  countertopPurchases: CountertopPurchase[];
+  countertopCutPieces: CountertopCutPiece[];
   costs: CostLine[];
   /** Grain-locked parts that don't fit the sheet in the required direction. */
   sheetWarnings: string[];

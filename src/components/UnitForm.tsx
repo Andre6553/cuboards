@@ -118,7 +118,8 @@ import {
 import { deletePreset, loadPresets, saveUnitAsPreset } from '../lib/presets';
 import { CollapsibleSection } from './CollapsibleSection';
 import { NumberInput } from './NumberInput';
-import type { DoorConfig, DoorGaps, DrawerConfig, DrawerGaps, EdgingMaterial, EdgingPattern, Job, Material, Unit } from '../types';
+import { normalizeCountertopCatalog, resolveDefaultCountertopProductId } from '../lib/countertopCatalog';
+import type { CountertopType, DoorConfig, DoorGaps, DrawerConfig, DrawerGaps, EdgingMaterial, EdgingPattern, Job, Material, Unit } from '../types';
 
 /** Flip to `true` to show the carcass graphic again — component kept, only hidden. */
 const SHOW_CARCASS_PREVIEW = true;
@@ -448,6 +449,10 @@ export function UnitForm({
   const wallTopFillers = !isFloor && isKitchenBase(unit.type);
   const showTopFillers = !cornerMount && (isFloor || wallTopFillers);
   const showCountertopType = showTopFillers && !tallFloorMount;
+  const countertopKind: CountertopType = unit.carcass.countertopType ?? 'granite';
+  const countertopProductOptions = normalizeCountertopCatalog(job.countertopCatalog)[
+    countertopKind === 'wooden' ? 'wooden' : 'granite'
+  ];
   const showNoFillerOption = allowsWallStyleNoFiller(unit);
   const noFillerSelected = showNoFillerOption && isNoFillerMaterialId(unit.carcass.fillerMaterialId);
 
@@ -1279,16 +1284,6 @@ export function UnitForm({
             </span>
           </label>
         )}
-        {showCountertopType && (
-          <label>
-            Countertop type
-            <select value={unit.carcass.countertopType ?? 'granite'} onChange={(e) => setCarcass('countertopType', e.target.value as Unit['carcass']['countertopType'])}>
-              {Object.entries(COUNTERTOP_LABELS).map(([k, v]) => (
-                <option key={k} value={k}>{v}</option>
-              ))}
-            </select>
-          </label>
-        )}
         {cornerMount ? (
           <p className="hint">
             Backing is fixed masonite — 2 ×{' '}
@@ -1698,6 +1693,64 @@ export function UnitForm({
             </>
           )}
         </p>
+      )}
+      {showCountertopType && (
+        <CollapsibleSection title="Countertop slab (quote)" variant="nested" defaultOpen>
+          <p className="hint">
+            Top footprint for slab count is cupboard width × depth ({unit.width} × {unit.depth} mm) × quantity.
+            Add slab sizes under Prices &amp; settings → Countertops.
+          </p>
+          <div className="form-grid form-grid-3">
+            <label>
+              Countertop type
+              <select
+                value={countertopKind}
+                onChange={(e) => {
+                  const nextKind = e.target.value as CountertopType;
+                  const catalog = normalizeCountertopCatalog(job.countertopCatalog);
+                  const list = nextKind === 'wooden' ? catalog.wooden : catalog.granite;
+                  const productOk =
+                    unit.countertopProductId && list.some((p) => p.id === unit.countertopProductId);
+                  onChange({
+                    ...unit,
+                    carcass: { ...unit.carcass, countertopType: nextKind },
+                    countertopProductId: productOk
+                      ? unit.countertopProductId
+                      : resolveDefaultCountertopProductId(catalog, nextKind),
+                  });
+                }}
+              >
+                {Object.entries(COUNTERTOP_LABELS).map(([k, v]) => (
+                  <option key={k} value={k}>{v}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Slab product
+              <select
+                value={unit.countertopProductId ?? ''}
+                onChange={(e) =>
+                  onChange({
+                    ...unit,
+                    countertopProductId: e.target.value || undefined,
+                  })
+                }
+              >
+                <option value="">— not in quote —</option>
+                {countertopProductOptions.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.typeLabel} · {p.lengthMm}×{p.widthMm} mm · {p.price}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          {countertopProductOptions.length === 0 && (
+            <p className="hint">
+              No {countertopKind === 'wooden' ? 'wooden laminate' : 'granite'} slabs in this job&apos;s price list yet.
+            </p>
+          )}
+        </CollapsibleSection>
       )}
       </CollapsibleSection>
 

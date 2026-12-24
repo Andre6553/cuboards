@@ -1,7 +1,7 @@
 import type { CostLine } from '../types';
 
 /** Boards, edging, masonite, cut-house cutting/drill — same bucket as Cut and Edge PDF (no Gelmar). */
-export const WOOD_MATERIAL_COST_CATEGORIES = ['board', 'edging', 'masonite', 'cutHouse'] as const;
+export const WOOD_MATERIAL_COST_CATEGORIES = ['board', 'edging', 'masonite', 'countertop', 'cutHouse'] as const;
 
 export type WoodMaterialCostCategory = (typeof WOOD_MATERIAL_COST_CATEGORIES)[number];
 

@@ -54,6 +54,7 @@ import type {
   Material,
   PlasticKickplateConfig,
   PlasticKickplateProduct,
+  CountertopCatalog,
   QuoteTerms,
   RunnerPrices,
   ScrewPrices,
@@ -91,6 +92,11 @@ import { NumberInput } from './NumberInput';
 import { CustomHardwareEditor } from './CustomHardwareEditor';
 import { GelmarPriceRefreshPanel } from './GelmarPriceRefreshPanel';
 import { JobDefaultHandlePicker } from './JobDefaultHandlePicker';
+import { CountertopCatalogSection } from './CountertopCatalogSection';
+import {
+  DEFAULT_COUNTERTOP_CATALOG,
+  normalizeCountertopCatalog,
+} from '../lib/countertopCatalog';
 
 
 
@@ -103,6 +109,8 @@ interface Props {
   masonite: MasoniteConfig;
 
   plasticKickplate: PlasticKickplateConfig;
+
+  countertopCatalog?: CountertopCatalog;
 
   runnerPrices: RunnerPrices;
 
@@ -129,6 +137,8 @@ interface Props {
   onMasoniteChange: (masonite: MasoniteConfig) => void;
 
   onPlasticKickplateChange: (plasticKickplate: PlasticKickplateConfig) => void;
+
+  onCountertopCatalogChange: (catalog: CountertopCatalog) => void;
 
   onRunnerPricesChange: (prices: RunnerPrices) => void;
 
@@ -167,6 +177,10 @@ export function MaterialsForm({
   masonite,
 
   plasticKickplate,
+
+  countertopCatalog,
+
+  onCountertopCatalogChange,
 
   runnerPrices,
 
@@ -241,6 +255,11 @@ export function MaterialsForm({
   const patchTerms = (patch: Partial<QuoteTerms>) => onQuoteTermsChange({ ...terms, ...patch });
   const fmt = (n: number) => formatMoney(n, settings);
   const currencySymbol = resolveQuoteCurrency(settings).symbol;
+  const tops = normalizeCountertopCatalog(countertopCatalog ?? DEFAULT_COUNTERTOP_CATALOG);
+  const setWoodenTops = (wooden: CountertopCatalog['wooden']) =>
+    onCountertopCatalogChange(normalizeCountertopCatalog({ ...tops, wooden }));
+  const setGraniteTops = (granite: CountertopCatalog['granite']) =>
+    onCountertopCatalogChange(normalizeCountertopCatalog({ ...tops, granite }));
 
   const sheetPresetKey =
     SHEET_SIZE_PRESETS.find(
@@ -1270,6 +1289,24 @@ export function MaterialsForm({
       </CollapsibleSection>
 
 
+
+      <CountertopCatalogSection
+        title="Wooden laminated tops — sizes & prices"
+        kind="wooden"
+        settings={settings}
+        products={tops.wooden}
+        hint="Add each laminate / postform slab you quote: finished length × width, product type, and price. Tick Default on one row to pre-select that slab on new units with wooden / laminate countertop type. Included in My default prices."
+        onChange={setWoodenTops}
+      />
+
+      <CountertopCatalogSection
+        title="Granite tops — sizes & prices"
+        kind="granite"
+        settings={settings}
+        products={tops.granite}
+        hint="Add granite (or stone) slab sizes you buy from the cutter or supplier. Tick Default on one row to pre-select on new units (new units default to granite countertop type)."
+        onChange={setGraniteTops}
+      />
 
       <CollapsibleSection title="Board materials — price per sheet">
 

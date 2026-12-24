@@ -21,6 +21,8 @@ import { syncFloorCornerDoors } from './floorCornerRules';
 import { syncWallCornerDoors } from './wallCornerRules';
 import { kickplateEdgingFromLegacyPattern } from './kickplateEdging';
 import { normalizePlasticKickplate } from './kickplateRules';
+import { normalizeInstallRooms } from './installLayoutGeometry';
+import { migrateInstallCountertops, remapInstallCountertops } from './countertopLayout';
 import { EMPTY_INSTALLER, normalizeInstallerDetails } from './installerDetails';
 import { getDefaultRunnerPrices, getRunnerClearances } from './runnerCatalog';
 import { DEFAULT_HINGE_PRESET_ID, getDefaultHingePrices } from './hingeCatalog';
@@ -54,6 +56,7 @@ import {
 } from './materialCatalog';
 import { applyGelmarSnapshotToJobPricing } from './gelmarPriceSnapshot';
 import { loadPriceList } from './priceList';
+import { DEFAULT_COUNTERTOP_CATALOG, normalizeCountertopCatalog } from './countertopCatalog';
 import { DEFAULT_HARDWARE_PRICING, resolveHardwarePricing } from './hardwarePricing';
 import { requireUserDataScope, userStorageKeys } from './userDataScope';
 
@@ -171,6 +174,7 @@ export function createNewJob(): Job {
     edgingMaterials: catalog.edgingMaterials.map((e) => ({ ...e })),
     masonite: { ...DEFAULT_MASONITE },
     plasticKickplate: { ...DEFAULT_PLASTIC_KICKPLATE },
+    countertopCatalog: structuredClone(DEFAULT_COUNTERTOP_CATALOG),
     runnerPrices: { ...DEFAULT_RUNNER_PRICES },
     hingePrices: { ...DEFAULT_HINGE_PRICES },
     handlePrices: { ...DEFAULT_HANDLE_PRICES },
@@ -193,6 +197,12 @@ export function createNewJob(): Job {
 export function duplicateJob(source: Job): Job {
   const now = new Date().toISOString();
   const copy = structuredClone(source);
+  const unitIdMap = new Map<string, string>();
+  const units = copy.units.map((u) => {
+    const id = crypto.randomUUID();
+    unitIdMap.set(u.id, id);
+    return { ...u, id };
+  });
   return {
     ...copy,
     id: crypto.randomUUID(),
@@ -201,7 +211,11 @@ export function duplicateJob(source: Job): Job {
     orderLocked: false,
     orderLockedAt: undefined,
     client: { ...copy.client, name: `${copy.client.name || 'Untitled job'} (copy)` },
-    units: copy.units.map((u) => ({ ...u, id: crypto.randomUUID() })),
+    units,
+    installCountertops: remapInstallCountertops(
+      migrateInstallCountertops(copy.installCountertops, copy.units ?? [], copy.countertopCatalog),
+      unitIdMap,
+    ),
   };
 }
 
@@ -245,6 +259,8 @@ export function migrateJob(job: Job): Job {
     ? job.edgingMaterials
     : DEFAULT_EDGING.map((e) => ({ ...e }));
   const defaultEdgingId = edgingMaterials[0]?.id ?? 'edge-white-1';
+  const installRooms = normalizeInstallRooms(job);
+  const defaultRoomId = installRooms[0]?.id;
 
   return {
     ...job,
@@ -252,6 +268,14 @@ export function migrateJob(job: Job): Job {
     edgingMaterials,
     masonite: { ...DEFAULT_MASONITE, ...job.masonite },
     plasticKickplate: normalizePlasticKickplate(job.plasticKickplate ?? { ...DEFAULT_PLASTIC_KICKPLATE }),
+    countertopCatalog: normalizeCountertopCatalog(job.countertopCatalog ?? DEFAULT_COUNTERTOP_CATALOG),
+    installRooms,
+    installCountertops: migrateInstallCountertops(
+      job.installCountertops,
+      job.units ?? [],
+      job.countertopCatalog,
+    ),
+    installWalls: [],
     runnerPrices: { ...getDefaultRunnerPrices(), ...job.runnerPrices },
     hingePrices: { ...getDefaultHingePrices(), ...job.hingePrices },
     handlePrices: { ...getDefaultHandlePrices(), ...(job.handlePrices ?? {}) },
@@ -357,9 +381,18 @@ export function migrateJob(job: Job): Job {
           ),
         ),
       });
-      if (isFloorCorner(migrated)) return syncFloorCornerDoors(migrated);
-      if (isWallCorner(migrated)) return syncWallCornerDoors(migrated);
-      return migrated;
+      const withDoors = isFloorCorner(migrated)
+        ? syncFloorCornerDoors(migrated)
+        : isWallCorner(migrated)
+          ? syncWallCornerDoors(migrated)
+          : migrated;
+      const layout = withDoors.installLayout;
+      if (!layout || !defaultRoomId) return withDoors;
+      const roomId =
+        layout.roomId && installRooms.some((room) => room.id === layout.roomId)
+          ? layout.roomId
+          : defaultRoomId;
+      return { ...withDoors, installLayout: { ...layout, roomId } };
     }),
   };
 }

@@ -82,7 +82,7 @@ export function NumberInput({
     <input
       {...rest}
       type="text"
-      inputMode={integer ? 'numeric' : 'decimal'}
+      inputMode={integer && (min == null || min >= 0) ? 'numeric' : 'decimal'}
       className={className}
       value={focused ? text : textFromValue(value)}
       onFocus={handleFocus}

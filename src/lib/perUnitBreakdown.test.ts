@@ -14,7 +14,7 @@ import {
 import { createDefaultUnit, generateCutList } from './calculator';
 import { DEFAULT_HARDWARE_PRICING } from './hardwarePricing';
 import { DEFAULT_INSTALL_RATES } from './installRules';
-import { buildPerUnitBreakdownSections } from './perUnitBreakdown';
+import { buildPerUnitBreakdownSections, jobForSingleUnit } from './perUnitBreakdown';
 
 function testJob(): Job {
   return {
@@ -65,5 +65,31 @@ describe('buildPerUnitBreakdownSections', () => {
     expect(bottomA).toBeDefined();
     expect(bottomB).toBeDefined();
     expect(bottomA!.length).not.toBe(bottomB!.length);
+  });
+
+  it('jobForSingleUnit cut list matches that unit’s rows on the full job', () => {
+    const job = testJob();
+    const a = createDefaultUnit(job, 0);
+    const b = createDefaultUnit(job, 1);
+    a.name = 'Sink 600';
+    b.name = 'Drawer 800';
+    a.width = 600;
+    b.width = 800;
+    a.unitQty = 1;
+    b.unitQty = 1;
+    job.units = [a, b];
+
+    const scoped = jobForSingleUnit(job, a.id);
+    expect(scoped?.units).toHaveLength(1);
+    expect(scoped?.units[0].id).toBe(a.id);
+
+    const full = generateCutList(job).pieces.filter((p) => p.unitId === a.id);
+    const only = generateCutList(scoped!).pieces;
+    expect(only.length).toBeGreaterThan(0);
+    expect(only.every((p) => p.unitId === a.id)).toBe(true);
+
+    const key = (p: (typeof full)[number]) =>
+      `${p.partName}|${p.width}|${p.length}|${p.qty}|${p.materialId}|${p.edgingPattern ?? ''}`;
+    expect(only.map(key).sort()).toEqual(full.map(key).sort());
   });
 });
