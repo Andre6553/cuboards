@@ -839,7 +839,8 @@ function describePhotorealismRules(): string[] {
     'Camera and composition:',
     '- Full-frame DSLR or mirrorless look; focal length about 24–35 mm equivalent.',
     '- Eye level near 1.5 m. Straight verticals (correct perspective). Whole fitted run readable.',
-    '- Use the stated camera angle. Do not invent dramatic angles that hide listed cupboards.',
+    '- Use the CAMERA VIEW section. A 45° view must look like 45°, not a tighter frontal crop.',
+    '- Do not invent extra angles that hide listed cupboards.',
     '',
     'Light and shadows:',
     '- Soft natural daylight (window light with gentle falloff).',
@@ -1244,6 +1245,107 @@ function describeUnitDoors(unit: Unit, job: Job): string[] {
   return lines;
 }
 
+export type KitchenAiPromptView = 'front' | 'right45' | 'left45';
+
+export const KITCHEN_AI_PROMPT_VIEWS: {
+  id: KitchenAiPromptView;
+  buttonLabel: string;
+  fileSuffix: string;
+  angleLabel: string;
+}[] = [
+  {
+    id: 'front',
+    buttonLabel: 'Front view',
+    fileSuffix: 'front',
+    angleLabel:
+      'FRONTAL VIEW. Stand in the open part of the room, square-on to the cupboard fronts. ' +
+      'The camera looks straight at the doors. Do not yaw left or right.',
+  },
+  {
+    id: 'right45',
+    buttonLabel: '45° from the right',
+    fileSuffix: '45-right',
+    angleLabel:
+      '45° VIEW FROM THE RIGHT. Left and right are as you face the cupboard fronts. ' +
+      'Stand in the open part of the room, 45 degrees to the RIGHT of a square-on frontal view, still looking at the kitchen. ' +
+      'The right-hand side of the run is closer to the camera; the left-hand side recedes. ' +
+      'Do not use a square-on frontal view. Do not use a 90° side elevation.',
+  },
+  {
+    id: 'left45',
+    buttonLabel: '45° from the left',
+    fileSuffix: '45-left',
+    angleLabel:
+      '45° VIEW FROM THE LEFT. Left and right are as you face the cupboard fronts. ' +
+      'Stand in the open part of the room, 45 degrees to the LEFT of a square-on frontal view, still looking at the kitchen. ' +
+      'The left-hand side of the run is closer to the camera; the right-hand side recedes. ' +
+      'Do not use a square-on frontal view. Do not use a 90° side elevation.',
+  },
+];
+
+export function kitchenAiPromptView(id: KitchenAiPromptView) {
+  return KITCHEN_AI_PROMPT_VIEWS.find((view) => view.id === id) ?? KITCHEN_AI_PROMPT_VIEWS[0];
+}
+
+function describeKitchenAiCameraView(angleLabel: string): string[] {
+  const label = angleLabel.replace(/\.$/, '');
+  const lines = [
+    'CAMERA VIEW',
+    `Camera: ${label}.`,
+    'Use this camera view only. Do not switch to a different angle.',
+    'Left and right are as you face the cupboard fronts.',
+  ];
+
+  if (/45° VIEW FROM THE RIGHT/i.test(label) || /45° VIEW FROM THE LEFT/i.test(label)) {
+    const fromRight = /45° VIEW FROM THE RIGHT/i.test(label);
+    const near = fromRight ? 'RIGHT' : 'LEFT';
+    const far = fromRight ? 'LEFT' : 'RIGHT';
+    lines.push(
+      '',
+      `This is a true 45 degree photograph from the ${near}, not a frontal picture.`,
+      'Image AIs often cheat and make a closer frontal crop. That is WRONG.',
+      '',
+      'Camera position:',
+      '- Eye height about 1.5 m. Keep vertical door edges vertical. Do not tilt or roll the camera.',
+      `- Start square-on to the fronts, then move the camera 45 degrees to the ${near}.`,
+      '- Aim at the middle of the fitted run.',
+      '- Stand FAR ENOUGH BACK that every listed cupboard, worktop, filler, and kickplate stays in frame with a small margin.',
+      '- Do NOT move closer to fill the frame. A tight close-up is WRONG.',
+      '- Do NOT use a 10–20 degree nudge. The yaw must be a clear 45 degrees.',
+      '- Do NOT use a 90 degree side elevation.',
+      '',
+      'What the 45° picture must show:',
+      `- The ${near}-hand end of the run is closer to the camera. The ${far}-hand end recedes.`,
+      '- Door and drawer faces are foreshortened. They must not look like flat rectangles parallel to the picture edges.',
+      '- The worktop front edge runs diagonally across the picture, not straight left-to-right.',
+      `- You can see the ${near}-hand end of the run: the side of the end cupboard, the worktop thickness, and any kickplate return on that end.`,
+      `- The ${far}-hand end is smaller and further away.`,
+      '- Perspective must be obvious at a glance. If the picture could pass as the front view, it is WRONG.',
+      '',
+      'WRONG for this 45° view:',
+      '- Square-on frontal elevation.',
+      '- Frontal photo cropped tighter or shifted only a few degrees.',
+      '- Close camera that fills the frame and hides the run ends.',
+      '- Door faces still parallel to the top and bottom of the picture.',
+      '- Only fronts visible, with no cabinet sides or worktop depth.',
+      '',
+      'RIGHT for this 45° view:',
+      `- Whole kitchen readable, camera clearly 45 degrees from the ${near}, perspective and run-end sides visible.`,
+    );
+    return lines;
+  }
+
+  lines.push(
+    '',
+    'This is a square-on frontal photograph.',
+    '- Stand in the open part of the room, facing the cupboard fronts straight on.',
+    '- Door faces are parallel to the picture. The worktop front edge runs left-to-right.',
+    '- Do not yaw left or right. Do not use a 45° or side view.',
+    '- Keep the whole fitted run in frame.',
+  );
+  return lines;
+}
+
 export function buildKitchenAiPrompt(opts: {
   units: Unit[];
   tops: InstallCountertop[];
@@ -1267,7 +1369,7 @@ export function buildKitchenAiPrompt(opts: {
     'Create one ultra-realistic interior photograph of this fitted kitchen (see IMAGE STYLE — ULTRA-REALISTIC PHOTOGRAPH).',
     'Accurate joinery and true millimetre proportions are mandatory; realism of light, materials, and camera must match.',
     `Room: ${opts.roomName}.`,
-    `Camera: ${opts.angleLabel}.`,
+    ...describeKitchenAiCameraView(opts.angleLabel),
     'Do not invent extra cabinets, islands, appliances, windows, or walls that are not listed.',
     'Show every listed door, drawer front, handle, kickplate, filler, and worktop.',
     'Use the uploaded board and tops photos as the finishes. Keep grain direction as listed under TEXTURE UPLOADS.',
@@ -1370,6 +1472,9 @@ export function buildKitchenAiPrompt(opts: {
       ? 'Also ask what colour the kickplate must be, then wait.'
       : 'No kickplates on this plan, so do not ask for a kickplate colour.',
     'After those answers and photos are in, make a single ultra-realistic interior photograph of this kitchen from the stated camera angle.',
+    'Obey CAMERA VIEW exactly: frontal, 45° from the right, or 45° from the left, as written above.',
+    'If CAMERA VIEW is 45°, the picture must show clear 45° perspective. A closer frontal-looking crop is WRONG.',
+    'If CAMERA VIEW is 45°, stand far enough back to keep the whole run in frame. Do not zoom in.',
     'Follow IMAGE STYLE — ULTRA-REALISTIC PHOTOGRAPH: real-camera look, natural light, faithful textures, no CGI tells.',
     'One image only — no collage, diagram overlay, or caption text.',
     'Use the uploaded photos as the board and worktop finishes. Keep grain direction as listed.',

@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import type { InstallCountertop, Job, Unit } from '../types';
-import { buildKitchenAiPrompt, buildKitchenScene, preferredFrontYawDeg } from './kitchenScene';
+import {
+  buildKitchenAiPrompt,
+  buildKitchenScene,
+  kitchenAiPromptView,
+  preferredFrontYawDeg,
+} from './kitchenScene';
 
 function floorUnit(partial: Partial<Unit> & Pick<Unit, 'id'>): Unit {
   return {
@@ -665,6 +670,36 @@ describe('kitchen AI prompt', () => {
     expect(prompt).toContain('Grain on visible sides: top to bottom');
     expect(prompt).toContain('Grain top to bottom on the kick face');
     expect(prompt).toContain('Wooden laminated top: grain runs along the LENGTH of the run');
+  });
+
+  it('writes frontal and 45 degree left/right camera views', () => {
+    const unit = floorUnit({ id: 'kas', name: '750 kas' });
+    const base = {
+      units: [unit],
+      tops: [] as [],
+      walls: [] as [],
+      job: jobStub([unit]),
+      roomName: 'Kitchen',
+    };
+    const front = buildKitchenAiPrompt({ ...base, angleLabel: kitchenAiPromptView('front').angleLabel });
+    const right = buildKitchenAiPrompt({ ...base, angleLabel: kitchenAiPromptView('right45').angleLabel });
+    const left = buildKitchenAiPrompt({ ...base, angleLabel: kitchenAiPromptView('left45').angleLabel });
+    expect(front).toContain('CAMERA VIEW');
+    expect(front).toContain('FRONTAL VIEW');
+    expect(front).toContain('square-on to the cupboard fronts');
+    expect(right).toContain('45° VIEW FROM THE RIGHT');
+    expect(right).toContain('45 degrees to the RIGHT');
+    expect(left).toContain('45° VIEW FROM THE LEFT');
+    expect(left).toContain('45 degrees to the LEFT');
+    expect(right).toContain('as you face the cupboard fronts');
+    expect(left).toContain('as you face the cupboard fronts');
+    expect(right).toContain('true 45 degree photograph from the RIGHT');
+    expect(right).toContain('Do NOT move closer to fill the frame');
+    expect(right).toContain('worktop front edge runs diagonally');
+    expect(right).toContain('RIGHT-hand end of the run is closer');
+    expect(left).toContain('true 45 degree photograph from the LEFT');
+    expect(left).toContain('LEFT-hand end of the run is closer');
+    expect(right).toContain('A closer frontal-looking crop is WRONG');
   });
 
   it('includes ultra-realistic photography guidance', () => {
