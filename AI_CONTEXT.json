@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repo": "cuboards",
-  "generated_at": "2026-12-24T09:07:34.142Z",
-  "digest": "efc4ff82374fcb0cfcd2c7e9deef4e8136df3fc702000c9eb3f3fb76c1a891cb",
+  "generated_at": "2026-12-24T15:10:15.872Z",
+  "digest": "3d5b52af51acdf8face2d5ea779e50e80dabf8098e08133174767d614f2a0540",
   "source_roots": [
     "src",
     "api"
@@ -946,7 +946,7 @@
       "kind": "tsx",
       "summary": "",
       "lines": 48,
-      "sha256": "acd0a1df1b69951c04a6a2a1c3a93d2844cff75e9b6fad2389efffbd2b5bd387",
+      "sha256": "f8c496e9c73d8f12d4b1d42053684e49c357e12b8d09c533df35fee3dc9aa440",
       "exports": [
         "KitchenElevationView"
       ],
@@ -3848,8 +3848,8 @@
       "path": "src/lib/kitchenElevation.test.ts",
       "kind": "ts",
       "summary": "",
-      "lines": 717,
-      "sha256": "ad2748f82d64bda1d4f332e1596bd59480c329e904d5b1f2163fb4a43ba08f8e",
+      "lines": 761,
+      "sha256": "9d2fd84c48674aab845c5e5628c84beebced948d5d8fa7588072c9b7d1afdf29",
       "exports": [],
       "default_export": false,
       "imports": [
@@ -3905,8 +3905,8 @@
       "path": "src/lib/kitchenScene.ts",
       "kind": "ts",
       "summary": "",
-      "lines": 1194,
-      "sha256": "8a0806624fbb0921f4d815e6c15ea6501c1950cc8ea87c3337a9e617465fa91d",
+      "lines": 1354,
+      "sha256": "089a80e6a90c39cb1561869f15c3040c394f1f30229f52db63d8c2fcdbbbe12e",
       "exports": [
         "COUNTERTOP_DRAW_THICKNESS_MM",
         "KitchenScene",

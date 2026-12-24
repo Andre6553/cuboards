@@ -981,9 +981,95 @@ function visibleDrawerFrontHeightMm(unit: Unit, drawer: (typeof unit.drawers)[nu
   return Math.max(1, Math.round(usable / qty));
 }
 
+/** Stacked drawer fronts top to bottom for prompt sizing. */
+function drawerFrontStack(unit: Unit): { width: number; height: number }[] {
+  const rows = activeDrawers(unit.drawers);
+  const stack: { width: number; height: number }[] = [];
+  for (const drawer of rows) {
+    const height = visibleDrawerFrontHeightMm(unit, drawer);
+    const width = Math.max(1, Math.round(drawerFrontWidth(drawer)));
+    for (let q = 0; q < Math.max(1, drawer.qty); q++) {
+      stack.push({ width, height });
+    }
+  }
+  return stack;
+}
+
+function describeFrontPanelRules(units: Unit[]): string[] {
+  const drawerBullets: string[] = [];
+  const doorBullets: string[] = [];
+
+  for (const unit of units) {
+    const stack = drawerFrontStack(unit);
+    if (stack.length > 0) {
+      const heights = stack.map((s) => s.height);
+      const allSame = heights.every((h) => h === heights[0]);
+      const label = unit.name.trim();
+      if (allSame && stack.length > 1) {
+        drawerBullets.push(
+          `- "${label}": draw exactly ${stack.length} drawer fronts. EACH face is ${stack[0].height} mm high — all equal. ` +
+            `Not graduated (no deep bottom drawer, no shallow top-only layout).`,
+        );
+      } else if (stack.length === 1) {
+        drawerBullets.push(`- "${label}": draw exactly 1 drawer front (${stack[0].height} mm high).`);
+      } else if (!allSame) {
+        drawerBullets.push(
+          `- "${label}": draw exactly ${stack.length} drawers using the different heights listed under that cupboard.`,
+        );
+      }
+    }
+
+    const laid = resolveFrontLayout(unit);
+    const leaves = doorCount(laid);
+    if (leaves > 0 && !(isBlindCornerUnit(unit) && leaves === 1)) {
+      const custom = usesCustomDoorSizes(unit);
+      const sizes: { w: number; h: number }[] = [];
+      for (const door of laid.doors) {
+        const w = Math.max(1, Math.round(doorPanelWidth(door)));
+        const h = Math.max(1, Math.round(doorPanelHeight(door, custom)));
+        for (let i = 0; i < Math.max(1, door.qty); i++) sizes.push({ w, h });
+      }
+      const same =
+        sizes.length > 1 &&
+        sizes.every((s) => s.w === sizes[0].w && s.h === sizes[0].h);
+      if (same) {
+        doorBullets.push(
+          `- "${unit.name.trim()}": draw exactly ${sizes.length} door leaves, SAME size (${sizes[0].w} × ${sizes[0].h} mm each), symmetric left and right.`,
+        );
+      }
+    }
+  }
+
+  if (drawerBullets.length === 0 && doorBullets.length === 0) return [];
+
+  const lines: string[] = [
+    'DRAWERS AND DOORS — CRITICAL (read before CUPBOARDS)',
+    'Use the exact counts and millimetre sizes under each cupboard. Do not draw a generic kitchen.',
+    '',
+    'Common image-AI mistake — do NOT do this unless the cupboard says sizes differ:',
+    '- Graduated drawers (small top drawer, tall middle, deepest bottom).',
+    '- Wrong drawer count (e.g. 4 drawers on one stack and 3 on another when the job lists different numbers).',
+    '- Unequal door widths on a symmetrical two-door cupboard.',
+    'When this section or a cupboard says SAME height or SAME size, every front in that stack must look identical.',
+    '',
+  ];
+  if (drawerBullets.length > 0) {
+    lines.push('Drawer checklist for this kitchen:');
+    lines.push(...drawerBullets);
+    lines.push('');
+  }
+  if (doorBullets.length > 0) {
+    lines.push('Symmetric door checklist for this kitchen:');
+    lines.push(...doorBullets);
+    lines.push('');
+  }
+  return lines;
+}
+
 function describeUnitDrawers(unit: Unit, job: Job): string[] {
   const rows = activeDrawers(unit.drawers);
   if (rows.length === 0) return ['  Drawers: none.'];
+  const unitLabel = unit.name.trim();
 
   const bits = rows.map((d) => {
     const handle = handleDisplayName(d.handle, job);
@@ -997,42 +1083,126 @@ function describeUnitDrawers(unit: Unit, job: Job): string[] {
     );
   });
 
-  const stacked: { width: number; height: number; frontQty: number }[] = [];
-  for (const drawer of rows) {
-    const height = visibleDrawerFrontHeightMm(unit, drawer);
-    const width = Math.max(1, Math.round(drawerFrontWidth(drawer)));
-    const frontQty = resolveFrontQty(drawer);
-    for (let q = 0; q < Math.max(1, drawer.qty); q++) {
-      stacked.push({ width, height, frontQty });
-    }
-  }
-
-  const total = stacked.reduce((sum, row) => sum + row.frontQty, 0);
-  const lines = [`  Drawers: ${total} drawer front(s) in total. ${bits.join('; ')}.`];
+  const stacked = drawerFrontStack(unit);
+  const total = stacked.length;
+  const lines = [
+    `  Drawers on "${unitLabel}": ${total} drawer front(s) in total. ${bits.join('; ')}.`,
+  ];
   stacked.forEach((row, index) => {
     const n = index + 1;
-    if (row.frontQty > 1) {
-      lines.push(
-        `  Drawer row ${n} from the top: ${row.frontQty} fronts side by side, each ${row.width} mm wide × ${row.height} mm high.`,
-      );
-    } else {
-      lines.push(`  Drawer ${n} from the top: ${row.width} mm wide × ${row.height} mm high.`);
-    }
+    lines.push(
+      `  Drawer ${n} from the top on "${unitLabel}": ${row.width} mm wide × ${row.height} mm high.`,
+    );
   });
 
   const heights = stacked.map((row) => row.height);
   const allSame = heights.every((h) => h === heights[0]);
   if (stacked.length > 1 && allSame) {
     lines.push(
-      `  All ${total} drawer fronts are the SAME height (${heights[0]} mm). ` +
-        `The picture must show equal-height drawers. Draw exactly ${total} drawers. ` +
-        `Do not add or leave out a drawer. Do not make one drawer taller or shorter than the others.`,
+      `  DRAWER RULE for "${unitLabel}": All ${total} drawer fronts are the SAME height (${heights[0]} mm each).`,
+    );
+    lines.push(
+      `  Draw exactly ${total} drawers on this cupboard only — not ${total - 1}, not ${total + 1}.`,
+    );
+    lines.push(
+      `  Each drawer face must be the same thickness: equal horizontal bands with only a narrow gap between them.`,
+    );
+    lines.push(
+      `  WRONG for "${unitLabel}": graduated drawers, deep bottom drawer, shallow top drawer, or any face taller/shorter than ${heights[0]} mm.`,
+    );
+    lines.push(
+      `  RIGHT for "${unitLabel}": ${total} equal-height drawer fronts matching the sizes listed above.`,
     );
   } else if (stacked.length === 1) {
-    lines.push(`  Draw exactly ${total} drawer${total === 1 ? '' : 's'}. Do not add extra drawers.`);
+    lines.push(
+      `  Draw exactly 1 drawer on "${unitLabel}". Do not add extra drawer fronts on this cupboard.`,
+    );
   } else {
     lines.push(
-      `  Drawer heights are NOT all the same. Use the heights listed above. Draw exactly ${total} drawers. Do not add or leave out a drawer.`,
+      `  Drawer heights on "${unitLabel}" are NOT all the same. Use each height listed above. Draw exactly ${total} drawers.`,
+    );
+  }
+  return lines;
+}
+
+function describeUnitDoors(unit: Unit, job: Job): string[] {
+  const laid = resolveFrontLayout(unit);
+  const customSizes = usesCustomDoorSizes(unit);
+  const rows = laid.doors;
+  const totalLeaves = doorCount(laid);
+  if (totalLeaves === 0) return ['  Doors: none.'];
+
+  const blindCornerSingle =
+    isBlindCornerUnit(unit) && totalLeaves === 1;
+
+  const bits = rows.map((d) => {
+    const handle = handleDisplayName(d.handle, job);
+    const n = resolveHandleCount(d.handleCount);
+    const mat = job.materials.find((m) => m.id === d.materialId);
+    return (
+      `${d.qty} door ${d.qty === 1 ? 'leaf' : 'leaves'}` +
+      `${mat ? ` in ${mat.name} (${mat.colour})` : ''}` +
+      `${mat?.hasGrain ? ', grain top to bottom' : ''}` +
+      `, ${n} handle(s) per leaf (${handle})`
+    );
+  });
+
+  const leaves: { width: number; height: number; label: string }[] = [];
+  for (const door of rows) {
+    const width = Math.max(1, Math.round(doorPanelWidth(door)));
+    const height = Math.max(1, Math.round(doorPanelHeight(door, customSizes)));
+    const qty = Math.max(1, door.qty);
+    for (let i = 0; i < qty; i++) {
+      let label: string;
+      if (qty === 1) label = 'leaf';
+      else if (qty === 2) label = i === 0 ? 'left leaf' : 'right leaf';
+      else label = `leaf ${i + 1} from the left`;
+      leaves.push({ width, height, label });
+    }
+  }
+
+  const lines = [`  Doors: ${totalLeaves} door ${totalLeaves === 1 ? 'leaf' : 'leaves'} in total. ${bits.join('; ')}.`];
+
+  if (blindCornerSingle) {
+    if (leaves.length === 1) {
+      const leaf = leaves[0];
+      lines.push(
+        `  Door ${leaf.label}: ${leaf.width} mm wide × ${leaf.height} mm high. ` +
+          `This blind corner is not two equal doors — follow the blind corner front notes for the door vs blank panel.`,
+      );
+    }
+    return lines;
+  }
+
+  for (const leaf of leaves) {
+    lines.push(`  Door ${leaf.label}: ${leaf.width} mm wide × ${leaf.height} mm high.`);
+  }
+
+  const widths = leaves.map((leaf) => leaf.width);
+  const heights = leaves.map((leaf) => leaf.height);
+  const allSameSize =
+    leaves.length > 1 &&
+    widths.every((w) => w === widths[0]) &&
+    heights.every((h) => h === heights[0]);
+
+  const unitLabel = unit.name.trim();
+  if (allSameSize) {
+    lines.push(
+      `  DOOR RULE for "${unitLabel}": All ${totalLeaves} door leaves are the SAME size (${widths[0]} mm wide × ${heights[0]} mm high).`,
+    );
+    lines.push(
+      `  The front of "${unitLabel}" must be SYMMETRIC: equal-width doors side by side as you face the front.`,
+    );
+    lines.push(
+      `  Draw exactly ${totalLeaves} door leaves on "${unitLabel}". ` +
+        `WRONG: one wide and one narrow door. RIGHT: two matching leaves.`,
+    );
+  } else if (leaves.length === 1) {
+    lines.push(`  Draw exactly 1 door leaf at the size above. Do not add extra doors or split into uneven panels.`);
+  } else {
+    lines.push(
+      `  Door leaves are NOT all the same size. Use each width and height listed above. ` +
+        `Draw exactly ${totalLeaves} door leaves. Do not invent different sizes.`,
     );
   }
   return lines;
@@ -1068,6 +1238,7 @@ export function buildKitchenAiPrompt(opts: {
     'Use the kickplate colour the user answered. Do not invent a kickplate colour.',
     'WALL RULE: generate a room wall ONLY on a line listed under WALLS. If a side is OPEN, leave that side open. Do not close the room with extra walls.',
     '',
+    ...describeFrontPanelRules(units),
     'CUPBOARDS',
   ];
 
@@ -1076,19 +1247,7 @@ export function buildKitchenAiPrompt(opts: {
     const rot = normalizeRotationDeg(unit.installLayout?.rotationDeg ?? 0);
     const front = frontSideForRotation(rot);
     const kick = kickplateMm(unit);
-    const doors = doorCount(laid);
     const wall = isWallUnit(unit) || installPlanLayer(unit) === 'wall';
-    const doorBits = laid.doors.map((d) => {
-      const handle = handleDisplayName(d.handle, opts.job);
-      const n = resolveHandleCount(d.handleCount);
-      const mat = opts.job.materials.find((m) => m.id === d.materialId);
-      return (
-        `${d.qty} door ${d.qty === 1 ? 'leaf' : 'leaves'}` +
-        `${mat ? ` in ${mat.name} (${mat.colour})` : ''}` +
-        `${mat?.hasGrain ? ', grain top to bottom' : ''}` +
-        `, ${n} handle(s) per leaf (${handle})`
-      );
-    });
     const carcass = opts.job.materials.find((m) => m.id === carcassMaterialId(unit, opts.job));
     const kickType = unit.plinth?.kickplateType ?? 'none';
     const mount = unit.carcass?.mountType ? MOUNT_TYPE_LABELS[unit.carcass.mountType] : unit.type;
@@ -1111,9 +1270,7 @@ export function buildKitchenAiPrompt(opts: {
         `${carcass?.hasGrain ? ' Grain on visible sides: top to bottom.' : ''}` +
         ` Shelves inside: ${unit.carcass?.shelfQty ?? 0}.`,
     );
-    lines.push(
-      `  Doors: ${doors === 0 ? 'none' : `${doors} door ${doors === 1 ? 'leaf' : 'leaves'} in total. ${doorBits.join('; ')}`}.`,
-    );
+    lines.push(...describeUnitDoors(unit, opts.job));
     lines.push(...describeBlindCornerDoor(unit, units, opts.job));
     lines.push(...describeUnitDrawers(laid, opts.job));
     if (coveredTop) {
@@ -1180,7 +1337,10 @@ export function buildKitchenAiPrompt(opts: {
     'Use the kickplate colour the user answered.',
     'Put each kickplate only on the sides listed for that cupboard. Left and right are as you face that cupboard\'s doors.',
     'Show door and drawer gaps, handles, kickplates, fillers, and worktops.',
-    'Draw the exact number of drawers listed for each cupboard. If a cupboard says the drawer fronts are the same height, make those drawers equal height in the picture.',
+    'DRAWERS: Obey the DRAWERS AND DOORS — CRITICAL section and every DRAWER RULE under each cupboard name.',
+    'If a cupboard lists equal drawer heights, every drawer front on THAT cupboard is the same thickness. Never use graduated drawer styling unless that cupboard says heights differ.',
+    'Do not swap drawer counts between cupboards (e.g. do not put 4 drawers on a 3-drawer unit).',
+    'DOORS: Obey every DOOR RULE. Equal-sized leaves must look symmetric. Do not draw mismatched door widths unless sizes are listed as different.',
     'Fillers must use the same texture as the doors. Do not draw fillers as white lines.',
     'Fillers are only as high as the cupboard. They must not extend into the kickplate area.',
     'A blind corner with one door has that door on the right side only. The left side is a closed blank panel.',

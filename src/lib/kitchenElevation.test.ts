@@ -185,7 +185,12 @@ describe('kitchen AI prompt', () => {
     });
     expect(prompt).toContain('750 mm wide × 720 mm high × 550 mm deep');
     expect(prompt).toContain('2 door leaves');
-    expect(prompt).toContain('Drawers:');
+    expect(prompt).toContain('Door left leaf:');
+    expect(prompt).toContain('Door right leaf:');
+    expect(prompt).toContain('DRAWERS AND DOORS — CRITICAL');
+    expect(prompt).toContain('DOOR RULE for');
+    expect(prompt).toContain('must be SYMMETRIC');
+    expect(prompt).toContain('Drawers on "750 kas"');
     expect(prompt).toContain('mm high');
     expect(prompt).toContain('Draw exactly');
     expect(prompt).toContain('handle');
@@ -404,6 +409,42 @@ describe('kitchen AI prompt', () => {
     expect(prompt).toContain('Put each kickplate only on the sides listed for that cupboard.');
   });
 
+  it('requires symmetric equal door leaves when both are the same size', () => {
+    const unit = floorUnit({
+      id: 'kas',
+      name: '750 kas',
+      width: 750,
+      height: 780,
+      doors: [
+        {
+          id: 'd1',
+          qty: 2,
+          materialId: 'm',
+          edgingPattern: '2_long_2_short',
+          edgingMaterialId: '',
+          openingWidth: 750,
+          openingHeight: 780,
+          gaps: { left: 2, right: 2, top: 10, bottom: 0, between: 2 },
+          hinge: 'overlay',
+        },
+      ],
+    });
+    const prompt = buildKitchenAiPrompt({
+      units: [unit],
+      tops: [],
+      walls: [],
+      job: jobStub([unit]),
+      roomName: 'Kitchen',
+      angleLabel: 'Inside',
+    });
+    expect(prompt).toContain('Door left leaf: 372 mm wide × 770 mm high.');
+    expect(prompt).toContain('Door right leaf: 372 mm wide × 770 mm high.');
+    expect(prompt).toContain('DOOR RULE for "750 kas"');
+    expect(prompt).toContain('All 2 door leaves are the SAME size (372 mm wide × 770 mm high).');
+    expect(prompt).toContain('Symmetric door checklist for this kitchen');
+    expect(prompt).toContain('Never use graduated drawer styling unless that cupboard says heights differ');
+  });
+
   it('lists equal drawer heights and the exact drawer count', () => {
     const unit = floorUnit({
       id: 'laai',
@@ -441,13 +482,16 @@ describe('kitchen AI prompt', () => {
       roomName: 'Kitchen',
       angleLabel: 'Inside',
     });
-    expect(prompt).toContain('Drawers: 3 drawer front(s) in total.');
-    expect(prompt).toContain('Drawer 1 from the top: 796 mm wide × 256 mm high.');
-    expect(prompt).toContain('Drawer 2 from the top: 796 mm wide × 256 mm high.');
-    expect(prompt).toContain('Drawer 3 from the top: 796 mm wide × 256 mm high.');
-    expect(prompt).toContain('All 3 drawer fronts are the SAME height (256 mm).');
-    expect(prompt).toContain('The picture must show equal-height drawers. Draw exactly 3 drawers.');
-    expect(prompt).toContain('If a cupboard says the drawer fronts are the same height, make those drawers equal height');
+    expect(prompt).toContain('Drawers on "800 visable side": 3 drawer front(s) in total.');
+    expect(prompt).toContain('Drawer 1 from the top on "800 visable side": 796 mm wide × 256 mm high.');
+    expect(prompt).toContain('Drawer 2 from the top on "800 visable side": 796 mm wide × 256 mm high.');
+    expect(prompt).toContain('Drawer 3 from the top on "800 visable side": 796 mm wide × 256 mm high.');
+    expect(prompt).toContain('DRAWER RULE for "800 visable side"');
+    expect(prompt).toContain('All 3 drawer fronts are the SAME height (256 mm each).');
+    expect(prompt).toContain('WRONG for "800 visable side": graduated drawers');
+    expect(prompt).toContain('Drawer checklist for this kitchen');
+    expect(prompt).toContain('"800 visable side": draw exactly 3 drawer fronts');
+    expect(prompt).toContain('Never use graduated drawer styling unless that cupboard says heights differ');
   });
 
   it('lists different drawer heights when the cupboard specs are not equal', () => {
@@ -508,10 +552,10 @@ describe('kitchen AI prompt', () => {
       roomName: 'Kitchen',
       angleLabel: 'Inside',
     });
-    expect(prompt).toContain('Drawers: 2 drawer front(s) in total.');
-    expect(prompt).toContain('Drawer 1 from the top: 596 mm wide × 140 mm high.');
-    expect(prompt).toContain('Drawer 2 from the top: 596 mm wide × 200 mm high.');
-    expect(prompt).toContain('Drawer heights are NOT all the same.');
+    expect(prompt).toContain('Drawers on "Mixed laai": 2 drawer front(s) in total.');
+    expect(prompt).toContain('Drawer 1 from the top on "Mixed laai": 596 mm wide × 140 mm high.');
+    expect(prompt).toContain('Drawer 2 from the top on "Mixed laai": 596 mm wide × 200 mm high.');
+    expect(prompt).toContain('Drawer heights on "Mixed laai" are NOT all the same.');
     expect(prompt).toContain('Draw exactly 2 drawers.');
   });
 
